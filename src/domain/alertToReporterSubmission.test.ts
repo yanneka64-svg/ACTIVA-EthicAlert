@@ -1,7 +1,7 @@
 /**
  * === AMÉLIORATION AJOUTÉE (signalement enregistré EN ENTIER dans Firebase) ===
  */
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AlertRecord } from '../types';
 import { buildBackfillSubmission, buildReporterCaseDetails, clampReporterCore, isLocalOnlyPublicReport } from './alertToReporterSubmission';
 import { REPORTER_INPUT_LIMITS, parseReporterCaseInput } from './reporterCaseInput';
@@ -68,7 +68,18 @@ describe('buildReporterCaseDetails', () => {
     expect(JSON.stringify(d)).not.toContain('data:');
   });
 
+  // === AMÉLIORATION AJOUTÉE (test indépendant de la date du jour) ===
+  // Le serveur écarte à juste titre une échéance déjà passée ; l'échéance
+  // fixe du jeu d'essai (31/10/2026) l'est devenue depuis le 1er novembre,
+  // ce qui faisait échouer ce test. L'horloge est figée à la date du
+  // signalement d'essai : le test vérifie la même chose, quel que soit le jour.
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('est accepté tel quel par la validation du serveur', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-10-01T08:00:00.000Z'));
     const d = buildReporterCaseDetails(makeAlert());
     const r = parseReporterCaseInput({ category: 'Fraude', country: 'Cameroun', entity: 'X', description: 'Y', reportingMode: 'identified', details: d });
     expect(r.ok && r.value.details).toEqual(d);

@@ -551,7 +551,7 @@ function AppShell() {
 
         {/* === AMÉLIORATION AJOUTÉE (Phase 18 — FAQ sortie de l'accueil) === */}
         {currentTab === 'faq' && (
-          <FaqView lang={lang} onStartNewAlert={() => goToTab('new_alert')} />
+          <FaqView lang={lang} onStartNewAlert={() => goToTab('new_alert')} onGoToTrack={() => goToTab('track')} />
         )}
 
         {/* === AMÉLIORATION AJOUTÉE (Phase 27 — onglet Contact réel) === */}

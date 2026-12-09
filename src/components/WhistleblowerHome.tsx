@@ -28,7 +28,9 @@ import { UserCheck, Clock3 } from 'lucide-react';
 import { Phone as PhoneIcon, Mail as MailIcon, Send as SendIcon, MessageCircle as WhatsAppIcon } from 'lucide-react';
 // === AMÉLIORATION AJOUTÉE (carrousel des canaux v2) ===
 import { ArrowUpRight } from 'lucide-react';
-import { HeroChannelCoverflow } from './home/HeroChannelShowcases';
+import { HeroChannelCoverflow, HeroChannelGlass } from './home/HeroChannelShowcases';
+// === AMÉLIORATION AJOUTÉE (accueil réorganisé) ===
+import { HomeTopicsSection, HomeFaqPreview, HomeClosingBand } from './home/HomeSections';
 
 // === AMÉLIORATION AJOUTÉE (cartes "Comment ça marche ?" à effet flip 3D)
 // === Sur demande explicite : chaque carte pivote à 180° au clic/tap pour
@@ -795,12 +797,22 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
                 canal en cours de face, les deux autres pivotées de part et
                 d'autre (voir home/HeroChannelShowcases.tsx). Le carrousel v2
                 reste ci-dessous, non affiché. */}
-            <HeroChannelCoverflow
+            {/* === AMÉLIORATION AJOUTÉE (vitrine des canaux v4 — panneau en verre)
+                === sur demande explicite (plaquettes plus modernes) : les trois
+                canaux restent visibles, le canal en cours se déploie. Le
+                carrousel 3D (proposition A) reste ci-dessous, non affiché. */}
+            <HeroChannelGlass
               items={channelDeckItems}
               label={t.helpline_home_label}
               heading={t.helpline_home_heading}
               availability={t.helpline_available}
             />
+            {false && <HeroChannelCoverflow
+              items={channelDeckItems}
+              label={t.helpline_home_label}
+              heading={t.helpline_home_heading}
+              availability={t.helpline_available}
+            />}
             {false && <HeroChannelDeck
               items={channelDeckItems}
               label={t.helpline_home_label}
@@ -866,8 +878,13 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
           (bleu, violet, vert) sur la tuile d'icône et un trait de couleur
           sous le bloc. Mêmes textes, même chevauchement de la photo, même
           réaction au survol (soulèvement, teinte pleine qui se fond). */}
+      {/* === AMÉLIORATION AJOUTÉE (garanties — style « panneau en verre ») ===
+          Sur demande explicite : même langage que la vitrine des canaux du
+          haut de page — un seul panneau en verre dépoli qui chevauche le bas
+          du bandeau bleu, trois garanties en cartes translucides qui passent
+          en blanc plein (avec ombre) au survol. Mêmes textes, mêmes icônes. */}
       <div
-        className="activa-enter relative z-20 -mt-[4.5rem] grid grid-cols-1 sm:grid-cols-3 gap-4"
+        className="activa-enter relative z-20 -mt-[4.5rem] grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-2.5 rounded-[32px] bg-white/70 backdrop-blur-xl ring-1 ring-inset ring-white/70 shadow-[0_40px_80px_-40px_rgb(2_10_36/0.55),inset_0_1px_0_rgb(255_255_255/0.9)] p-2.5 sm:p-3"
         style={{ '--d': '820ms' } as React.CSSProperties}
       >
         {[
@@ -879,7 +896,7 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
             key={title}
             data-reveal
             style={{ '--rd': `${i * 110}ms` } as React.CSSProperties}
-            className="group relative overflow-hidden p-5 sm:p-6 flex items-start gap-4 rounded-[28px] bg-white ring-1 ring-slate-200/90 shadow-[0_24px_50px_-28px_rgb(15_23_42/0.5)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_30px_60px_-26px_rgb(20_73_176/0.45)]"
+            className="group relative overflow-hidden p-5 sm:p-6 flex items-start gap-4 rounded-[24px] bg-white/[0.86] ring-1 ring-inset ring-white transition-all duration-500 ease-out hover:bg-white hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-24px_rgb(2_12_40/0.45)]"
           >
             {/* === AMÉLIORATION AJOUTÉE (bulles revues) === bulles séparées,
                 trame de points dans l'angle, filet dégradé en tête. */}
@@ -1039,6 +1056,16 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
             );
           })}
         </div>
+      </div>
+
+      {/* === AMÉLIORATION AJOUTÉE (accueil réorganisé) === sur demande
+          explicite (« revoir l'organisation des informations ») : après le
+          déroulé, le périmètre (que signaler ?), les réponses essentielles
+          puis un bandeau de clôture — voir home/HomeSections.tsx. */}
+      <HomeTopicsSection t={t} />
+      <HomeFaqPreview t={t} onGoToFaq={onGoToFaq} />
+      <div className="pt-6">
+        <HomeClosingBand t={t} onStartNewAlert={onStartNewAlert} onGoToTrack={onGoToTrack} />
       </div>
 
       {/* === AMÉLIORATION AJOUTÉE (Phase 19) === section "Des sujets qui
