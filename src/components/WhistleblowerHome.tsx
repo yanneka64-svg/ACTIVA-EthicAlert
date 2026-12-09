@@ -28,7 +28,7 @@ import { UserCheck, Clock3 } from 'lucide-react';
 import { Phone as PhoneIcon, Mail as MailIcon, Send as SendIcon, MessageCircle as WhatsAppIcon } from 'lucide-react';
 // === AMÉLIORATION AJOUTÉE (carrousel des canaux v2) ===
 import { ArrowUpRight } from 'lucide-react';
-import { HeroChannelCoverflow } from './home/HeroChannelShowcases';
+import { HeroChannelCoverflow, HeroChannelGlass } from './home/HeroChannelShowcases';
 
 // === AMÉLIORATION AJOUTÉE (cartes "Comment ça marche ?" à effet flip 3D)
 // === Sur demande explicite : chaque carte pivote à 180° au clic/tap pour
@@ -795,12 +795,22 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
                 canal en cours de face, les deux autres pivotées de part et
                 d'autre (voir home/HeroChannelShowcases.tsx). Le carrousel v2
                 reste ci-dessous, non affiché. */}
-            <HeroChannelCoverflow
+            {/* === AMÉLIORATION AJOUTÉE (vitrine des canaux v4 — panneau en verre)
+                === sur demande explicite (plaquettes plus modernes) : les trois
+                canaux restent visibles, le canal en cours se déploie. Le
+                carrousel 3D (proposition A) reste ci-dessous, non affiché. */}
+            <HeroChannelGlass
               items={channelDeckItems}
               label={t.helpline_home_label}
               heading={t.helpline_home_heading}
               availability={t.helpline_available}
             />
+            {false && <HeroChannelCoverflow
+              items={channelDeckItems}
+              label={t.helpline_home_label}
+              heading={t.helpline_home_heading}
+              availability={t.helpline_available}
+            />}
             {false && <HeroChannelDeck
               items={channelDeckItems}
               label={t.helpline_home_label}

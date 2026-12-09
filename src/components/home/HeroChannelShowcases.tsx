@@ -604,3 +604,108 @@ export function HeroChannelPhone({ items, label, heading, availability }: Channe
     </div>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* Proposition D — panneau en verre, les trois canaux toujours visibles */
+/* ------------------------------------------------------------------ */
+/**
+ * === AMÉLIORATION AJOUTÉE (vitrine des canaux v4 — « panneau en verre ») ===
+ * Sur demande explicite (« revoir les plaquettes qui rotent, quelque chose de
+ * moderne et de plus beau ») : au lieu de cartes 3D dont deux sur trois sont
+ * pivotées et tronquées, un seul panneau en verre dépoli liste les trois
+ * canaux en permanence. Le canal en cours se déploie en carte blanche (texte
+ * complet + bouton d'action), les deux autres restent lisibles en ligne
+ * compacte. Rotation automatique conservée (même hook `useRotation` : pause
+ * au survol, au focus, au toucher, balayage, et aucune rotation si
+ * l'utilisateur limite les animations) ; un clic sur une ligne l'ouvre.
+ * La hauteur totale ne varie pas d'un canal à l'autre (zone déployée de
+ * hauteur fixe) : aucun saut de mise en page pendant la rotation.
+ */
+export function HeroChannelGlass({ items, label, availability }: ChannelShowcaseProps) {
+  const n = items.length;
+  const STEP = 5200;
+  const { index, go, paused, reduced, bind } = useRotation(n, STEP);
+  if (n === 0) return null;
+  return (
+    <div {...bind} className="relative w-full max-w-[460px] mx-auto lg:mr-0">
+      {/* Halo coloré qui suit le canal actif */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-6 rounded-[48px] blur-3xl opacity-50 transition-[background] duration-700"
+        style={{ background: `radial-gradient(60% 55% at 50% ${18 + index * 32}%, ${accentOf(index).solid}, transparent)` }}
+      />
+      <div className="relative rounded-[32px] bg-white/[0.09] backdrop-blur-xl ring-1 ring-inset ring-white/20 shadow-[0_40px_80px_-40px_rgb(2_10_36/0.9),inset_0_1px_0_rgb(255_255_255/0.25)] p-2.5 sm:p-3">
+        <div className="flex items-center justify-between gap-3 px-3 pt-2 pb-3">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#C9DAF8]">{label}</p>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/15 px-2.5 py-1 text-[11px] font-bold text-emerald-200 ring-1 ring-inset ring-emerald-300/30 whitespace-nowrap">
+            <span className="activa-live-dot w-1.5 h-1.5 rounded-full bg-emerald-300" />
+            24/7
+            <span className="sr-only">{availability}</span>
+          </span>
+        </div>
+        <ul className="space-y-2">
+          {items.map((it, i) => {
+            const active = i === index;
+            const a = accentOf(i);
+            const ItemIcon = it.Icon;
+            return (
+              <li
+                key={it.title}
+                className={`relative overflow-hidden rounded-[24px] transition-[background-color,box-shadow] duration-500 ease-out ${
+                  active ? 'bg-white shadow-[0_24px_48px_-24px_rgb(2_12_40/0.85)]' : 'bg-white/[0.06] ring-1 ring-inset ring-white/10 hover:bg-white/[0.12]'
+                }`}
+              >
+                <button
+                  type="button"
+                  aria-expanded={active}
+                  onClick={() => go(i)}
+                  className="w-full flex items-center gap-3.5 px-3.5 py-3 text-left rounded-[24px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70"
+                >
+                  <span
+                    className={`relative w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center transition-all duration-500 ${
+                      active ? `bg-gradient-to-br ${a.grad} text-white shadow-[0_12px_24px_-10px_var(--g)]` : 'bg-white/10 text-white'
+                    }`}
+                    style={{ '--g': a.solid } as React.CSSProperties}
+                  >
+                    <ItemIcon className="w-5 h-5" strokeWidth={1.8} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className={`block text-[16px] font-extrabold tracking-tight transition-colors duration-500 ${active ? 'text-[#0B2545]' : 'text-white'}`}>{it.title}</span>
+                    <span className={`block text-[12.5px] leading-snug transition-colors duration-500 ${active ? 'mt-0.5 text-slate-600' : 'truncate text-white/60'}`}>{active ? contactText(it.desc.replace(/ (h\/|j\/)/g, '\u00a0$1')) : it.desc}</span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center transition-all duration-500 ${active ? `${a.soft} ${a.text} rotate-90` : 'bg-white/10 text-white/80'}`}
+                  >
+                    <ArrowRight className="w-4 h-4" strokeWidth={2.2} />
+                  </span>
+                </button>
+                {/* Zone déployée : hauteur fixe, ouverture en douceur (grid 0fr → 1fr) */}
+                <div className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${active ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`} inert={!active}>
+                  <div className="overflow-hidden">
+                    <div className="px-3.5 pb-4">
+                      <ChannelAction
+                        item={it}
+                        tabIndex={active ? 0 : -1}
+                        style={{ background: `linear-gradient(135deg, ${a.solid}, ${a.solid}dd)` }}
+                        className="group/cta mt-1 w-full flex items-center justify-between gap-2 rounded-2xl px-4 py-3 text-[14px] font-bold text-white shadow-[0_14px_28px_-14px_rgb(2_12_40/0.8)] transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1449B0]/30"
+                      >
+                        <span className="min-w-0 truncate">{it.cta ?? it.title}</span>
+                        <ActionArrow item={it} className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover/cta:translate-x-0.5" />
+                      </ChannelAction>
+                    </div>
+                  </div>
+                </div>
+                {active && !reduced && (
+                  <span aria-hidden="true" className="absolute left-5 right-5 bottom-0 h-[3px] rounded-t-full bg-slate-100 overflow-hidden">
+                    <span key={index} className="activa-trust-progress block h-full rounded-full" style={{ background: a.solid, animationDuration: `${STEP}ms`, animationPlayState: paused ? 'paused' : 'running' }} />
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  );
+}
