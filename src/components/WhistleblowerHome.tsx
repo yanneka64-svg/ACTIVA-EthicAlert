@@ -878,8 +878,13 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
           (bleu, violet, vert) sur la tuile d'icône et un trait de couleur
           sous le bloc. Mêmes textes, même chevauchement de la photo, même
           réaction au survol (soulèvement, teinte pleine qui se fond). */}
+      {/* === AMÉLIORATION AJOUTÉE (garanties — style « panneau en verre ») ===
+          Sur demande explicite : même langage que la vitrine des canaux du
+          haut de page — un seul panneau en verre dépoli qui chevauche le bas
+          du bandeau bleu, trois garanties en cartes translucides qui passent
+          en blanc plein (avec ombre) au survol. Mêmes textes, mêmes icônes. */}
       <div
-        className="activa-enter relative z-20 -mt-[4.5rem] grid grid-cols-1 sm:grid-cols-3 gap-4"
+        className="activa-enter relative z-20 -mt-[4.5rem] grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-2.5 rounded-[32px] bg-white/70 backdrop-blur-xl ring-1 ring-inset ring-white/70 shadow-[0_40px_80px_-40px_rgb(2_10_36/0.55),inset_0_1px_0_rgb(255_255_255/0.9)] p-2.5 sm:p-3"
         style={{ '--d': '820ms' } as React.CSSProperties}
       >
         {[
@@ -891,7 +896,7 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
             key={title}
             data-reveal
             style={{ '--rd': `${i * 110}ms` } as React.CSSProperties}
-            className="group relative overflow-hidden p-5 sm:p-6 flex items-start gap-4 rounded-[28px] bg-white ring-1 ring-slate-200/90 shadow-[0_24px_50px_-28px_rgb(15_23_42/0.5)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_30px_60px_-26px_rgb(20_73_176/0.45)]"
+            className="group relative overflow-hidden p-5 sm:p-6 flex items-start gap-4 rounded-[24px] bg-white/[0.86] ring-1 ring-inset ring-white transition-all duration-500 ease-out hover:bg-white hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-24px_rgb(2_12_40/0.45)]"
           >
             {/* === AMÉLIORATION AJOUTÉE (bulles revues) === bulles séparées,
                 trame de points dans l'angle, filet dégradé en tête. */}
