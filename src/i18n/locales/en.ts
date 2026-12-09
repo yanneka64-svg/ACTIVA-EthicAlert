@@ -1738,4 +1738,7 @@ export const en: Record<string, string> = {
   home_close_desc: "The service is open 24/7. You can remain anonymous and follow your case at any time.",
   faq_aside_title: "Can’t find your answer?",
   faq_aside_desc: "Write to us: the ethics team will reply in complete confidence.",
+  // === AMÉLIORATION AJOUTÉE (libellés d'action variés : moins de répétitions) ===
+  cta_online_form: "Fill in the form",
+  cta_start_report: "Start my report",
 };

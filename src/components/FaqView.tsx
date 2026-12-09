@@ -167,7 +167,8 @@ export const FaqView: React.FC<FaqViewProps> = ({ lang, onStartNewAlert, onGoToT
           className="group relative flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-blue-700 hover:text-blue-800 font-bold text-xs sm:text-sm shadow-lg shadow-black/20 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-300 shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
         >
           <Send className="w-4 h-4" strokeWidth={1.75} />
-          <span>{t.btn_new_alert}</span>
+          {/* === AMÉLIORATION AJOUTÉE (moins de répétitions) === même action, libellé différent de l'en-tête. */}
+          <span>{t.cta_start_report}</span>
           <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />
         </button>
       </div>

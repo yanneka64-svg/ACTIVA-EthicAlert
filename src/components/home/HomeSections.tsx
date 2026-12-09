@@ -163,7 +163,8 @@ export function HomeClosingBand({ t, onStartNewAlert, onGoToTrack }: { t: T; onS
             className="group flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white text-[#1449B0] font-bold text-[15px] shadow-[0_14px_28px_-14px_rgb(0_0_0/0.6)] transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60 whitespace-nowrap"
           >
             <Send className="w-4 h-4" strokeWidth={1.75} />
-            {t.btn_new_alert}
+            {/* === AMÉLIORATION AJOUTÉE (moins de répétitions) === */}
+            {t.cta_start_report}
           </button>
           <button
             type="button"

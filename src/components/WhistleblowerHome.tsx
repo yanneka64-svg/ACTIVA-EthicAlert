@@ -604,7 +604,9 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
   // === AMÉLIORATION AJOUTÉE (carrousel des canaux v2) === mêmes canaux, avec
   // libellé d'onglet court et texte du bouton d'action.
   const channelDeckItems: TrustItem[] = [
-    { ...channelItems[0], short: t.helpline_other_online_title, cta: t.btn_new_alert },
+    // === AMÉLIORATION AJOUTÉE (moins de répétitions) === « Remplir le formulaire »
+    // au lieu de « Signaler une préoccupation », déjà affiché dans l'en-tête et le bouton principal.
+    { ...channelItems[0], short: t.helpline_other_online_title, cta: t.cta_online_form },
     { ...channelItems[1], short: 'WhatsApp', cta: t.helpline_whatsapp_btn },
     { ...channelItems[2], short: t.helpline_home_email_title, cta: t.helpline_email_btn },
   ];
