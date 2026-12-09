@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { HelpCircle, ChevronDown, Send, ChevronRight } from 'lucide-react';
+// === AMÉLIORATION AJOUTÉE (FAQ en une colonne + encadré d'aide) ===
+import { MessageCircle, Mail, Search } from 'lucide-react';
 import { Language } from '../types';
 import { TRANSLATIONS } from '../i18n/translations';
 // === AMÉLIORATION AJOUTÉE (bleu ACTIVA sur toutes les fenêtres) ===
@@ -8,6 +10,8 @@ import { BrandPageHero } from './ui/BrandBlue';
 interface FaqViewProps {
   lang: Language;
   onStartNewAlert: () => void;
+  // === AMÉLIORATION AJOUTÉE (encadré d'aide) === facultatif : lien « Suivre mon signalement ».
+  onGoToTrack?: () => void;
 }
 
 /**
@@ -20,7 +24,7 @@ interface FaqViewProps {
  * ancre de défilement sur `/`. Style cohérent avec la refonte Phase 17
  * (coins nets, mêmes couleurs).
  */
-export const FaqView: React.FC<FaqViewProps> = ({ lang, onStartNewAlert }) => {
+export const FaqView: React.FC<FaqViewProps> = ({ lang, onStartNewAlert, onGoToTrack }) => {
   const t = TRANSLATIONS[lang];
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const faqItems: { q: string; a: string }[] = [
@@ -63,7 +67,14 @@ export const FaqView: React.FC<FaqViewProps> = ({ lang, onStartNewAlert }) => {
         <p className="activa-enter text-sm text-slate-600" style={{ '--d': '200ms' } as React.CSSProperties}>{t.faq_subtitle}</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 items-start">
+      {/* === AMÉLIORATION AJOUTÉE (FAQ en une colonne + encadré d'aide) ===
+          Sur demande explicite (organisation revue selon les standards des
+          centres d'aide modernes) : les questions s'empilent sur une seule
+          colonne de lecture (les deux colonnes se décalaient à l'ouverture
+          d'une réponse) et un encadré fixe à droite propose les canaux de
+          contact quand la réponse n'y est pas. Même accordéon, mêmes textes. */}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-6 lg:gap-8 items-start">
+      <div className="grid grid-cols-1 gap-3 sm:gap-4 items-start">
         {faqItems.map((item, idx) => {
           const open = openFaqIndex === idx;
           const panelId = `faq-panel-${idx}`;
@@ -90,7 +101,7 @@ export const FaqView: React.FC<FaqViewProps> = ({ lang, onStartNewAlert }) => {
                 >
                   {String(idx + 1).padStart(2, '0')}
                 </span>
-                <span className={`flex-1 text-sm font-semibold transition-colors duration-300 ${open ? 'text-slate-900' : 'text-slate-800'}`}>{item.q}</span>
+                <span className={`flex-1 text-[15px] font-semibold transition-colors duration-300 ${open ? 'text-slate-900' : 'text-slate-800'}`}>{item.q}</span>
                 <span
                   className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
                     open
@@ -110,7 +121,7 @@ export const FaqView: React.FC<FaqViewProps> = ({ lang, onStartNewAlert }) => {
                 }`}
               >
                 <div className="overflow-hidden">
-                  <div className="mx-5 mb-5 pt-3 border-t border-slate-100 pl-[calc(1.5rem+0.25rem)] text-xs text-slate-600 leading-relaxed">
+                  <div className="mx-5 mb-5 pt-3 border-t border-slate-100 pl-[calc(1.5rem+0.25rem)] text-sm text-slate-600 leading-relaxed">
                     {item.a}
                   </div>
                 </div>
@@ -118,6 +129,30 @@ export const FaqView: React.FC<FaqViewProps> = ({ lang, onStartNewAlert }) => {
             </div>
           );
         })}
+      </div>
+      <aside className="activa-enter lg:sticky lg:top-6 rounded-[24px] bg-white ring-1 ring-slate-200/90 shadow-[0_24px_48px_-30px_rgb(15_23_42/0.5)] p-6" style={{ '--d': '450ms' } as React.CSSProperties}>
+        <p className="text-[17px] font-extrabold tracking-tight text-[#12305F]">{t.faq_aside_title}</p>
+        <p className="mt-1.5 text-[13px] text-slate-600 leading-relaxed">{t.faq_aside_desc}</p>
+        <div className="mt-5 space-y-2.5">
+          <a href="https://wa.me/237687454545" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 rounded-2xl bg-[#E8F8EF] px-4 py-3 text-[13.5px] font-bold text-[#0E7A57] transition-colors hover:bg-[#D6F2E2] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200">
+            <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={2} />
+            <span className="flex-1">{t.helpline_whatsapp_btn}</span>
+            <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2} />
+          </a>
+          <a href="mailto:activa.whistleblowing@group-activa.com" className="group flex items-center gap-3 rounded-2xl bg-[#EEF0FF] px-4 py-3 text-[13.5px] font-bold text-[#3341C4] transition-colors hover:bg-[#E2E6FF] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200">
+            <Mail className="w-4 h-4 shrink-0" strokeWidth={2} />
+            <span className="flex-1">{t.helpline_email_btn}</span>
+            <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2} />
+          </a>
+          {onGoToTrack && (
+            <button type="button" onClick={onGoToTrack} className="group w-full flex items-center gap-3 rounded-2xl bg-[#EAF0FA] px-4 py-3 text-left text-[13.5px] font-bold text-[#1449B0] transition-colors hover:bg-[#DCE7FA] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1449B0]/20">
+              <Search className="w-4 h-4 shrink-0" strokeWidth={2} />
+              <span className="flex-1">{t.btn_track_existing}</span>
+              <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2} />
+            </button>
+          )}
+        </div>
+      </aside>
       </div>
 
       {/* Même appel à l'action qu'ailleurs sur le site — jamais un cul-de-sac. */}

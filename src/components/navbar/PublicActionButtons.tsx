@@ -35,10 +35,14 @@ export const PublicActionButtons: React.FC<PublicActionButtonsProps> = ({
       <button
         id="nav-btn-track"
         onClick={() => setCurrentTab('track')}
-        className="hidden md:flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-[#1449B0] hover:bg-[#EAF0FA] text-xs font-bold transition whitespace-nowrap"
+        aria-label={t.btn_track_existing}
+        title={t.btn_track_existing}
+        className="hidden md:flex items-center gap-2 px-4 lg:px-3 xl:px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-[#1449B0] hover:bg-[#EAF0FA] text-xs font-bold transition whitespace-nowrap"
       >
         <Search className="w-4 h-4 shrink-0" />
-        <span>{t.btn_track_existing}</span>
+        {/* === AMÉLIORATION AJOUTÉE (en-tête sans débordement) === icône seule
+            entre 1024 et 1280 px, où le menu agrandi prend la place. */}
+        <span className="lg:hidden xl:inline">{t.btn_track_existing}</span>
       </button>
       {/* === AMÉLIORATION AJOUTÉE (correctif débordement en-tête)
           === Libellé masqué sous `sm` (comme "Connexion" juste en

@@ -29,6 +29,8 @@ import { Phone as PhoneIcon, Mail as MailIcon, Send as SendIcon, MessageCircle a
 // === AMÉLIORATION AJOUTÉE (carrousel des canaux v2) ===
 import { ArrowUpRight } from 'lucide-react';
 import { HeroChannelCoverflow, HeroChannelGlass } from './home/HeroChannelShowcases';
+// === AMÉLIORATION AJOUTÉE (accueil réorganisé) ===
+import { HomeTopicsSection, HomeFaqPreview, HomeClosingBand } from './home/HomeSections';
 
 // === AMÉLIORATION AJOUTÉE (cartes "Comment ça marche ?" à effet flip 3D)
 // === Sur demande explicite : chaque carte pivote à 180° au clic/tap pour
@@ -1049,6 +1051,16 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
             );
           })}
         </div>
+      </div>
+
+      {/* === AMÉLIORATION AJOUTÉE (accueil réorganisé) === sur demande
+          explicite (« revoir l'organisation des informations ») : après le
+          déroulé, le périmètre (que signaler ?), les réponses essentielles
+          puis un bandeau de clôture — voir home/HomeSections.tsx. */}
+      <HomeTopicsSection t={t} />
+      <HomeFaqPreview t={t} onGoToFaq={onGoToFaq} />
+      <div className="pt-6">
+        <HomeClosingBand t={t} onStartNewAlert={onStartNewAlert} onGoToTrack={onGoToTrack} />
       </div>
 
       {/* === AMÉLIORATION AJOUTÉE (Phase 19) === section "Des sujets qui

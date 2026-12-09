@@ -64,6 +64,8 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
           fonction de test des rôles (CDC 3.2.3) reste entière. */}
       <button
         id="btn-role-switcher"
+        aria-label={isStaffContext ? undefined : t.nav_connexion}
+        title={isStaffContext ? undefined : t.nav_connexion}
         onClick={() => (isStaffContext ? setShowUserDropdown(!showUserDropdown) : setCurrentTab('login'))}
         className={
           isStaffContext
@@ -91,7 +93,11 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
             <User className="w-4 h-4" />
           </span>
         )}
-        {!isStaffContext && <span className="hidden sm:block text-xs font-bold">{t.nav_connexion}</span>}
+        {/* === AMÉLIORATION AJOUTÉE (en-tête sans débordement) === entre 1024 et
+            1400 px, seul l'icône reste visible : le menu agrandi tenait
+            alors sur une ligne sans couper « Connexion » (libellé gardé pour
+            les lecteurs d'écran via aria-label). */}
+        {!isStaffContext && <span className="hidden sm:block lg:hidden min-[1400px]:block text-xs font-bold">{t.nav_connexion}</span>}
         {/* Le chevron n'a de sens que pour le menu déroulant (espace
             collaborateur) — "Connexion" ouvre désormais un écran,
             pas un menu. */}
