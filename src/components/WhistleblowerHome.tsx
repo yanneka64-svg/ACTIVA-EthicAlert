@@ -340,7 +340,7 @@ function HeroTrustShowcase({ items, liveLabel }: { items: TrustItem[]; liveLabel
                   <span
                     className={`relative w-14 h-14 rounded-[18px] flex items-center justify-center transition-colors duration-700 ${
                       active
-                        ? 'bg-gradient-to-br from-[#2B5FC8] to-[#0F3C93] text-white shadow-[0_14px_28px_-12px_rgb(20_73_176/0.95)]'
+                        ? 'bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white shadow-[0_14px_28px_-12px_rgb(20_73_176/0.45)]'
                         : 'bg-white/15 text-white'
                     }`}
                   >
@@ -382,7 +382,7 @@ function HeroTrustShowcase({ items, liveLabel }: { items: TrustItem[]; liveLabel
                 >
                   <span aria-hidden="true" className="absolute -right-4 -top-4 w-28 h-28 opacity-60 [background-image:radial-gradient(rgb(20_73_176/0.18)_1.2px,transparent_1.3px)] [background-size:10px_10px] [mask-image:radial-gradient(circle_at_top_right,#000,transparent_70%)]" />
                   <div className="relative flex items-center justify-between">
-                    <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2B5FC8] to-[#0F3C93] text-white flex items-center justify-center">
+                    <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white flex items-center justify-center">
                       <ItemIcon className="w-6 h-6" strokeWidth={1.8} />
                     </span>
                   </div>
@@ -519,7 +519,7 @@ function HeroChannelDeck({
         >
           <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-24 rounded-t-[26px] bg-gradient-to-b from-[#EEF3FC] to-transparent" />
           <div className="relative flex items-center gap-4">
-            <span className="w-14 h-14 shrink-0 rounded-[18px] bg-gradient-to-br from-[#2B5FC8] to-[#0F3C93] text-white flex items-center justify-center shadow-[0_14px_28px_-12px_rgb(20_73_176/0.95)]">
+            <span className="w-14 h-14 shrink-0 rounded-[18px] bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white flex items-center justify-center shadow-[0_14px_28px_-12px_rgb(20_73_176/0.45)]">
               <CurrentIcon className="w-7 h-7" strokeWidth={1.7} />
             </span>
             <p className="min-w-0 text-[21px] leading-tight font-extrabold tracking-tight text-[#0B2545]">{current.title}</p>
@@ -671,7 +671,7 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
           gauche, et à droite la vitrine de confiance animée (garanties en
           boucle). La photo du siège n'est plus affichée ici ; les images
           restent dans public/brand. Boutons, `id` et actions inchangés. */}
-      <div className="relative overflow-hidden bg-[radial-gradient(1200px_700px_at_85%_10%,#2B63D6_0%,#1449B0_45%,#0D357F_100%)]">
+      <div className="relative overflow-hidden bg-[radial-gradient(1200px_700px_at_85%_10%,#5A86D4_0%,#3463B6_48%,#2A5299_100%)]">
         {/* === AMÉLIORATION AJOUTÉE (« Résonance abritée ») === ondes issues de la
             planche docs/design/resonance-abritee : elles partent de l'emblème
             de la vitrine (tremblantes puis apaisées) et respirent lentement.
@@ -890,9 +890,9 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
         style={{ '--d': '820ms' } as React.CSSProperties}
       >
         {[
-          { Icon: ShieldCheck, title: t.hero_feature_confidentiality_title, desc: t.hero_feature_confidentiality_desc, tile: 'bg-gradient-to-br from-[#2B5FC8] to-[#0F3C93] text-white ring-white/20 shadow-[0_10px_22px_-10px_rgb(20_73_176/0.95)]', solid: 'from-[#2B5FC8] to-[#0F3C93]', bar: 'bg-[#1449B0]' },
-          { Icon: EyeOff, title: t.hero_feature_anonymity_title, desc: t.hero_feature_anonymity_desc, tile: 'bg-gradient-to-br from-[#2B5FC8] to-[#0F3C93] text-white ring-white/20 shadow-[0_10px_22px_-10px_rgb(20_73_176/0.95)]', solid: 'from-[#2B5FC8] to-[#0F3C93]', bar: 'bg-[#1449B0]' },
-          { Icon: HeartHandshake, title: t.hero_feature_no_retaliation_title, desc: t.hero_feature_no_retaliation_desc, tile: 'bg-gradient-to-br from-[#2B5FC8] to-[#0F3C93] text-white ring-white/20 shadow-[0_10px_22px_-10px_rgb(20_73_176/0.95)]', solid: 'from-[#2B5FC8] to-[#0F3C93]', bar: 'bg-[#1449B0]' },
+          { Icon: ShieldCheck, title: t.hero_feature_confidentiality_title, desc: t.hero_feature_confidentiality_desc, tile: 'bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white ring-white/20 shadow-[0_10px_22px_-10px_rgb(20_73_176/0.45)]', solid: 'from-[#5B84D6] to-[#3463B6]', bar: 'bg-[#1449B0]' },
+          { Icon: EyeOff, title: t.hero_feature_anonymity_title, desc: t.hero_feature_anonymity_desc, tile: 'bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white ring-white/20 shadow-[0_10px_22px_-10px_rgb(20_73_176/0.45)]', solid: 'from-[#5B84D6] to-[#3463B6]', bar: 'bg-[#1449B0]' },
+          { Icon: HeartHandshake, title: t.hero_feature_no_retaliation_title, desc: t.hero_feature_no_retaliation_desc, tile: 'bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white ring-white/20 shadow-[0_10px_22px_-10px_rgb(20_73_176/0.45)]', solid: 'from-[#5B84D6] to-[#3463B6]', bar: 'bg-[#1449B0]' },
         ].map(({ Icon, title, desc, tile, solid, bar }, i) => (
           <div
             key={title}
@@ -933,7 +933,7 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
           ].map(({ id, Icon, title, desc, onClick, href, anim, isNew }, i) => {
             const body = (
               <>
-                <span className="relative w-14 h-14 rounded-[18px] bg-gradient-to-br from-[#2B5FC8] to-[#0F3C93] text-white flex items-center justify-center shrink-0 shadow-[0_12px_26px_-12px_rgb(20_73_176/0.95)]">
+                <span className="relative w-14 h-14 rounded-[18px] bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white flex items-center justify-center shrink-0 shadow-[0_12px_26px_-12px_rgb(20_73_176/0.45)]">
                   {id === 'phone' && <span aria-hidden="true" className="activa-ripple absolute inset-0 rounded-[18px] border-2 border-[#1449B0]/35" />}
                   <Icon className={`relative w-6 h-6 transition-transform duration-300 ${anim}`} strokeWidth={1.8} />
                 </span>
@@ -1021,7 +1021,7 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
               blue: 'bg-gradient-to-br from-blue-500 to-blue-700',
               amber: 'bg-gradient-to-br from-amber-400 to-orange-500',
               purple: 'bg-gradient-to-br from-violet-500 to-purple-700',
-              emerald: 'bg-gradient-to-br from-emerald-500 to-teal-600',
+              emerald: 'bg-gradient-to-br from-emerald-400 to-emerald-600',
             };
             // === AMÉLIORATION AJOUTÉE (cartes colorées — proposition 2) ===
             // === AMÉLIORATION AJOUTÉE (couleurs ACTIVA — variante « tout bleu »
@@ -1030,10 +1030,10 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
             const toneText: Record<string, string> = { blue: 'text-[#1449B0]', amber: 'text-[#1449B0]', purple: 'text-[#1449B0]', emerald: 'text-[#1449B0]' };
             const toneChip: Record<string, string> = { blue: 'bg-[#EAF0FA] text-[#1449B0]', amber: 'bg-[#EAF0FA] text-[#1449B0]', purple: 'bg-[#EAF0FA] text-[#1449B0]', emerald: 'bg-[#EAF0FA] text-[#1449B0]' };
             const activaBand: Record<string, string> = {
-              blue: 'bg-gradient-to-br from-[#3A6FC4] to-[#1449B0]',
-              amber: 'bg-gradient-to-br from-[#2B5FC8] to-[#0F3C93]',
-              purple: 'bg-gradient-to-br from-[#1449B0] to-[#173B7A]',
-              emerald: 'bg-gradient-to-br from-[#0F3C93] to-[#12305F]',
+              blue: 'bg-gradient-to-br from-[#7096DD] to-[#4A75C6]',
+              amber: 'bg-gradient-to-br from-[#6690DA] to-[#406DC0]',
+              purple: 'bg-gradient-to-br from-[#5B84D6] to-[#3866B8]',
+              emerald: 'bg-gradient-to-br from-[#507ACF] to-[#2F5DAE]',
             };
             return (
               <div key={idx} data-reveal className="h-full" style={{ '--rd': `${idx * 120}ms` } as React.CSSProperties}>

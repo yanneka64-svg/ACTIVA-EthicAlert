@@ -14,8 +14,12 @@
  */
 import React from 'react';
 
+// === AMÉLIORATION AJOUTÉE (couleurs adoucies) === sur demande explicite (« couleurs
+// très prononcées ») : même bleu ACTIVA, moins saturé et moins contrasté
+// (#2B63D6 → #1449B0 → #0D357F devient #5A86D4 → #3463B6 → #2A5299). Repris à
+// l'identique par le haut de l'accueil, la ligne d'assistance et les bandeaux.
 export const BRAND_BLUE_GRADIENT =
-  'bg-[radial-gradient(1200px_700px_at_85%_10%,#2B63D6_0%,#1449B0_45%,#0D357F_100%)]';
+  'bg-[radial-gradient(1200px_700px_at_85%_10%,#5A86D4_0%,#3463B6_48%,#2A5299_100%)]';
 
 export const BrandBlueBackdrop: React.FC<{ className?: string }> = ({ className = '' }) => (
   <div aria-hidden="true" className={`pointer-events-none absolute inset-0 overflow-hidden ${BRAND_BLUE_GRADIENT} ${className}`}>

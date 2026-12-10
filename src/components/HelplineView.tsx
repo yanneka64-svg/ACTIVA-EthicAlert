@@ -14,6 +14,8 @@
  */
 import React from 'react';
 import { Phone, Copy, Check, Send, ArrowUpRight, MessageCircle, MessageSquareText, Search, Mail, ArrowRight, Globe2, PenLine, KeyRound, Clock3, FileDown, Languages, ChevronRight, Lock } from 'lucide-react';
+// === AMÉLIORATION AJOUTÉE (pages fusionnées) ===
+import { ContactView } from './ContactView';
 import { Language } from '../types';
 import { TRANSLATIONS } from '../i18n/translations';
 import { BrandBlueBackdrop } from './ui/BrandBlue';
@@ -272,7 +274,7 @@ interface CompactChannel {
   shortTitle?: string;
 }
 
-const channelIconBox = 'shrink-0 bg-gradient-to-br from-[#2B5FC8] to-[#0F3C93] text-white flex items-center justify-center shadow-[0_10px_22px_-10px_rgb(20_73_176/0.95)]';
+const channelIconBox = 'shrink-0 bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white flex items-center justify-center shadow-[0_10px_22px_-10px_rgb(20_73_176/0.45)]';
 const compactShell = 'bg-white border border-slate-200/90 shadow-[0_28px_60px_-30px_rgb(3_16_48/0.8)]';
 
 /** Proposition 1 : même contenu, en plus petit. */
@@ -822,7 +824,7 @@ export const HelplineView: React.FC<HelplineViewProps> = ({ lang, onStartNewAler
                     le code, masquées. */}
                 <div className="flex items-center justify-between gap-3 flex-wrap">
                   <span className="inline-flex items-center gap-2.5">
-                    <span className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#2B5FC8] to-[#0F3C93] text-white flex items-center justify-center shadow-[0_10px_22px_-10px_rgb(20_73_176/0.95)]">
+                    <span className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white flex items-center justify-center shadow-[0_10px_22px_-10px_rgb(20_73_176/0.45)]">
                       <MessageCircle className="w-5 h-5" strokeWidth={1.8} />
                     </span>
                     <span className="text-[15px] font-extrabold text-[#0B2545]">{t.contact_whatsapp_title}</span>
@@ -888,7 +890,7 @@ export const HelplineView: React.FC<HelplineViewProps> = ({ lang, onStartNewAler
               <div key="mail" className={cardShell}>
                 <div className="flex items-center justify-between gap-3 flex-wrap">
                   <span className="inline-flex items-center gap-2.5">
-                    <span className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#2B5FC8] to-[#0F3C93] text-white flex items-center justify-center shadow-[0_10px_22px_-10px_rgb(20_73_176/0.95)]">
+                    <span className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white flex items-center justify-center shadow-[0_10px_22px_-10px_rgb(20_73_176/0.45)]">
                       <Mail className="w-5 h-5" strokeWidth={1.8} />
                     </span>
                     <span className="text-[15px] font-extrabold text-[#0B2545]">{t.contact_email_title}</span>
@@ -976,7 +978,7 @@ export const HelplineView: React.FC<HelplineViewProps> = ({ lang, onStartNewAler
                   <span
                     className={`relative w-[70px] h-[70px] rounded-[22px] flex items-center justify-center transition-all ${STEPS_FOLLOW_SCROLL ? 'duration-500' : 'duration-[1200ms]'} ease-in-out ${
                       lit
-                        ? 'bg-gradient-to-br from-[#2B5FC8] to-[#0F3C93] text-white shadow-[0_16px_30px_-14px_rgb(20_73_176/0.95)]'
+                        ? 'bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white shadow-[0_16px_30px_-14px_rgb(20_73_176/0.45)]'
                         : 'bg-white text-slate-400 border border-slate-200'
                     } ${current ? 'scale-110' : 'scale-100'}`}
                   >
@@ -996,6 +998,18 @@ export const HelplineView: React.FC<HelplineViewProps> = ({ lang, onStartNewAler
       </div>
 
       {/* Autres canaux */}
+      {/* === AMÉLIORATION AJOUTÉE (pages fusionnées) === sur demande explicite,
+          « Nous contacter » rejoint cette page : coordonnées détaillées
+          (WhatsApp, e-mail, conseils, boutons copier) entre les étapes et
+          les autres façons de signaler. Même composant, sans son bandeau. */}
+      <section id="contact-details" aria-labelledby="contact-details-heading" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 space-y-5">
+        <div>
+          <h2 id="contact-details-heading" className="text-lg sm:text-xl font-extrabold tracking-tight text-[#0B2545]">{t.contact_title}</h2>
+          <p className="mt-1 text-sm text-slate-600">{t.contact_subtitle}</p>
+        </div>
+        <ContactView lang={lang} embedded />
+      </section>
+
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 space-y-5">
         <h2 className="text-lg sm:text-xl font-extrabold tracking-tight text-[#0B2545]">{t.helpline_other_label}</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -1006,7 +1020,7 @@ export const HelplineView: React.FC<HelplineViewProps> = ({ lang, onStartNewAler
           ].map(({ Icon, title, desc, onClick, href }) => {
             const body = (
               <>
-                <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2B5FC8] to-[#0F3C93] text-white flex items-center justify-center shrink-0 shadow-[0_10px_22px_-10px_rgb(20_73_176/0.95)] transition-transform duration-300 group-hover:scale-105">
+                <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white flex items-center justify-center shrink-0 shadow-[0_10px_22px_-10px_rgb(20_73_176/0.45)] transition-transform duration-300 group-hover:scale-105">
                   <Icon className="w-5 h-5" strokeWidth={1.8} />
                 </span>
                 <span className="flex-1 min-w-0">

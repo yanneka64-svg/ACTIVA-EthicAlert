@@ -555,7 +555,13 @@ function AppShell() {
         )}
 
         {/* === AMÉLIORATION AJOUTÉE (Phase 27 — onglet Contact réel) === */}
-        {currentTab === 'contact' && <ContactView lang={lang} />}
+        {/* === AMÉLIORATION AJOUTÉE (pages fusionnées) === `/contact` affiche
+            désormais la page commune (ligne d'assistance + coordonnées) ;
+            l'ancienne page autonome reste disponible dans le code, non affichée. */}
+        {false && currentTab === 'contact' && <ContactView lang={lang} />}
+        {currentTab === 'contact' && (
+          <HelplineView lang={lang} onStartNewAlert={() => goToTab('new_alert')} onGoToTrack={() => goToTab('track')} />
+        )}
 
         {/* === AMÉLIORATION AJOUTÉE (ligne d'assistance téléphonique) === */}
         {currentTab === 'helpline' && (

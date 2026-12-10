@@ -63,7 +63,7 @@ export function HomeTopicsSection({ t }: { t: T }) {
             style={{ '--rd': `${i * 70}ms` } as React.CSSProperties}
             className="group relative bg-white p-5 sm:p-6 flex items-start gap-4 transition-colors duration-300 hover:bg-[#F6F9FE]"
           >
-            <span className="w-11 h-11 shrink-0 rounded-2xl bg-[#EAF0FA] text-[#1449B0] flex items-center justify-center transition-all duration-300 group-hover:bg-gradient-to-br group-hover:from-[#2B5FC8] group-hover:to-[#0F3C93] group-hover:text-white group-hover:shadow-[0_10px_22px_-10px_rgb(20_73_176/0.9)]">
+            <span className="w-11 h-11 shrink-0 rounded-2xl bg-[#EAF0FA] text-[#1449B0] flex items-center justify-center transition-all duration-300 group-hover:bg-gradient-to-br group-hover:from-[#2B5FC8] group-hover:to-[#0F3C93] group-hover:text-white group-hover:shadow-[0_10px_22px_-10px_rgb(20_73_176/0.4)]">
               <Icon className="w-5 h-5" strokeWidth={1.75} />
             </span>
             <span className="min-w-0">
@@ -147,7 +147,7 @@ export function HomeClosingBand({ t, onStartNewAlert, onGoToTrack }: { t: T; onS
     <section
       data-reveal
       aria-label={t.cta_band_desc}
-      className="relative overflow-hidden rounded-[32px] bg-[radial-gradient(900px_420px_at_88%_0%,#2B63D6_0%,#1449B0_48%,#0D357F_100%)] px-6 py-10 sm:px-12 sm:py-12 shadow-[0_30px_60px_-30px_rgb(11_37_69/0.8)]"
+      className="relative overflow-hidden rounded-[32px] bg-[radial-gradient(900px_420px_at_88%_0%,#5A86D4_0%,#3463B6_48%,#2A5299_100%)] px-6 py-10 sm:px-12 sm:py-12 shadow-[0_30px_60px_-30px_rgb(11_37_69/0.8)]"
     >
       <span aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 w-80 h-80 rounded-full bg-sky-300/20 blur-3xl" />
       <span aria-hidden="true" className="pointer-events-none absolute -left-20 -bottom-28 w-72 h-72 rounded-full bg-[#7FBC0A]/15 blur-3xl" />
