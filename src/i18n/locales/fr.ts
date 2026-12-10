@@ -1926,4 +1926,7 @@ export const fr: Record<string, string> = {
   home_close_desc: "Le dispositif est ouvert 24 h/24. Vous pouvez rester anonyme et suivre votre dossier à tout moment.",
   faq_aside_title: "Vous ne trouvez pas votre réponse ?",
   faq_aside_desc: "Écrivez-nous : l’équipe éthique vous répond en toute confidentialité.",
+  // === AMÉLIORATION AJOUTÉE (libellés d'action variés : moins de répétitions) ===
+  cta_online_form: "Remplir le formulaire",
+  cta_start_report: "Commencer mon signalement",
 };

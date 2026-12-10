@@ -1739,4 +1739,7 @@ export const pt: Record<string, string> = {
   home_close_desc: "O serviço está aberto 24 h/24. Pode permanecer anónimo e acompanhar o seu processo a qualquer momento.",
   faq_aside_title: "Não encontra a sua resposta?",
   faq_aside_desc: "Escreva-nos: a equipa de ética responde-lhe com total confidencialidade.",
+  // === AMÉLIORATION AJOUTÉE (libellés d'action variés : moins de répétitions) ===
+  cta_online_form: "Preencher o formulário",
+  cta_start_report: "Iniciar a minha denúncia",
 };

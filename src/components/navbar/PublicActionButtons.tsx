@@ -19,10 +19,47 @@ interface PublicActionButtonsProps {
 }
 
 // === AMÉLIORATION AJOUTÉE (barre du haut au bleu ACTIVA) === même bleu que le corps de page (#1449B0). Contour du bouton « Suivre » neutre.
+/**
+ * === AMÉLIORATION AJOUTÉE (moins de répétitions de « Signaler une préoccupation ») ===
+ * Vrai tant que le bouton principal du haut de l'accueil (#hero-btn-new-alert)
+ * est visible à l'écran. Le bouton de l'en-tête se replie alors, pour ne pas
+ * afficher deux fois la même action côte à côte ; il revient dès que le
+ * visiteur fait défiler la page, et sur toutes les autres pages. Un
+ * MutationObserver suit l'apparition/disparition du bouton au changement de
+ * page ; sans IntersectionObserver (très vieux navigateurs), rien ne change.
+ */
+function useHeroCtaVisible(): boolean {
+  const [visible, setVisible] = React.useState(false);
+  React.useEffect(() => {
+    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') return;
+    let watched: Element | null = null;
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) setVisible(e.isIntersecting);
+    });
+    const sync = () => {
+      const el = document.getElementById('hero-btn-new-alert');
+      if (el === watched) return;
+      if (watched) io.unobserve(watched);
+      watched = el;
+      if (el) io.observe(el);
+      else setVisible(false);
+    };
+    sync();
+    const mo = new MutationObserver(sync);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      mo.disconnect();
+      io.disconnect();
+    };
+  }, []);
+  return visible;
+}
+
 export const PublicActionButtons: React.FC<PublicActionButtonsProps> = ({
   t,
   setCurrentTab,
 }) => {
+  const heroCtaVisible = useHeroCtaVisible();
   return (
     <>
       {/* === AMÉLIORATION AJOUTÉE (correctif débordement en-tête)
@@ -62,7 +99,13 @@ export const PublicActionButtons: React.FC<PublicActionButtonsProps> = ({
       <button
         id="nav-btn-new-alert"
         onClick={() => setCurrentTab('new_alert')}
-        className="order-3 lg:order-none flex items-center gap-1.5 px-2.5 xl:px-3.5 py-2 rounded-xl bg-[#1449B0] hover:bg-[#0F3C93] text-white text-xs font-bold shadow-sm transition whitespace-nowrap"
+        // === AMÉLIORATION AJOUTÉE (moins de répétitions) === replié (largeur 0,
+        // invisible, hors tabulation) tant que le bouton principal de l'accueil est à l'écran.
+        aria-hidden={heroCtaVisible || undefined}
+        tabIndex={heroCtaVisible ? -1 : undefined}
+        className={`order-3 lg:order-none flex items-center gap-1.5 py-2 rounded-xl bg-[#1449B0] hover:bg-[#0F3C93] text-white text-xs font-bold shadow-sm whitespace-nowrap overflow-hidden transition-all duration-500 ease-out ${
+          heroCtaVisible ? 'max-w-0 px-0 opacity-0 pointer-events-none -ml-2' : 'max-w-[280px] px-2.5 xl:px-3.5 opacity-100'
+        }`}
         // === AMÉLIORATION AJOUTÉE (débordement en-tête 640–1279px) ===
         // Libellé affiché à partir de `xl` seulement : entre `sm` et
         // `xl`, le logo complet + « Suivre mon signalement » +
