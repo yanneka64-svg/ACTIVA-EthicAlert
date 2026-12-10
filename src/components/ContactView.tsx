@@ -7,6 +7,10 @@ import { BrandPageHero } from './ui/BrandBlue';
 
 interface ContactViewProps {
   lang: Language;
+  // === AMÉLIORATION AJOUTÉE (pages « Ligne d'assistance » et « Nous contacter »
+  // fusionnées) === `embedded` : rendu sans bandeau de titre, comme une section
+  // de la page fusionnée (HelplineView). Absent : page autonome, inchangée.
+  embedded?: boolean;
 }
 
 // === AMÉLIORATION AJOUTÉE (Phase 27 — onglet Contact réel) ===
@@ -25,7 +29,7 @@ const CONTACT_EMAIL = 'activa.whistleblowing@group-activa.com';
  * routing/routes.ts et App.tsx) présentant les deux canaux réels du Groupe
  * (WhatsApp Business, e-mail dédié), fidèle à la capture fournie.
  */
-export const ContactView: React.FC<ContactViewProps> = ({ lang }) => {
+export const ContactView: React.FC<ContactViewProps> = ({ lang, embedded = false }) => {
   const t = TRANSLATIONS[lang];
   const [copiedField, setCopiedField] = useState<'phone' | 'email' | null>(null);
 
@@ -60,8 +64,8 @@ export const ContactView: React.FC<ContactViewProps> = ({ lang }) => {
   // bandeau. L'ancien en-tête reste dans le code, masqué.
   return (
     <>
-    <BrandPageHero Icon={MessageCircle} title={t.contact_title} subtitle={t.contact_subtitle} />
-    <div className="relative z-10 -mt-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 space-y-5">
+    {!embedded && <BrandPageHero Icon={MessageCircle} title={t.contact_title} subtitle={t.contact_subtitle} />}
+    <div className={embedded ? 'relative space-y-5' : 'relative z-10 -mt-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 space-y-5'}>
       <div className="hidden max-w-2xl space-y-3">
         <h1 className="activa-enter text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight" style={{ '--d': '0ms' } as React.CSSProperties}>{t.contact_title}</h1>
         <div className="activa-draw-x w-12 h-1 rounded-full bg-gradient-to-r from-blue-600 to-sky-400" style={{ '--d': '150ms' } as React.CSSProperties} />
@@ -76,7 +80,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ lang }) => {
         <span aria-hidden="true" className="pointer-events-none absolute -left-20 -top-24 w-72 h-72 rounded-full bg-emerald-300/20 blur-3xl" />
         <div className="relative space-y-4">
           <div className="flex items-center gap-3.5">
-            <span className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shrink-0 shadow-lg shadow-emerald-600/30">
+            <span className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-white flex items-center justify-center shrink-0 shadow-lg shadow-emerald-600/30">
               <MessageCircle className="w-7 h-7" strokeWidth={1.75} />
             </span>
             <div>
@@ -110,7 +114,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ lang }) => {
             target="_blank"
             rel="noopener noreferrer"
             id="btn-open-whatsapp"
-            className="activa-shine group inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 hover:shadow-xl hover:shadow-emerald-600/35 hover:-translate-y-0.5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200"
+            className="activa-shine group inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 hover:shadow-xl hover:shadow-emerald-600/35 hover:-translate-y-0.5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200"
           >
             <MessageCircle className="w-4 h-4" strokeWidth={1.75} />
             <span>{t.contact_whatsapp_btn}</span>
@@ -144,7 +148,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ lang }) => {
         <span aria-hidden="true" className="pointer-events-none absolute -left-20 -top-24 w-72 h-72 rounded-full bg-sky-300/20 blur-3xl" />
         <div className="relative space-y-4">
           <div className="flex items-center gap-3.5">
-            <span className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 text-white flex items-center justify-center shrink-0 shadow-lg shadow-blue-600/30">
+            <span className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white flex items-center justify-center shrink-0 shadow-lg shadow-blue-600/20">
               <Mail className="w-7 h-7" strokeWidth={1.75} />
             </span>
             <div>

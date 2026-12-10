@@ -62,7 +62,10 @@ export const PublicNavLinks: React.FC<PublicNavLinksProps> = ({
       </button>
 
       {/* === AMÉLIORATION AJOUTÉE (ligne d'assistance téléphonique) === */}
+      {/* === AMÉLIORATION AJOUTÉE (pages fusionnées) === lien masqué : la ligne
+          d'assistance est désormais dans « Nous contacter ». */}
       <button
+        hidden
         id="nav-btn-helpline"
         onClick={() => setCurrentTab('helpline')}
         className={`order-2 px-3 py-2 text-xs xl:text-sm whitespace-nowrap font-semibold transition border-b-2 ${
@@ -82,7 +85,7 @@ export const PublicNavLinks: React.FC<PublicNavLinksProps> = ({
         id="nav-btn-contact"
         onClick={() => setCurrentTab('contact')}
         className={`order-3 px-3 py-2 text-xs xl:text-sm whitespace-nowrap font-semibold transition border-b-2 ${
-          currentTab === 'contact'
+          currentTab === 'contact' || currentTab === 'helpline'
             ? 'border-[#1449B0] text-[#1449B0]'
             : 'border-transparent text-slate-600 hover:text-[#1449B0]'
         }`}

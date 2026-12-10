@@ -157,7 +157,7 @@ export const FaqView: React.FC<FaqViewProps> = ({ lang, onStartNewAlert, onGoToT
 
       {/* Même appel à l'action qu'ailleurs sur le site — jamais un cul-de-sac. */}
       <div
-        className="activa-enter relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[24px] bg-[radial-gradient(900px_400px_at_85%_0%,#2B63D6_0%,#1449B0_50%,#0D357F_100%)] p-6 sm:p-7 shadow-[0_24px_50px_-26px_rgb(11_37_69/0.7)]"
+        className="activa-enter relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[24px] bg-[radial-gradient(900px_400px_at_85%_0%,#5A86D4_0%,#3463B6_48%,#2A5299_100%)] p-6 sm:p-7 shadow-[0_24px_50px_-26px_rgb(11_37_69/0.7)]"
         style={{ '--d': '700ms' } as React.CSSProperties}
       >
         <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 w-64 h-64 rounded-full bg-sky-400/20 blur-3xl" />

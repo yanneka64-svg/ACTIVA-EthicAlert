@@ -35,11 +35,13 @@ export interface ChannelShowcaseProps {
   availability: string;
 }
 
-/** Dégradés par canal : bleu ACTIVA (en ligne), vert WhatsApp, indigo (e-mail). */
+/** Dégradés par canal : bleu ACTIVA (en ligne), vert WhatsApp, indigo (e-mail).
+ * === AMÉLIORATION AJOUTÉE (couleurs adoucies) === teintes plus claires ; les
+ * couleurs pleines des boutons (`solid`) restent sombres pour la lisibilité. */
 const ACCENTS = [
-  { grad: 'from-[#3B74E6] via-[#1F55C4] to-[#0F3C93]', solid: '#1449B0', soft: 'bg-[#EEF3FC]', text: 'text-[#1449B0]' },
-  { grad: 'from-[#2FD27A] via-[#1BAA6A] to-[#0E7A57]', solid: '#128C5E', soft: 'bg-[#E8F8EF]', text: 'text-[#0E7A57]' },
-  { grad: 'from-[#7A8CFF] via-[#5267F0] to-[#3341C4]', solid: '#3F51D6', soft: 'bg-[#EEF0FF]', text: 'text-[#3341C4]' },
+  { grad: 'from-[#6A93E0] via-[#4371CB] to-[#2C59AE]', solid: '#1449B0', soft: 'bg-[#EEF3FC]', text: 'text-[#1449B0]' },
+  { grad: 'from-[#5FD39B] via-[#37B17E] to-[#23906A]', solid: '#128C5E', soft: 'bg-[#E8F8EF]', text: 'text-[#0E7A57]' },
+  { grad: 'from-[#98A6FF] via-[#7183F0] to-[#5463D6]', solid: '#3F51D6', soft: 'bg-[#EEF0FF]', text: 'text-[#3341C4]' },
 ];
 const accentOf = (i: number) => ACCENTS[i % ACCENTS.length];
 
@@ -393,7 +395,7 @@ function PhoneScreenOnline() {
           activa-alertes.com
         </div>
       </div>
-      <div className="m-3 rounded-2xl bg-gradient-to-br from-[#2B5FC8] to-[#0F3C93] p-3.5 text-white activa-chat-in">
+      <div className="m-3 rounded-2xl bg-gradient-to-br from-[#5B84D6] to-[#3463B6] p-3.5 text-white activa-chat-in">
         <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-white/70">Étape 2 sur 4</p>
         <p className="mt-1 text-[14px] font-extrabold leading-tight">Décrivez la situation</p>
         <div className="mt-2.5 grid grid-cols-4 gap-1">
@@ -421,7 +423,7 @@ function PhoneScreenOnline() {
         </div>
       </div>
       <div className="mt-auto p-3">
-        <div className="activa-chat-in rounded-xl bg-[#1449B0] py-2.5 text-center text-[11.5px] font-bold text-white shadow-[0_10px_20px_-10px_rgb(20_73_176/0.9)]" style={{ animationDelay: '1000ms' }}>
+        <div className="activa-chat-in rounded-xl bg-[#1449B0] py-2.5 text-center text-[11.5px] font-bold text-white shadow-[0_10px_20px_-10px_rgb(20_73_176/0.4)]" style={{ animationDelay: '1000ms' }}>
           Envoyer en toute sécurité
         </div>
       </div>
