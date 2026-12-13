@@ -96,6 +96,19 @@ interface HowItWorksCardProps {
   textLang?: string;
 }
 
+// === AMÉLIORATION AJOUTÉE (numéros et titres des étapes revus) === présentation des
+// cartes « Comment ça marche ? ». En développement, `?etapes=A|B|C` permet de
+// comparer les propositions.
+const STEP_CARD_VARIANT_DEFAULT: 'actuel' | 'A' | 'B' | 'C' = 'actuel';
+const STEP_CARD_VARIANT: 'actuel' | 'A' | 'B' | 'C' = (() => {
+  const env = (import.meta as unknown as { env?: Record<string, unknown> }).env ?? {};
+  if (env.DEV === true && typeof window !== 'undefined') {
+    const v = new URLSearchParams(window.location.search).get('etapes');
+    if (v === 'A' || v === 'B' || v === 'C') return v;
+  }
+  return STEP_CARD_VARIANT_DEFAULT;
+})();
+
 function HowItWorksCard({ idx, Icon, title, desc, toneClass, category, backTitle, backDesc, backButtonLabel, stepLabel = `Étape ${idx + 1} · ${category}`, toneSolidClass = 'bg-[#1449B0] ', flipHint, toneTextClass = 'text-[#1449B0]', toneChipClass = 'bg-[#EEF3FB] text-[#1449B0]', textLang }: HowItWorksCardProps) {
   const [flipped, setFlipped] = React.useState(false);
 
@@ -137,10 +150,49 @@ function HowItWorksCard({ idx, Icon, title, desc, toneClass, category, backTitle
             </span>
           </div>
           <div className="flex-1 flex flex-col gap-2 p-5">
+            {/* === AMÉLIORATION AJOUTÉE (numéros et titres des étapes revus) === sur demande
+                explicite : trois propositions (A, B, C) ; l'en-tête précédent reste ci-dessous. */}
+            {STEP_CARD_VARIANT === 'A' && (
+              <>
+                <div className="flex items-start justify-between gap-3">
+                  <span aria-hidden="true" className="text-[44px] leading-none font-extrabold text-[#1449B0] tabular-nums">{idx + 1}</span>
+                  <Icon className="w-6 h-6 text-slate-400" strokeWidth={1.75} />
+                </div>
+                <h4 className="mt-3 text-xl font-extrabold text-[#0B2545] leading-tight">
+                  <span className="sr-only">{stepLabel} — </span>{title}
+                </h4>
+                <span className="text-[13px] text-slate-500">{category}</span>
+              </>
+            )}
+            {STEP_CARD_VARIANT === 'B' && (
+              <>
+                <div className="flex items-center gap-3">
+                  <span aria-hidden="true" className="w-10 h-10 shrink-0 rounded bg-[#1449B0] text-white text-lg font-extrabold flex items-center justify-center tabular-nums">{idx + 1}</span>
+                  <h4 className="text-lg font-extrabold text-[#0B2545] leading-tight">
+                    <span className="sr-only">{stepLabel} — </span>{title}
+                  </h4>
+                </div>
+                <span className="mt-1 text-[13px] font-semibold text-[#1449B0]">{category}</span>
+              </>
+            )}
+            {STEP_CARD_VARIANT === 'C' && (
+              <>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[13px] font-semibold text-slate-500 tabular-nums">{stepLabel.split(' · ')[0]}</span>
+                  <Icon className={`w-6 h-6 ${toneTextClass}`} strokeWidth={1.75} />
+                </div>
+                <h4 className="mt-2 text-[22px] font-extrabold text-[#0B2545] leading-tight">{title}</h4>
+                <span className="text-sm font-semibold text-[#1449B0]">{category}</span>
+              </>
+            )}
+            {STEP_CARD_VARIANT === 'actuel' && (
+              <>
             <Icon className={`w-6 h-6 mb-2 ${toneTextClass}`} strokeWidth={1.75} />
             <span className={`text-[13px] font-semibold ${toneTextClass}`}>{stepLabel}</span>
             <span hidden className={`self-start px-2.5 py-1 rounded text-[11px] font-bold ${toneChipClass}`}>{stepLabel}</span>
             <h4 className="font-bold text-[#0B2545] text-base ">{title}</h4>
+              </>
+            )}
             {/* === AMÉLIORATION AJOUTÉE (texte justifié) === sur demande explicite. */}
             {/* Entre 1024 et 1279 px les 4 cartes sont trop étroites (≈ 190 px) :
                 texte aligné à gauche à ces largeurs pour éviter les grands blancs. */}
