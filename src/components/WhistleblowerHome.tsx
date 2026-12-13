@@ -99,7 +99,8 @@ interface HowItWorksCardProps {
 // === AMÉLIORATION AJOUTÉE (numéros et titres des étapes revus) === présentation des
 // cartes « Comment ça marche ? ». En développement, `?etapes=A|B|C` permet de
 // comparer les propositions.
-const STEP_CARD_VARIANT_DEFAULT: 'actuel' | 'A' | 'B' | 'C' = 'actuel';
+// Proposition A (grand numéro) retenue sur demande explicite.
+const STEP_CARD_VARIANT_DEFAULT: 'actuel' | 'A' | 'B' | 'C' = 'A';
 const STEP_CARD_VARIANT: 'actuel' | 'A' | 'B' | 'C' = (() => {
   const env = (import.meta as unknown as { env?: Record<string, unknown> }).env ?? {};
   if (env.DEV === true && typeof window !== 'undefined') {
