@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -40,14 +43,14 @@ export const CaseTimelineSection: React.FC<CaseTimelineSectionProps> = ({ select
           (a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
         );
         if (items.length === 0) {
-          return <div className="p-8 rounded-xl border border-dashed border-slate-200 text-center text-slate-500">{t.timeline_empty}</div>;
+          return <div className="p-8 rounded bg-slate-50 text-center text-slate-500">{t.timeline_empty}</div>;
         }
         return (
-          <ol className="relative border-l-2 border-slate-200 ml-2 space-y-5">
+          <ol className="relative ml-2 space-y-5">
             {items.map((item, i) => (
               <li key={i} className="ml-4">
-                <div className="absolute w-2.5 h-2.5 bg-blue-600 rounded-full -left-[5px] mt-1 border-2 border-white" />
-                <time className="text-[10px] font-bold text-slate-400 uppercase">
+                <div className="absolute w-2.5 h-2.5 bg-[#1449B0] rounded -left-[5px] mt-1 border-white" />
+                <time className="text-[10px] font-bold text-slate-400 ">
                   {new Date(item.timestamp).toLocaleDateString(lang === 'en' ? 'en-US' : lang === 'pt' ? 'pt-PT' : 'fr-FR', {
                     day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
                   })}

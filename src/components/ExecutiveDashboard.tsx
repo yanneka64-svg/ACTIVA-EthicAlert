@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Phase 7 — frontend completion plan) ===
  *
@@ -71,7 +74,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ lang, ac
   return (
     <div className="max-w-6xl mx-auto py-6 px-4 sm:px-6 lg:px-8 space-y-5">
       <div className="flex items-center gap-3">
-        <div className="w-11 h-11 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-700 shrink-0">
+        <div className="w-11 h-11 rounded bg-[#EEF3FB] flex items-center justify-center text-[#1449B0] shrink-0">
           <Landmark className="w-5 h-5" />
         </div>
         <div>
@@ -94,17 +97,17 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ lang, ac
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <section className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <section className="bg-white rounded shadow-sm p-5">
           <h3 className="text-xs font-bold text-slate-900 flex items-center gap-1.5 mb-3">
-            <TrendingUp className="w-4 h-4 text-blue-700" />
+            <TrendingUp className="w-4 h-4 text-[#1449B0]" />
             {t.exec_section_trend}
           </h3>
           <MiniLineChart data={trendData} height={160} />
         </section>
 
-        <section className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <section className="bg-white rounded shadow-sm p-5">
           <h3 className="text-xs font-bold text-slate-900 flex items-center gap-1.5 mb-3">
-            <Activity className="w-4 h-4 text-blue-700" />
+            <Activity className="w-4 h-4 text-[#1449B0]" />
             {t.exec_section_category}
           </h3>
           {categoryData.length === 0 ? (
@@ -115,7 +118,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ lang, ac
               <ul className="space-y-1.5 min-w-0 flex-1">
                 {categoryData.map((d, i) => (
                   <li key={i} className="flex items-center gap-1.5 text-[11px] text-slate-600 min-w-0">
-                    <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: d.color }} />
+                    <span className="w-2 h-2 rounded shrink-0" style={{ backgroundColor: d.color }} />
                     <span className="truncate flex-1">{d.label}</span>
                     <span className="font-bold text-slate-800 shrink-0">{d.value}</span>
                   </li>
@@ -126,8 +129,8 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ lang, ac
         </section>
       </div>
 
-      <div className="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-950 text-xs flex items-start gap-2.5">
-        <ShieldCheck className="w-4 h-4 text-indigo-700 shrink-0 mt-0.5" />
+      <div className="p-4 rounded bg-[#EEF3FB] text-[#0B2545] text-xs flex items-start gap-2.5">
+        <ShieldCheck className="w-4 h-4 text-[#1449B0] shrink-0 mt-0.5" />
         <span>{t.exec_confidentiality_note}</span>
       </div>
     </div>

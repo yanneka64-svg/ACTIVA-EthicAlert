@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor OperatorCaseDesk — extraction par
  * section) ===
@@ -36,8 +39,8 @@ export const OperatorBulkBar: React.FC<OperatorBulkBarProps> = ({
   setFollowupText,
 }) => {
   return (
-    <div className="flex items-center justify-between bg-blue-50 border border-blue-200 rounded-xl px-4 py-2.5 text-xs">
-      <span className="font-semibold text-blue-900">{t.op_selected_count.replace('{n}', String(selectedIds.size))}</span>
+    <div className="flex items-center justify-between bg-[#EEF3FB] rounded px-4 py-2.5 text-xs">
+      <span className="font-semibold text-[#0B2545]">{t.op_selected_count.replace('{n}', String(selectedIds.size))}</span>
       <div className="flex items-center gap-2">
         {cfg.rowAction === 'assign' && canAssign && (
           <Button

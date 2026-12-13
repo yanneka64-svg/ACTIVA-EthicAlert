@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor ControlPanel — extraction par
  * section) ===
@@ -38,18 +41,18 @@ export const AdvancedChartsRow: React.FC<AdvancedChartsRowProps> = ({
 }) => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
-      <section className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 lg:col-span-2">
+      <section className="bg-white rounded shadow-sm p-4 lg:col-span-2">
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-            <TrendingUp className="w-4 h-4 text-blue-700" />
+            <TrendingUp className="w-4 h-4 text-[#1449B0]" />
             {t.cp_section_trend}
           </h3>
-          <div className="flex items-center gap-1 bg-slate-50 rounded-lg p-0.5">
+          <div className="flex items-center gap-1 bg-slate-50 rounded p-0.5">
             {(['7d', '30d', '12m'] as TrendRange[]).map((r) => (
               <button
                 key={r}
                 onClick={() => setTrendRange(r)}
-                className={`px-2 py-1 rounded-md text-[10px] font-bold transition ${trendRange === r ? 'bg-white shadow-sm text-blue-700' : 'text-slate-500'}`}
+                className={`px-2 py-1 rounded text-[10px] font-bold transition ${trendRange === r ? 'bg-white shadow-sm text-[#1449B0]' : 'text-slate-500'}`}
               >
                 {r === '7d' ? t.cp_trend_7d : r === '30d' ? t.cp_trend_30d : t.cp_trend_12m}
               </button>
@@ -59,9 +62,9 @@ export const AdvancedChartsRow: React.FC<AdvancedChartsRowProps> = ({
         <MiniLineChart data={trendData} />
       </section>
 
-      <section className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+      <section className="bg-white rounded shadow-sm p-4">
         <h3 className="text-xs font-bold text-slate-900 flex items-center gap-1.5 mb-3">
-          <Activity className="w-4 h-4 text-blue-700" />
+          <Activity className="w-4 h-4 text-[#1449B0]" />
           {t.cp_section_category}
         </h3>
         {categoryData.length === 0 ? (
@@ -72,7 +75,7 @@ export const AdvancedChartsRow: React.FC<AdvancedChartsRowProps> = ({
             <ul className="space-y-1 min-w-0 flex-1">
               {categoryData.map((d, i) => (
                 <li key={i} className="flex items-center gap-1.5 text-[10px] text-slate-600 min-w-0">
-                  <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: d.color }} />
+                  <span className="w-2 h-2 rounded shrink-0" style={{ backgroundColor: d.color }} />
                   <span className="truncate flex-1">{d.label}</span>
                   <span className="font-bold text-slate-800 shrink-0">{d.value}</span>
                 </li>
@@ -82,9 +85,9 @@ export const AdvancedChartsRow: React.FC<AdvancedChartsRowProps> = ({
         )}
       </section>
 
-      <section className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+      <section className="bg-white rounded shadow-sm p-4">
         <h3 className="text-xs font-bold text-slate-900 flex items-center gap-1.5 mb-3">
-          <BarChart3 className="w-4 h-4 text-blue-700" />
+          <BarChart3 className="w-4 h-4 text-[#1449B0]" />
           {t.cp_section_priority}
         </h3>
         <MiniBarChart data={priorityBarData} />

@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Audit DevOps — P0 : plus de perte de données silencieuse) ===
  *
@@ -29,7 +32,7 @@ export const PersistFailureBanner: React.FC<PersistFailureBannerProps> = ({ t })
     <div
       id="persist-failure-banner"
       role="alert"
-      className="fixed bottom-20 left-1/2 -translate-x-1/2 z-[100] w-[calc(100%-2rem)] max-w-2xl rounded-xl border border-red-300 bg-red-50 text-red-900 shadow-lg p-4 flex items-start gap-3"
+      className="fixed bottom-20 left-1/2 -translate-x-1/2 z-[100] w-[calc(100%-2rem)] max-w-2xl rounded border-red-300 bg-red-50 text-red-900 shadow-lg p-4 flex items-start gap-3"
     >
       <AlertTriangle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" aria-hidden="true" />
       <div className="flex-1 text-sm">
@@ -39,7 +42,7 @@ export const PersistFailureBanner: React.FC<PersistFailureBannerProps> = ({ t })
       <button
         type="button"
         onClick={() => setFailure(null)}
-        className="shrink-0 rounded-md p-1 text-red-700 hover:bg-red-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+        className="shrink-0 rounded p-1 text-red-700 hover:bg-red-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
         aria-label={t.persist_failure_dismiss}
         title={t.persist_failure_dismiss}
       >

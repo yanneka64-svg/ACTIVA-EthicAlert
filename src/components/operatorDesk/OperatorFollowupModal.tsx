@@ -1,3 +1,5 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor OperatorCaseDesk — extraction par
  * section) ===
@@ -32,10 +34,10 @@ export const OperatorFollowupModal: React.FC<OperatorFollowupModalProps> = ({
 }) => {
   return (
     <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => setFollowupTargetIds(null)}>
-      <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-5 space-y-3" onClick={(e) => e.stopPropagation()}>
+      <div className="bg-white rounded shadow-xl max-w-md w-full p-5 space-y-3" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between">
           <h3 className="font-bold text-slate-900">{t.op_followup_title}</h3>
-          <button onClick={() => setFollowupTargetIds(null)} className="p-1 rounded-lg text-slate-400 hover:bg-slate-100"><X className="w-4 h-4" /></button>
+          <button onClick={() => setFollowupTargetIds(null)} className="p-1 rounded text-slate-400 hover:bg-slate-100"><X className="w-4 h-4" /></button>
         </div>
         <p className="text-xs text-slate-500">{t.op_followup_count.replace('{n}', String(followupTargetIds.length))}</p>
         <textarea
@@ -43,7 +45,7 @@ export const OperatorFollowupModal: React.FC<OperatorFollowupModalProps> = ({
           onChange={(e) => setFollowupText(e.target.value)}
           placeholder={defaultFollowupMessage}
           rows={4}
-          className="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm"
+          className="w-full px-3 py-2 border border-slate-300 rounded text-sm"
         />
         <div className="flex justify-end gap-2">
           <Button variant="secondary" size="sm" onClick={() => setFollowupTargetIds(null)}>{t.btn_cancel}</Button>

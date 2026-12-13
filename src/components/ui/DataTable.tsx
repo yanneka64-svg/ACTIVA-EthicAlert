@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Phase 0 — design system foundation) ===
  *
@@ -52,7 +55,7 @@ export function DataTable<T>({ columns, rows, getRowKey, onRowClick, hideRowClic
   return (
     <>
       {/* Desktop / tablet: real table */}
-      <div className="hidden sm:block overflow-x-auto rounded-2xl border border-slate-200">
+      <div className="hidden sm:block overflow-x-auto rounded border-slate-200">
         <table className="min-w-full divide-y divide-slate-200 text-xs">
           <thead className="bg-slate-50">
             <tr>
@@ -66,7 +69,7 @@ export function DataTable<T>({ columns, rows, getRowKey, onRowClick, hideRowClic
                   contenante défile déjà horizontalement au besoin
                   (`overflow-x-auto` sur le conteneur). */}
               {columns.map((col) => (
-                <th key={col.key} className="px-4 py-2.5 text-left align-middle font-bold text-slate-600 uppercase tracking-wide text-[10px] whitespace-nowrap">
+                <th key={col.key} className="px-4 py-2.5 text-left align-middle font-bold text-slate-600 text-[10px] whitespace-nowrap">
                   {col.header}
                 </th>
               ))}
@@ -114,7 +117,7 @@ export function DataTable<T>({ columns, rows, getRowKey, onRowClick, hideRowClic
           <div
             key={getRowKey(row)}
             onClick={() => onRowClick?.(row)}
-            className={`bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-1.5 ${onRowClick ? 'cursor-pointer active:bg-slate-50' : ''}`}
+            className={`bg-white rounded shadow-sm p-4 space-y-1.5 ${onRowClick ? 'cursor-pointer active:bg-slate-50' : ''}`}
           >
             {columns
               .filter((col) => !col.hideOnMobile)

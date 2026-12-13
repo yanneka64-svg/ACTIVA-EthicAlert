@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor ReportingDashboard — extraction par
  * section) ===
@@ -23,11 +26,11 @@ export const ReportingHeader: React.FC<ReportingHeaderProps> = ({
   setShowExportModal,
 }) => {
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+    <div className="bg-white rounded shadow-sm p-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-slate-100">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <BarChart3 className="w-5 h-5 text-blue-700" />
+            <BarChart3 className="w-5 h-5 text-[#1449B0]" />
             <h2 className="text-xl font-bold text-slate-900">
               {t.reporting_title}
             </h2>
@@ -49,7 +52,7 @@ export const ReportingHeader: React.FC<ReportingHeaderProps> = ({
           <button
             id="btn-export-report"
             onClick={() => setShowExportModal(true)}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-xs transition"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-[#1449B0] hover:bg-[#1449B0] text-white font-bold shadow-xs transition"
           >
             <FileSpreadsheet className="w-4 h-4 text-emerald-300" />
             <span>{t.report_btn_export}</span>

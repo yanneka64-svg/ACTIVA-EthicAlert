@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor ReportingDashboard — extraction par
  * section) ===
@@ -39,7 +42,7 @@ export const ReportingExportModal: React.FC<ReportingExportModalProps> = ({
 }) => {
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-4 text-xs">
+      <div className="bg-white rounded shadow-2xl max-w-md w-full p-6 space-y-4 text-xs">
         <h3 className="text-sm font-bold text-slate-900">{t.export_modal_title}</h3>
 
         <div>
@@ -50,8 +53,8 @@ export const ReportingExportModal: React.FC<ReportingExportModalProps> = ({
                 key={fmt}
                 type="button"
                 onClick={() => setExportFormat(fmt)}
-                className={`flex-1 px-2.5 py-2 rounded-lg text-[11px] font-bold border transition ${
-                  exportFormat === fmt ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-slate-200 hover:border-blue-300'
+                className={`flex-1 px-2.5 py-2 rounded text-[11px] font-bold transition ${
+                  exportFormat === fmt ? 'bg-[#1449B0] text-white border-[#1449B0]' : 'bg-white text-slate-600 hover:border-[#EEF3FB]'
                 }`}
               >
                 {fmt === 'csv' ? t.export_modal_format_csv : t.export_modal_format_pdf}
@@ -65,7 +68,7 @@ export const ReportingExportModal: React.FC<ReportingExportModalProps> = ({
             <label className="block font-semibold text-slate-700 mb-1.5">{t.export_modal_fields}</label>
             <div className="space-y-1.5">
               {EXPORT_FIELD_GROUPS.map((g) => (
-                <label key={g.key} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                <label key={g.key} className="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-slate-50 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={exportFields.has(g.key)}
@@ -75,7 +78,7 @@ export const ReportingExportModal: React.FC<ReportingExportModalProps> = ({
                       else next.delete(g.key);
                       setExportFields(next);
                     }}
-                    className="rounded text-blue-600 focus:ring-blue-500"
+                    className="rounded text-[#1449B0] focus:ring-[#1449B0]"
                   />
                   <span className="text-slate-700">{({ general: t.rep_group_general, status_dates: t.rep_group_status_dates, geo: t.rep_group_country_entity, persons: t.rep_group_persons, corrective: t.rep_group_measures } as Record<string, string>)[g.key] ?? g.label}</span>
                 </label>
@@ -84,8 +87,8 @@ export const ReportingExportModal: React.FC<ReportingExportModalProps> = ({
           </div>
         )}
 
-        <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
-          <button type="button" onClick={() => setShowExportModal(false)} className="px-3 py-1.5 text-slate-600 rounded-lg hover:bg-slate-100">
+        <div className="flex justify-end gap-2 pt-2 border-slate-100">
+          <button type="button" onClick={() => setShowExportModal(false)} className="px-3 py-1.5 text-slate-600 rounded hover:bg-slate-100">
             {t.btn_cancel}
           </button>
           <button
@@ -102,7 +105,7 @@ export const ReportingExportModal: React.FC<ReportingExportModalProps> = ({
               else handlePrint();
             }}
             disabled={exportFormat === 'csv' && exportFields.size === 0}
-            className="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white font-bold"
+            className="px-4 py-1.5 rounded bg-[#1449B0] hover:bg-[#1449B0] disabled:opacity-40 text-white font-bold"
           >
             {t.export_modal_export}
           </button>

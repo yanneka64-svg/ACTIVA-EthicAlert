@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -42,21 +45,21 @@ export const PersonsSection: React.FC<PersonsSectionProps> = ({
       {(['subject', 'witness'] as const).map((kind) => {
         const list = kind === 'subject' ? selectedAlert.involvedPersons : selectedAlert.witnesses;
         return (
-          <div key={kind} className="p-4 rounded-xl border border-slate-200">
+          <div key={kind} className="p-4 rounded border-slate-200">
             <div className="flex items-center justify-between mb-2">
               <h5 className="font-bold text-slate-900">
                 {(kind === 'subject' ? t.inv_persons_involved_n : t.inv_witnesses_n).replace('{n}', String(list.length))}
               </h5>
               <button
                 onClick={() => setAddPersonKind(kind)}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-blue-200 text-blue-700 hover:bg-blue-50 font-semibold"
+                className="flex items-center gap-1 px-2.5 py-1 rounded text-[#1449B0] hover:bg-[#EEF3FB] font-semibold"
               >
                 <Plus className="w-3.5 h-3.5" />
                 {t.case_btn_add}
               </button>
             </div>
             {list.length === 0 ? (
-              <p className="text-slate-400 italic">{t.inv_not_specified}</p>
+              <p className="text-slate-400 ">{t.inv_not_specified}</p>
             ) : (
               <div className="space-y-1.5">
                 {list.map((p) => (

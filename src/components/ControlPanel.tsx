@@ -1,3 +1,5 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
 /**
  * === AMÉLIORATION AJOUTÉE (Phase 5 — frontend completion plan) ===
  *
@@ -500,14 +502,15 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({ lang, activeUser, on
         topCategories={topCategories}
       />
 
+      {/* === AMÉLIORATION AJOUTÉE (sobriété visuelle) === titre de section sans filets. */}
       <div className="flex items-center gap-2">
-        <span className="h-px flex-1 bg-slate-200" />
+        <span hidden className="h-px flex-1 bg-slate-200" />
         {/* === AMÉLIORATION AJOUTÉE (Audit frontend — Phase 3, contraste) ===
             text-slate-400 à cette taille ne passe pas le seuil WCAG AA
             (mesuré via axe-core) ; text-slate-500 restait tout juste
             insuffisant (4.46:1, minimum 4.5:1) — text-slate-600 y remédie. */}
-        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">{t.db_advanced_section_title}</span>
-        <span className="h-px flex-1 bg-slate-200" />
+        <span className="text-sm font-bold text-slate-700">{t.db_advanced_section_title}</span>
+        <span hidden className="h-px flex-1 bg-slate-200" />
       </div>
 
       {/* Charts row */}

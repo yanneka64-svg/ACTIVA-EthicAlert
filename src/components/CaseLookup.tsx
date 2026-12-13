@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * ACTIVA Hotline — Phase 4: Case ID Lookup (real Firebase Auth + Firestore)
  *
@@ -178,7 +181,7 @@ export const CaseLookup: React.FC<CaseLookupProps> = ({ lang }) => {
   if (!configured) {
     return (
       <div className="max-w-xl mx-auto py-16 px-4 text-center">
-        <div className="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center mx-auto mb-4 text-amber-600">
+        <div className="w-14 h-14 rounded bg-amber-50 border-amber-200 flex items-center justify-center mx-auto mb-4 text-amber-600">
           <AlertTriangle className="w-7 h-7" />
         </div>
         <h2 className="text-lg font-bold text-slate-900">{t.fb_lookup_not_configured_title}</h2>
@@ -189,11 +192,11 @@ export const CaseLookup: React.FC<CaseLookupProps> = ({ lang }) => {
 
   return (
     <div className="max-w-3xl mx-auto py-8 px-4 sm:px-6 lg:px-8 space-y-6">
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+      <div className="bg-white rounded shadow-sm p-6">
         <div className="flex items-center gap-2 mb-1">
-          <ShieldAlert className="w-5 h-5 text-blue-700" />
+          <ShieldAlert className="w-5 h-5 text-[#1449B0]" />
           <h2 className="text-xl font-bold text-slate-900">{t.fb_lookup_title}</h2>
-          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-900 border border-purple-200 uppercase">
+          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-900 border-purple-200 ">
             Beta
           </span>
         </div>
@@ -201,20 +204,20 @@ export const CaseLookup: React.FC<CaseLookupProps> = ({ lang }) => {
       </div>
 
       {authLoading ? (
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-10 text-center text-xs text-slate-500">
+        <div className="bg-white rounded shadow-sm p-10 text-center text-xs text-slate-500">
           {t.fb_lookup_loading}
         </div>
       ) : !user ? (
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 max-w-md mx-auto">
+        <div className="bg-white rounded shadow-sm p-6 max-w-md mx-auto">
           <div className="text-center mb-5">
-            <div className="w-12 h-12 rounded-xl bg-[#0B2545] flex items-center justify-center mx-auto mb-3">
+            <div className="w-12 h-12 rounded bg-[#0B2545] flex items-center justify-center mx-auto mb-3">
               <Lock className="w-6 h-6 text-amber-400" />
             </div>
             <h3 className="text-sm font-bold text-slate-900">{t.fb_lookup_login_title}</h3>
           </div>
 
           {loginError && (
-            <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium">
+            <div className="mb-4 p-3 rounded bg-rose-50 border-rose-200 text-rose-800 text-xs font-medium">
               {loginError}
             </div>
           )}
@@ -229,7 +232,7 @@ export const CaseLookup: React.FC<CaseLookupProps> = ({ lang }) => {
                 onChange={(e) => setEmail(e.target.value)}
                 /* === AMÉLIORATION AJOUTÉE : exemple de saisie retiré */
                 required
-                className="w-full px-3 py-2.5 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="w-full px-3 py-2.5 text-xs border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none"
               />
             </div>
             <div>
@@ -240,14 +243,14 @@ export const CaseLookup: React.FC<CaseLookupProps> = ({ lang }) => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full px-3 py-2.5 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="w-full px-3 py-2.5 text-xs border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none"
               />
             </div>
             <button
               type="submit"
               id="fb-lookup-login-submit"
               disabled={loggingIn}
-              className="w-full py-2.5 rounded-xl bg-[#0B2545] hover:bg-[#134074] disabled:opacity-60 text-white text-xs font-bold shadow transition flex items-center justify-center gap-2"
+              className="w-full py-2.5 rounded bg-[#0B2545] hover:bg-[#0B2545] disabled:opacity-60 text-white text-xs font-bold shadow transition flex items-center justify-center gap-2"
             >
               <Lock className="w-4 h-4 text-amber-400" />
               <span>{loggingIn ? t.fb_lookup_login_pending : t.fb_lookup_login_button}</span>
@@ -257,9 +260,9 @@ export const CaseLookup: React.FC<CaseLookupProps> = ({ lang }) => {
       ) : (
         <>
           {/* Signed-in banner */}
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="bg-white rounded shadow-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <UserCircle2 className="w-8 h-8 text-blue-700" />
+              <UserCircle2 className="w-8 h-8 text-[#1449B0]" />
               <div>
                 <div className="text-xs font-bold text-slate-900">{user.email}</div>
                 <div className="text-[11px] text-slate-500">
@@ -272,7 +275,7 @@ export const CaseLookup: React.FC<CaseLookupProps> = ({ lang }) => {
             </div>
             <button
               onClick={handleSignOut}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold transition self-start sm:self-auto"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded text-slate-600 hover:bg-slate-50 text-xs font-semibold transition self-start sm:self-auto"
             >
               <LogOut className="w-3.5 h-3.5" />
               {t.fb_lookup_sign_out}
@@ -280,7 +283,7 @@ export const CaseLookup: React.FC<CaseLookupProps> = ({ lang }) => {
           </div>
 
           {/* Search form */}
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <div className="bg-white rounded shadow-sm p-6">
             <label className="block text-xs font-semibold text-slate-700 mb-1 flex items-center gap-1.5">
               <KeyRound className="w-3.5 h-3.5 text-slate-500" />
               {t.fb_lookup_search_label}
@@ -292,13 +295,13 @@ export const CaseLookup: React.FC<CaseLookupProps> = ({ lang }) => {
                 value={caseIdInput}
                 onChange={(e) => setCaseIdInput(e.target.value)}
                 /* === AMÉLIORATION AJOUTÉE : exemple de saisie retiré (était placeholder={t.fb_lookup_search_placeholder}) */
-                className="flex-1 px-3 py-2.5 text-xs font-mono border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="flex-1 px-3 py-2.5 text-xs tabular-nums border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none"
               />
               <button
                 type="submit"
                 id="fb-lookup-search-submit"
                 disabled={searching || !caseIdInput.trim()}
-                className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-bold shadow transition"
+                className="flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-[#1449B0] hover:bg-[#1449B0] disabled:opacity-50 text-white text-xs font-bold shadow transition"
               >
                 <Search className="w-4 h-4" />
                 {searching ? t.fb_lookup_searching : t.fb_lookup_search_button}
@@ -309,39 +312,39 @@ export const CaseLookup: React.FC<CaseLookupProps> = ({ lang }) => {
 
           {/* Result / errors */}
           {searchError === 'not_found' && (
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center gap-2">
+            <div className="p-4 rounded bg-slate-50 text-xs text-slate-600 flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-slate-400 shrink-0" />
               {t.fb_lookup_not_found}
             </div>
           )}
           {searchError === 'access_denied' && (
-            <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-center gap-2">
+            <div className="p-4 rounded bg-rose-50 border-rose-200 text-xs text-rose-800 flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 text-rose-600 shrink-0" />
               {t.fb_lookup_access_denied}
             </div>
           )}
           {searchError === 'generic' && (
-            <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800">
+            <div className="p-4 rounded bg-rose-50 border-rose-200 text-xs text-rose-800">
               <div className="flex items-center gap-2 font-semibold">
                 <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
                 {t.fb_lookup_error_generic}
               </div>
-              {searchErrorDetail && <div className="mt-1 text-[11px] text-rose-700 font-mono">{searchErrorDetail}</div>}
+              {searchErrorDetail && <div className="mt-1 text-[11px] text-rose-700 tabular-nums">{searchErrorDetail}</div>}
             </div>
           )}
 
           {searchResult && (
-            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div className="bg-white rounded shadow-sm overflow-hidden">
               <div className="bg-[#0B2545] p-5 text-white flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <div className="font-mono text-lg font-extrabold">{searchResult.caseNumber}</div>
+                  <div className="tabular-nums text-lg font-extrabold">{searchResult.caseNumber}</div>
                   <div className="text-[11px] text-slate-300">{searchResult.id}</div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 border border-white/20">
+                  <span className="px-2.5 py-1 rounded text-[11px] font-bold bg-white/10 border-white/20">
                     {CASE_STATUS_LABELS[searchResult.status]?.[lang === 'en' ? 'en' : 'fr'] || searchResult.status}
                   </span>
-                  <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold border ${PRIORITY_BADGE[searchResult.priority] || PRIORITY_BADGE.low}`}>
+                  <span className={`px-2.5 py-1 rounded text-[11px] font-bold ${PRIORITY_BADGE[searchResult.priority] || PRIORITY_BADGE.low}`}>
                     {searchResult.priority.toUpperCase()} · {searchResult.riskScore}
                   </span>
                 </div>
@@ -378,7 +381,7 @@ export const CaseLookup: React.FC<CaseLookupProps> = ({ lang }) => {
                   </div>
                   <div>
                     <span className="text-slate-500 block">{t.fb_lookup_field_assignee}</span>
-                    <span className="font-mono text-[11px] text-slate-800">{searchResult.assignee || '—'}</span>
+                    <span className="tabular-nums text-[11px] text-slate-800">{searchResult.assignee || '—'}</span>
                   </div>
                   <div>
                     <span className="text-slate-500 block">{t.fb_lookup_field_reporting_mode}</span>
@@ -388,12 +391,12 @@ export const CaseLookup: React.FC<CaseLookupProps> = ({ lang }) => {
 
                 <div>
                   <span className="text-slate-500 block mb-1">{t.fb_lookup_field_description}</span>
-                  <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-slate-700 leading-relaxed whitespace-pre-wrap max-h-40 overflow-y-auto">
+                  <div className="p-3 bg-slate-50 rounded text-slate-700 leading-relaxed whitespace-pre-wrap max-h-40 overflow-y-auto">
                     {searchResult.description}
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-[11px] flex items-start gap-2">
+                <div className="p-3 rounded bg-amber-50 border-amber-200 text-amber-900 text-[11px] flex items-start gap-2">
                   <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <span>{t.fb_lookup_subcollections_note}</span>
                 </div>

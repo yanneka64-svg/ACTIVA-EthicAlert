@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 import React, { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { Language, UserProfile } from '../types';
@@ -149,7 +152,7 @@ export const AdminConfigView: React.FC<AdminConfigViewProps> = ({
           mais seulement quand un message est réellement présent — plus de
           carte vide en permanence au-dessus des tableaux. */}
       {saveBanner && (
-        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
+        <div className="p-3 rounded bg-emerald-50 border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 text-emerald-600" />
           <span>{saveBanner}</span>
         </div>

@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -126,12 +129,12 @@ export const CaseDetailHeader: React.FC<CaseDetailHeaderProps> = ({
           two-line asymmetric header exactly. */}
       <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
         <div className="flex items-start gap-3 min-w-0">
-          <span className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 shrink-0 mt-0.5">
+          <span className="w-11 h-11 rounded bg-[#EEF3FB] flex items-center justify-center text-[#1449B0] shrink-0 mt-0.5">
             <FolderOpen className="w-5 h-5" />
           </span>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-mono text-xl sm:text-2xl font-extrabold text-slate-900">
+              <h1 className="tabular-nums text-xl sm:text-2xl font-extrabold text-slate-900">
                 {selectedAlert.trackingNumber}
               </h1>
               {getPriorityBadge(selectedAlert)}
@@ -152,7 +155,7 @@ export const CaseDetailHeader: React.FC<CaseDetailHeaderProps> = ({
                   "Dossier escaladé" ci-dessous, elle, reste visible en
                   permanence comme trace historique. */}
               {currentWorkflowStatus === 'escalated' && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border border-rose-200 text-rose-700 bg-rose-50">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-bold border-rose-200 text-rose-700 bg-rose-50">
                   <ArrowUpCircle className="w-3 h-3" />
                   {t.case_escalated_badge}
                 </span>
@@ -164,7 +167,7 @@ export const CaseDetailHeader: React.FC<CaseDetailHeaderProps> = ({
                   statut legacy (syncLegacyStatus), indiscernable d'une
                   vraie clôture après investigation complète. */}
               {(currentWorkflowStatus === 'duplicate' || currentWorkflowStatus === 'out_of_scope') && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border border-slate-300 text-slate-600 bg-slate-100">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-bold text-slate-600 bg-slate-100">
                   <Ban className="w-3 h-3" />
                   {currentWorkflowStatus === 'duplicate' ? t.dismiss_reason_duplicate : t.dismiss_reason_out_of_scope}
                 </span>
@@ -180,7 +183,7 @@ export const CaseDetailHeader: React.FC<CaseDetailHeaderProps> = ({
                 const score = selectedAlert.riskEvaluation.totalScore;
                 const tone = nocaColor(score);
                 return (
-                  <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border ${tone.border} ${tone.text} bg-white`}>
+                  <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-bold ${tone.border} ${tone.text} bg-white`}>
                     {t.case_risk_score} : {score}/16
                   </span>
                 );
@@ -199,14 +202,14 @@ export const CaseDetailHeader: React.FC<CaseDetailHeaderProps> = ({
             <button
               id="btn-case-actions-menu"
               onClick={() => setShowActionsMenu((v) => !v)}
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0B2545] hover:bg-[#134074] text-white text-xs font-bold shadow-sm transition"
+              className="flex items-center gap-1.5 px-4 py-2.5 rounded bg-[#0B2545] hover:bg-[#0B2545] text-white text-xs font-bold shadow-sm transition"
             >
               <span>{t.case_actions}</span>
               <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showActionsMenu ? 'rotate-180' : ''}`} />
             </button>
 
             {showActionsMenu && (
-              <div className="absolute right-0 mt-1.5 w-64 bg-white rounded-xl shadow-2xl border border-slate-200 py-1.5 z-30 text-xs">
+              <div className="absolute right-0 mt-1.5 w-64 bg-white rounded shadow-2xl py-1.5 z-30 text-xs">
                 {/* === AMÉLIORATION AJOUTÉE (Phase 4 — évolution multi-pays/multi-entité) ===
                     Remplace la comparaison de rôle codée en dur par la
                     vraie permission `cases.assign` (domain/permissions.ts).
@@ -227,7 +230,7 @@ export const CaseDetailHeader: React.FC<CaseDetailHeaderProps> = ({
                     }}
                     className="w-full flex items-center gap-2 px-3.5 py-2 hover:bg-slate-50 text-slate-700 font-semibold"
                   >
-                    <UserPlus className="w-3.5 h-3.5 text-blue-600" />
+                    <UserPlus className="w-3.5 h-3.5 text-[#1449B0]" />
                     <span>{t.btn_assign_investigator}</span>
                   </button>
                 )}
@@ -361,7 +364,7 @@ export const CaseDetailHeader: React.FC<CaseDetailHeaderProps> = ({
                       handleSendToReview();
                       setShowActionsMenu(false);
                     }}
-                    className="w-full flex items-center gap-2 px-3.5 py-2 hover:bg-indigo-50 text-indigo-700 font-semibold"
+                    className="w-full flex items-center gap-2 px-3.5 py-2 hover:bg-[#EEF3FB] text-[#1449B0] font-semibold"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>{t.btn_send_review}</span>
@@ -375,7 +378,7 @@ export const CaseDetailHeader: React.FC<CaseDetailHeaderProps> = ({
                       handleResumeInvestigation();
                       setShowActionsMenu(false);
                     }}
-                    className="w-full flex items-center gap-2 px-3.5 py-2 hover:bg-blue-50 text-blue-700 font-semibold"
+                    className="w-full flex items-center gap-2 px-3.5 py-2 hover:bg-[#EEF3FB] text-[#1449B0] font-semibold"
                   >
                     <Search className="w-3.5 h-3.5" />
                     <span>{t.btn_resume_investigation}</span>
@@ -465,32 +468,32 @@ export const CaseDetailHeader: React.FC<CaseDetailHeaderProps> = ({
           vignette "Score de risque" juste au-dessus. Même données, même
           grille, seule la présentation change. */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
-        <div className="p-3.5 rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <span className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center mb-2">
+        <div className="p-3.5 rounded bg-white shadow-sm">
+          <span className="w-8 h-8 rounded bg-[#EEF3FB] text-[#1449B0] flex items-center justify-center mb-2">
             <Tag className="w-4 h-4" />
           </span>
-          <div className="text-[10px] font-bold uppercase tracking-wide text-slate-400">{t.case_info_category}</div>
+          <div className="text-[10px] font-bold text-slate-400">{t.case_info_category}</div>
           <div className="font-bold text-slate-900 mt-0.5 truncate" title={selectedAlert.category}>{trData(selectedAlert.category, lang)}</div>
         </div>
-        <div className="p-3.5 rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <span className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center mb-2">
+        <div className="p-3.5 rounded bg-white shadow-sm">
+          <span className="w-8 h-8 rounded bg-[#EEF3FB] text-[#1449B0] flex items-center justify-center mb-2">
             <Building2 className="w-4 h-4" />
           </span>
-          <div className="text-[10px] font-bold uppercase tracking-wide text-slate-400">{t.case_info_entity}</div>
+          <div className="text-[10px] font-bold text-slate-400">{t.case_info_entity}</div>
           <div className="font-bold text-slate-900 mt-0.5 truncate" title={selectedAlert.concernedEntity}>{selectedAlert.concernedEntity}</div>
         </div>
-        <div className="p-3.5 rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <span className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center mb-2">
+        <div className="p-3.5 rounded bg-white shadow-sm">
+          <span className="w-8 h-8 rounded bg-[#EEF3FB] text-[#1449B0] flex items-center justify-center mb-2">
             <Globe2 className="w-4 h-4" />
           </span>
-          <div className="text-[10px] font-bold uppercase tracking-wide text-slate-400">{t.case_info_country}</div>
+          <div className="text-[10px] font-bold text-slate-400">{t.case_info_country}</div>
           <div className="font-bold text-slate-900 mt-0.5 truncate" title={selectedAlert.country}>{formatCountryLabel(storage.getCountries(), selectedAlert.country)}</div>
         </div>
-        <div className="p-3.5 rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <span className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center mb-2">
+        <div className="p-3.5 rounded bg-white shadow-sm">
+          <span className="w-8 h-8 rounded bg-[#EEF3FB] text-[#1449B0] flex items-center justify-center mb-2">
             <Calendar className="w-4 h-4" />
           </span>
-          <div className="text-[10px] font-bold uppercase tracking-wide text-slate-400">{t.case_info_received}</div>
+          <div className="text-[10px] font-bold text-slate-400">{t.case_info_received}</div>
           <div className="font-bold text-slate-900 mt-0.5">
             {new Date(selectedAlert.createdAt).toLocaleDateString(lang === 'en' ? 'en-US' : lang === 'pt' ? 'pt-PT' : 'fr-FR')}
           </div>
@@ -498,7 +501,7 @@ export const CaseDetailHeader: React.FC<CaseDetailHeaderProps> = ({
         {(() => {
           const slaStatus = computeSlaStatus(selectedAlert);
           const tone = slaStatus === 'overdue' ? 'rose' : slaStatus === 'at_risk' ? 'amber' : 'blue';
-          const iconBoxClass = tone === 'rose' ? 'bg-rose-50 text-rose-600' : tone === 'amber' ? 'bg-amber-50 text-amber-600' : 'bg-blue-50 text-blue-700';
+          const iconBoxClass = tone === 'rose' ? 'bg-rose-50 text-rose-600' : tone === 'amber' ? 'bg-amber-50 text-amber-600' : 'bg-[#EEF3FB] text-[#1449B0]';
           const valueClass = tone === 'rose' ? 'text-rose-700' : tone === 'amber' ? 'text-amber-700' : 'text-slate-900';
           // === AMÉLIORATION AJOUTÉE (Retours visuels) === délai restant
           // réel (jamais fabriqué) : différence entre `targetCompletionDate`
@@ -507,11 +510,11 @@ export const CaseDetailHeader: React.FC<CaseDetailHeaderProps> = ({
             ? Math.ceil((new Date(selectedAlert.targetCompletionDate).getTime() - Date.now()) / (24 * 3600 * 1000))
             : null;
           return (
-            <div className="p-3.5 rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <span className={`w-8 h-8 rounded-lg flex items-center justify-center mb-2 ${iconBoxClass}`}>
+            <div className="p-3.5 rounded bg-white shadow-sm">
+              <span className={`w-8 h-8 rounded flex items-center justify-center mb-2 ${iconBoxClass}`}>
                 <Hourglass className="w-4 h-4" />
               </span>
-              <div className="text-[10px] font-bold uppercase tracking-wide text-slate-400">{t.case_info_sla_due}</div>
+              <div className="text-[10px] font-bold text-slate-400">{t.case_info_sla_due}</div>
               <div className={`font-bold mt-0.5 ${valueClass}`}>
                 {selectedAlert.targetCompletionDate
                   ? new Date(selectedAlert.targetCompletionDate).toLocaleDateString(lang === 'en' ? 'en-US' : lang === 'pt' ? 'pt-PT' : 'fr-FR')
@@ -525,11 +528,11 @@ export const CaseDetailHeader: React.FC<CaseDetailHeaderProps> = ({
             </div>
           );
         })()}
-        <div className="p-3.5 rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <span className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center mb-2">
+        <div className="p-3.5 rounded bg-white shadow-sm">
+          <span className="w-8 h-8 rounded bg-[#EEF3FB] text-[#1449B0] flex items-center justify-center mb-2">
             <UserCog className="w-4 h-4" />
           </span>
-          <div className="text-[10px] font-bold uppercase tracking-wide text-slate-400">{t.case_info_investigator}</div>
+          <div className="text-[10px] font-bold text-slate-400">{t.case_info_investigator}</div>
           <div className="font-bold text-slate-900 mt-0.5 truncate" title={selectedAlert.assignedInvestigatorNames.join(', ')}>
             {selectedAlert.assignedInvestigatorNames.length > 0 ? selectedAlert.assignedInvestigatorNames.join(', ') : t.case_info_unassigned}
           </div>

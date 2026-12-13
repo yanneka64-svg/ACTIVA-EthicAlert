@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (modifications simultanées et envois en échec) ===
  *
@@ -73,7 +76,7 @@ export const PortalSyncBanner: React.FC<PortalSyncBannerProps> = ({ t }) => {
     <div
       id="portal-sync-banner"
       role="alert"
-      className={`fixed bottom-20 left-1/2 -translate-x-1/2 z-[100] w-[calc(100%-2rem)] max-w-2xl rounded-xl border shadow-lg p-4 flex items-start gap-3 ${
+      className={`fixed bottom-20 left-1/2 -translate-x-1/2 z-[100] w-[calc(100%-2rem)] max-w-2xl rounded shadow-lg p-4 flex items-start gap-3 ${
         warn ? 'border-amber-300 bg-amber-50 text-amber-950' : 'border-red-300 bg-red-50 text-red-900'
       }`}
     >
@@ -88,7 +91,7 @@ export const PortalSyncBanner: React.FC<PortalSyncBannerProps> = ({ t }) => {
           <button
             type="button"
             onClick={() => refreshFromServer(issue.caseId)}
-            className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-amber-300 bg-white px-2.5 py-1 text-xs font-semibold text-amber-900 hover:bg-amber-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+            className="mt-2 inline-flex items-center gap-1.5 rounded border border-amber-300 bg-white px-2.5 py-1 text-xs font-semibold text-amber-900 hover:bg-amber-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
           >
             <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
             {t.portal_sync_refresh}
@@ -98,7 +101,7 @@ export const PortalSyncBanner: React.FC<PortalSyncBannerProps> = ({ t }) => {
       <button
         type="button"
         onClick={() => setIssue(null)}
-        className={`shrink-0 rounded-md p-1 focus:outline-none focus-visible:ring-2 ${
+        className={`shrink-0 rounded p-1 focus:outline-none focus-visible:ring-2 ${
           warn ? 'text-amber-700 hover:bg-amber-100 focus-visible:ring-amber-500' : 'text-red-700 hover:bg-red-100 focus-visible:ring-red-500'
         }`}
         aria-label={t.persist_failure_dismiss}

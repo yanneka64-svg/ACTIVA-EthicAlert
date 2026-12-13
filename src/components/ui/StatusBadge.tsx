@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Phase 0 — design system foundation) ===
  *
@@ -46,15 +49,15 @@ interface StatusStyle {
 // and extends AlertTrackingView's original 6-color set to the fuller
 // 12-status lifecycle without changing any of the original colors.
 const STATUS_STYLES: Record<BadgeStatus, StatusStyle> = {
-  new: { bg: 'bg-blue-100', text: 'text-blue-900', border: 'border-blue-200', icon: Clock },
+  new: { bg: 'bg-[#EEF3FB]', text: 'text-[#0B2545]', border: 'border-[#EEF3FB]', icon: Clock },
   triage: { bg: 'bg-amber-100', text: 'text-amber-900', border: 'border-amber-200', icon: Search },
   under_review: { bg: 'bg-amber-100', text: 'text-amber-900', border: 'border-amber-200', icon: Search },
-  assigned: { bg: 'bg-indigo-100', text: 'text-indigo-900', border: 'border-indigo-200', icon: FileCheck2 },
+  assigned: { bg: 'bg-[#EEF3FB]', text: 'text-[#0B2545]', border: 'border-[#EEF3FB]', icon: FileCheck2 },
   investigation: { bg: 'bg-purple-100', text: 'text-purple-900', border: 'border-purple-200', icon: Search },
   pending_information: { bg: 'bg-amber-100', text: 'text-amber-900', border: 'border-amber-200', icon: HelpCircle },
   escalated: { bg: 'bg-rose-100', text: 'text-rose-900', border: 'border-rose-200', icon: AlertTriangle },
-  conclusion_pending: { bg: 'bg-indigo-100', text: 'text-indigo-900', border: 'border-indigo-200', icon: FileCheck2 },
-  corrective_action: { bg: 'bg-indigo-100', text: 'text-indigo-900', border: 'border-indigo-200', icon: FileCheck2 },
+  conclusion_pending: { bg: 'bg-[#EEF3FB]', text: 'text-[#0B2545]', border: 'border-[#EEF3FB]', icon: FileCheck2 },
+  corrective_action: { bg: 'bg-[#EEF3FB]', text: 'text-[#0B2545]', border: 'border-[#EEF3FB]', icon: FileCheck2 },
   functional_review: { bg: 'bg-purple-100', text: 'text-purple-900', border: 'border-purple-200', icon: Search },
   closed: { bg: 'bg-emerald-100', text: 'text-emerald-900', border: 'border-emerald-200', icon: CheckCircle2 },
   reopened: { bg: 'bg-rose-100', text: 'text-rose-900', border: 'border-rose-200', icon: RotateCcw },
@@ -72,7 +75,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, label, size = 
   const Icon = style.icon;
   const sizing = size === 'sm' ? 'px-2 py-0.5 text-[10px] gap-1' : 'px-3 py-1 text-xs gap-1.5';
   return (
-    <span className={`inline-flex items-center rounded-full font-bold border ${style.bg} ${style.text} ${style.border} ${sizing}`}>
+    <span className={`inline-flex items-center rounded font-bold ${style.bg} ${style.text} ${style.border} ${sizing}`}>
       <Icon className={size === 'sm' ? 'w-3 h-3' : 'w-3.5 h-3.5'} />
       {label}
     </span>

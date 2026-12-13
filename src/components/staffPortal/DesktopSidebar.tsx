@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor StaffPortalLayout — extraction par
  * section) ===
@@ -33,7 +36,7 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
     // === AMÉLIORATION AJOUTÉE (écrans de travail — design modernisé) ===
     // carte à ombre douce qui apparaît en douceur, tuiles de titre en
     // dégradé, encart d'aide en dégradé.
-    <aside className={`activa-enter activa-vt-sidebar hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 lg:sticky lg:top-0 lg:z-30 ${selectedSpace === 'admin' ? 'lg:self-stretch' : 'lg:self-start'} bg-white border border-slate-200/80 rounded-2xl shadow-[0_1px_2px_rgb(15_23_42/0.04),0_18px_40px_-22px_rgb(15_23_42/0.2)] overflow-hidden mt-6`}>
+    <aside className={`activa-enter activa-vt-sidebar hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 lg:sticky lg:top-0 lg:z-30 ${selectedSpace === 'admin' ? 'lg:self-stretch' : 'lg:self-start'} bg-white rounded shadow-[0_1px_2px_rgb(15_23_42/0.04),0_18px_40px_-22px_rgb(15_23_42/0.2)] overflow-hidden mt-6`}>
       {/* === AMÉLIORATION AJOUTÉE (Accueil des espaces — remplace le
           sélecteur en barre latérale) === Le petit bloc "ESPACES" qui
           vivait ici (2-3 boutons empilés en haut de la sidebar) est
@@ -60,7 +63,7 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
           utilisateurs et configuration") reste retiré. */}
       {selectedSpace === 'admin' && (
         <div className="flex items-center gap-2.5 px-3.5 pt-4 pb-1">
-          <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 shadow-md shadow-blue-600/25 flex items-center justify-center text-white shrink-0">
+          <span className="w-8 h-8 rounded bg-[#1449B0] shadow-md shadow-[#1449B0]/25 flex items-center justify-center text-white shrink-0">
             <Settings className="w-4 h-4" />
           </span>
           <div className="min-w-0">
@@ -77,7 +80,7 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
           ou de modification. */}
       {selectedSpace === 'general' && (
         <div className="flex items-center gap-2.5 px-3.5 pt-4 pb-1">
-          <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 shadow-md shadow-blue-600/25 flex items-center justify-center text-white shrink-0">
+          <span className="w-8 h-8 rounded bg-[#1449B0] shadow-md shadow-[#1449B0]/25 flex items-center justify-center text-white shrink-0">
             <Eye className="w-4 h-4" />
           </span>
           <div className="min-w-0">
@@ -99,7 +102,8 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
                 // AA (2.63:1, minimum 4.5:1) — text-slate-600 y remédie
                 // (text-slate-500 seul restait tout juste insuffisant,
                 // 4.46:1, sur le fond légèrement teinté de la sidebar).
-                <div className="px-3 pt-3.5 pb-1.5 text-[9px] font-bold uppercase tracking-wider text-slate-600">
+                <div className="px-3 pt-3.5 pb-1.5 text-xs font-semibold text-slate-500">
+                  {/* === AMÉLIORATION AJOUTÉE (sobriété visuelle) === libellé de groupe en casse normale, lisible. */}
                   {item.group}
                 </div>
               )}
@@ -110,8 +114,8 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
       </nav>
 
       {/* "Besoin d'aide ?" — exact match with the reference mockup's sidebar footer */}
-      <div className="m-2.5 p-3 rounded-xl bg-gradient-to-br from-blue-50 to-sky-50/50 border border-blue-100 flex items-start gap-2.5">
-        <span className="w-7 h-7 rounded-lg bg-white ring-1 ring-inset ring-blue-200/70 shadow-sm flex items-center justify-center text-blue-600 shrink-0">
+      <div className="m-2.5 p-3 rounded bg-[#EEF3FB] flex items-start gap-2.5">
+        <span className="w-7 h-7 rounded bg-white ring-[#EEF3FB]/70 shadow-sm flex items-center justify-center text-[#1449B0] shrink-0">
           <HelpCircle className="w-4 h-4" />
         </span>
         <div className="text-[11px] leading-snug">

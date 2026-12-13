@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor OperatorCaseDesk — extraction par
  * section) ===
@@ -83,7 +86,7 @@ export const OperatorCaseTable: React.FC<OperatorCaseTableProps> = ({
       header: t.op_col_ref,
       render: (a) => (
         <div className="whitespace-nowrap">
-          <span className="font-mono font-bold text-[#0B2545] block">{a.trackingNumber}</span>
+          <span className="tabular-nums font-bold text-[#0B2545] block">{a.trackingNumber}</span>
           <ConfidentialityBadge level={a.confidentialityLevel} lang={lang} />
         </div>
       ),
@@ -134,7 +137,7 @@ export const OperatorCaseTable: React.FC<OperatorCaseTableProps> = ({
                 checked={selectedIds.has(a.id)}
                 onClick={(e: React.MouseEvent) => e.stopPropagation()}
                 onChange={() => toggleSelect(a.id)}
-                className="rounded text-blue-600 focus:ring-blue-500"
+                className="rounded text-[#1449B0] focus:ring-[#1449B0]"
               />
             ),
           },
@@ -145,7 +148,7 @@ export const OperatorCaseTable: React.FC<OperatorCaseTableProps> = ({
       header: t.cp_col_case_id,
       render: (a) => (
         <div className="whitespace-nowrap">
-          <span className="font-mono font-bold text-[#0B2545] block">{a.trackingNumber}</span>
+          <span className="tabular-nums font-bold text-[#0B2545] block">{a.trackingNumber}</span>
           <ConfidentialityBadge level={a.confidentialityLevel} lang={lang} />
         </div>
       ),
@@ -169,7 +172,7 @@ export const OperatorCaseTable: React.FC<OperatorCaseTableProps> = ({
       key: 'noca',
       header: t.op_col_criticality,
       render: (a) => (
-        <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold border ${NOCA_TONE[a.riskEvaluation.nocaThreshold]}`}>
+        <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${NOCA_TONE[a.riskEvaluation.nocaThreshold]}`}>
           {a.riskEvaluation.nocaThreshold}
         </span>
       ),
@@ -207,7 +210,7 @@ export const OperatorCaseTable: React.FC<OperatorCaseTableProps> = ({
                     setAssignSelectedInvestigatorIds(a.assignedInvestigators);
                   }
                 }}
-                className="flex items-center gap-1 text-[11px] font-bold text-blue-700 hover:text-blue-900 whitespace-nowrap"
+                className="flex items-center gap-1 text-[11px] font-bold text-[#1449B0] hover:text-[#0B2545] whitespace-nowrap"
               >
                 {cfg.rowAction === 'followup' ? (
                   <><Send className="w-3 h-3" /> {t.op_followup}</>
@@ -224,11 +227,11 @@ export const OperatorCaseTable: React.FC<OperatorCaseTableProps> = ({
   ];
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+    <div className="bg-white rounded shadow-sm p-4">
       {canActOnRows && (
         <div className="flex items-center gap-2 mb-3 text-xs">
           <label className="flex items-center gap-2 font-bold text-slate-700 cursor-pointer">
-            <input type="checkbox" checked={allPageSelected} onChange={toggleSelectAll} className="rounded text-blue-600" />
+            <input type="checkbox" checked={allPageSelected} onChange={toggleSelectAll} className="rounded text-[#1449B0]" />
             {t.op_select_all}
           </label>
         </div>

@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -29,106 +32,106 @@ interface CaseTabBarProps {
 
 export const CaseTabBar: React.FC<CaseTabBarProps> = ({ t, selectedAlert, activeCaseTab, setActiveCaseTab }) => {
   return (
-    <div className="flex overflow-x-auto border-b border-slate-200 px-6 text-xs font-semibold">
+    <div className="flex overflow-x-auto px-6 text-xs font-semibold">
       <button
         onClick={() => setActiveCaseTab('overview')}
-        className={`py-3 px-4 border-b-2 transition shrink-0 whitespace-nowrap ${
+        className={`py-3 px-4 transition shrink-0 whitespace-nowrap ${
           activeCaseTab === 'overview'
-            ? 'border-blue-600 text-blue-700'
-            : 'border-transparent text-slate-500 hover:text-slate-800'
+            ? ' text-[#1449B0]'
+            : ' text-slate-500 hover:text-slate-800'
         }`}
       >
         {t.tab_overview_exact}
       </button>
       <button
         onClick={() => setActiveCaseTab('triage')}
-        className={`py-3 px-4 border-b-2 transition shrink-0 whitespace-nowrap flex items-center gap-1.5 ${
+        className={`py-3 px-4 transition shrink-0 whitespace-nowrap flex items-center gap-1.5 ${
           activeCaseTab === 'triage'
-            ? 'border-blue-600 text-blue-700'
-            : 'border-transparent text-slate-500 hover:text-slate-800'
+            ? ' text-[#1449B0]'
+            : ' text-slate-500 hover:text-slate-800'
         }`}
       >
         <span>{t.tab_allegations}</span>
         {selectedAlert.overridePriority && (
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-500" title={t.desk_priority_adjusted} />
+          <span className="w-1.5 h-1.5 rounded bg-amber-500" title={t.desk_priority_adjusted} />
         )}
       </button>
       <button
         onClick={() => setActiveCaseTab('persons')}
-        className={`py-3 px-4 border-b-2 transition shrink-0 whitespace-nowrap flex items-center gap-1.5 ${
+        className={`py-3 px-4 transition shrink-0 whitespace-nowrap flex items-center gap-1.5 ${
           activeCaseTab === 'persons'
-            ? 'border-blue-600 text-blue-700'
-            : 'border-transparent text-slate-500 hover:text-slate-800'
+            ? ' text-[#1449B0]'
+            : ' text-slate-500 hover:text-slate-800'
         }`}
       >
         <span>{t.tab_persons}</span>
-        <span className="px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-600 text-[10px]">
+        <span className="px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 text-[10px]">
           {selectedAlert.involvedPersons.length}
         </span>
       </button>
       <button
         onClick={() => setActiveCaseTab('evidence_tab')}
-        className={`py-3 px-4 border-b-2 transition shrink-0 whitespace-nowrap flex items-center gap-1.5 ${
+        className={`py-3 px-4 transition shrink-0 whitespace-nowrap flex items-center gap-1.5 ${
           activeCaseTab === 'evidence_tab'
-            ? 'border-blue-600 text-blue-700'
-            : 'border-transparent text-slate-500 hover:text-slate-800'
+            ? ' text-[#1449B0]'
+            : ' text-slate-500 hover:text-slate-800'
         }`}
       >
         <span>{t.nav_evidence}</span>
-        <span className="px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-600 text-[10px]">
+        <span className="px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 text-[10px]">
           {selectedAlert.evidences.length}
         </span>
       </button>
       <button
         onClick={() => setActiveCaseTab('tasks')}
-        className={`py-3 px-4 border-b-2 transition shrink-0 whitespace-nowrap flex items-center gap-1.5 ${
+        className={`py-3 px-4 transition shrink-0 whitespace-nowrap flex items-center gap-1.5 ${
           activeCaseTab === 'tasks'
-            ? 'border-blue-600 text-blue-700'
-            : 'border-transparent text-slate-500 hover:text-slate-800'
+            ? ' text-[#1449B0]'
+            : ' text-slate-500 hover:text-slate-800'
         }`}
       >
         <span>{t.nav_tasks}</span>
-        <span className="px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-600 text-[10px]">
+        <span className="px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 text-[10px]">
           {(selectedAlert.tasks ?? []).length}
         </span>
       </button>
       {/* === AMÉLIORATION AJOUTÉE (Onglet Entretiens) === */}
       <button
         onClick={() => setActiveCaseTab('interviews')}
-        className={`py-3 px-4 border-b-2 transition shrink-0 whitespace-nowrap flex items-center gap-1.5 ${
+        className={`py-3 px-4 transition shrink-0 whitespace-nowrap flex items-center gap-1.5 ${
           activeCaseTab === 'interviews'
-            ? 'border-blue-600 text-blue-700'
-            : 'border-transparent text-slate-500 hover:text-slate-800'
+            ? ' text-[#1449B0]'
+            : ' text-slate-500 hover:text-slate-800'
         }`}
       >
         <span>{t.nav_interviews}</span>
-        <span className="px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-600 text-[10px]">
+        <span className="px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 text-[10px]">
           {(selectedAlert.interviews ?? []).length}
         </span>
       </button>
       <button
         onClick={() => setActiveCaseTab('messages')}
-        className={`py-3 px-4 border-b-2 transition shrink-0 whitespace-nowrap flex items-center gap-1.5 ${
+        className={`py-3 px-4 transition shrink-0 whitespace-nowrap flex items-center gap-1.5 ${
           activeCaseTab === 'messages'
-            ? 'border-blue-600 text-blue-700'
-            : 'border-transparent text-slate-500 hover:text-slate-800'
+            ? ' text-[#1449B0]'
+            : ' text-slate-500 hover:text-slate-800'
         }`}
       >
         <span>{t.nav_communications}</span>
-        <span className="px-1.5 py-0.2 rounded-full bg-blue-100 text-blue-800 text-[10px]">
+        <span className="px-1.5 py-0.2 rounded bg-[#EEF3FB] text-[#1449B0] text-[10px]">
           {selectedAlert.messages.length}
         </span>
       </button>
       <button
         onClick={() => setActiveCaseTab('corrective')}
-        className={`py-3 px-4 border-b-2 transition shrink-0 whitespace-nowrap flex items-center gap-1.5 ${
+        className={`py-3 px-4 transition shrink-0 whitespace-nowrap flex items-center gap-1.5 ${
           activeCaseTab === 'corrective'
-            ? 'border-blue-600 text-blue-700'
-            : 'border-transparent text-slate-500 hover:text-slate-800'
+            ? ' text-[#1449B0]'
+            : ' text-slate-500 hover:text-slate-800'
         }`}
       >
         <span>{t.sidebar_corrective_measures}</span>
-        <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${
+        <span className={`px-1.5 py-0.2 rounded text-[10px] ${
           selectedAlert.correctiveMeasures.length > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
         }`}>
           {selectedAlert.correctiveMeasures.length}
@@ -136,20 +139,20 @@ export const CaseTabBar: React.FC<CaseTabBarProps> = ({ t, selectedAlert, active
       </button>
       <button
         onClick={() => setActiveCaseTab('report')}
-        className={`py-3 px-4 border-b-2 transition shrink-0 whitespace-nowrap ${
+        className={`py-3 px-4 transition shrink-0 whitespace-nowrap ${
           activeCaseTab === 'report'
-            ? 'border-blue-600 text-blue-700'
-            : 'border-transparent text-slate-500 hover:text-slate-800'
+            ? ' text-[#1449B0]'
+            : ' text-slate-500 hover:text-slate-800'
         }`}
       >
         {t.tab_report}
       </button>
       <button
         onClick={() => setActiveCaseTab('timeline')}
-        className={`py-3 px-4 border-b-2 transition shrink-0 whitespace-nowrap ${
+        className={`py-3 px-4 transition shrink-0 whitespace-nowrap ${
           activeCaseTab === 'timeline'
-            ? 'border-blue-600 text-blue-700'
-            : 'border-transparent text-slate-500 hover:text-slate-800'
+            ? ' text-[#1449B0]'
+            : ' text-slate-500 hover:text-slate-800'
         }`}
       >
         {t.tab_audit_journal}

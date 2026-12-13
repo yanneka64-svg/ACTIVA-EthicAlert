@@ -1,10 +1,13 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Phase 0 — design system foundation) ===
  *
  * Shared confirmation-dialog primitive, extracted verbatim from the modal
  * pattern already used throughout `InvestigationDesk` (reopen/close/assign
  * modals): `fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs` overlay,
- * `bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md` panel.
+ * `bg-white rounded shadow-2xl border border-slate-200 max-w-md` panel.
  * Existing modals are NOT rewritten to use this (out of scope, working
  * code) — this is for every *new* confirmation this plan adds (brief §53:
  * close/reassign/reopen/delete-evidence confirmations), so they're
@@ -114,9 +117,9 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-4 text-xs"
+        className="bg-white rounded shadow-2xl max-w-md w-full p-6 space-y-4 text-xs"
       >
-        <div className="border-b border-slate-100 pb-3">
+        <div className=" pb-3">
           <h3 id={titleId} className={`text-sm font-bold flex items-center gap-1.5 ${titleClassName ?? (tone === 'danger' ? 'text-critical' : 'text-slate-900')}`}>
             {icon ?? (tone === 'danger' && <AlertTriangle className="w-4 h-4" />)}
             {title}
@@ -137,7 +140,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
               value={reason}
               onChange={(e) => onReasonChange?.(e.target.value)}
               placeholder={reasonPlaceholder}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0]"
               required
             />
           </div>

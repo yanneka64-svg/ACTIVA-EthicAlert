@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -68,16 +71,16 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
   return (
     <div className="p-6 space-y-5 max-h-[640px] overflow-y-auto text-xs">
       {/* Description of facts */}
-      <div className="p-4 rounded-xl border border-slate-200">
+      <div className="p-4 rounded border-slate-200">
         <div className="flex items-center justify-between mb-2">
           <h4 className="font-bold text-slate-900 flex items-center gap-2">
-            <FileText className="w-4 h-4 text-blue-600" />
+            <FileText className="w-4 h-4 text-[#1449B0]" />
             {t.inv_facts}
           </h4>
           {!editingDescription && (
             <button
               onClick={() => { setDescriptionDraft(selectedAlert.detailedDescription); setEditingDescription(true); }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded hover:bg-slate-50 text-slate-700 font-semibold"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               {t.case_btn_edit}
@@ -90,11 +93,11 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
               rows={4}
               value={descriptionDraft}
               onChange={(e) => setDescriptionDraft(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              className="w-full px-3 py-2 border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none"
             />
             <div className="flex justify-end gap-2">
-              <button onClick={() => setEditingDescription(false)} className="px-3 py-1.5 text-slate-600 rounded-lg hover:bg-slate-100">{t.btn_cancel}</button>
-              <button onClick={handleSaveDescription} className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold">{t.users_save}</button>
+              <button onClick={() => setEditingDescription(false)} className="px-3 py-1.5 text-slate-600 rounded hover:bg-slate-100">{t.btn_cancel}</button>
+              <button onClick={handleSaveDescription} className="px-3 py-1.5 rounded bg-[#1449B0] hover:bg-[#1449B0] text-white font-bold">{t.users_save}</button>
             </div>
           </div>
         ) : (
@@ -120,7 +123,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         const actor = allUsers.find((u) => u.id === selectedAlert.escalatedBy);
         if (!recipient) return null;
         return (
-          <div className="p-4 rounded-xl border border-rose-200 bg-rose-50/40">
+          <div className="p-4 rounded border-rose-200 bg-rose-50/40">
             <h4 className="font-bold text-slate-900 flex items-center gap-2 mb-1.5">
               <ArrowUpCircle className="w-4 h-4 text-rose-600" />
               {t.case_escalated_card_title}
@@ -152,7 +155,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
           jamais une action "invisible" une fois faite. Texte et
           fichier importé sont affichés côte à côte quand les deux
           sont présents. */}
-      <div className="p-4 rounded-xl border border-slate-200">
+      <div className="p-4 rounded border-slate-200">
         <div className="flex items-center justify-between mb-2">
           <h4 className="font-bold text-slate-900 flex items-center gap-2">
             <ClipboardList className="w-4 h-4 text-teal-600" />
@@ -165,7 +168,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                 setReportFile(selectedAlert.investigationReportFile);
                 setShowReportModal(true);
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded hover:bg-slate-50 text-slate-700 font-semibold"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               {t.btn_write_report}
@@ -178,8 +181,8 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
               <p className="leading-relaxed text-slate-700 whitespace-pre-wrap">{selectedAlert.investigationReport}</p>
             )}
             {selectedAlert.investigationReportFile && (
-              <div className={`flex items-center gap-2.5 p-2.5 rounded-lg bg-slate-50 border border-slate-200 ${selectedAlert.investigationReport ? 'mt-3' : ''}`}>
-                <span className="w-8 h-8 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+              <div className={`flex items-center gap-2.5 p-2.5 rounded bg-slate-50 ${selectedAlert.investigationReport ? 'mt-3' : ''}`}>
+                <span className="w-8 h-8 rounded bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
                   <FileText className="w-4 h-4" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -199,7 +202,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             )}
           </>
         ) : (
-          <p className="text-slate-400 italic">{t.report_card_empty}</p>
+          <p className="text-slate-400 ">{t.report_card_empty}</p>
         )}
       </div>
 
@@ -208,21 +211,21 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         {(['subject', 'witness'] as const).map((kind) => {
           const list = kind === 'subject' ? selectedAlert.involvedPersons : selectedAlert.witnesses;
           return (
-            <div key={kind} className="p-4 rounded-xl border border-slate-200">
+            <div key={kind} className="p-4 rounded border-slate-200">
               <div className="flex items-center justify-between mb-2">
                 <h5 className="font-bold text-slate-900">
                   {(kind === 'subject' ? t.inv_persons_involved_n : t.inv_witnesses_n).replace('{n}', String(list.length))}
                 </h5>
                 <button
                   onClick={() => setAddPersonKind(kind)}
-                  className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-blue-200 text-blue-700 hover:bg-blue-50 font-semibold"
+                  className="flex items-center gap-1 px-2.5 py-1 rounded text-[#1449B0] hover:bg-[#EEF3FB] font-semibold"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   {t.case_btn_add}
                 </button>
               </div>
               {list.length === 0 ? (
-                <p className="text-slate-400 italic">{t.inv_not_specified}</p>
+                <p className="text-slate-400 ">{t.inv_not_specified}</p>
               ) : (
                 <div className="space-y-1.5">
                   {list.map((p) => (
@@ -242,27 +245,27 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
       </div>
 
       {/* Evidences list */}
-      <div className="p-4 rounded-xl border border-slate-200">
+      <div className="p-4 rounded border-slate-200">
         <div className="flex items-center justify-between mb-2">
           <h5 className="font-bold text-slate-900 flex items-center gap-2">
-            <Paperclip className="w-4 h-4 text-blue-600" />
+            <Paperclip className="w-4 h-4 text-[#1449B0]" />
             {t.inv_evidence_n.replace('{n}', String(selectedAlert.evidences.length))}
           </h5>
           <button
             onClick={() => evidenceFileInputRef.current?.click()}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-blue-200 text-blue-700 hover:bg-blue-50 font-semibold"
+            className="flex items-center gap-1 px-2.5 py-1 rounded text-[#1449B0] hover:bg-[#EEF3FB] font-semibold"
           >
             <Plus className="w-3.5 h-3.5" />
             {t.case_btn_add}
           </button>
         </div>
         {selectedAlert.evidences.length === 0 ? (
-          <p className="text-slate-400 italic">{t.inv_no_documents}</p>
+          <p className="text-slate-400 ">{t.inv_no_documents}</p>
         ) : (
           <div className="space-y-1.5">
             {selectedAlert.evidences.map((ev) => (
-              <div key={ev.id} className="flex items-center gap-2.5 p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                <span className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+              <div key={ev.id} className="flex items-center gap-2.5 p-2.5 rounded bg-slate-50 border-slate-200">
+                <span className="w-8 h-8 rounded bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
                   <FileText className="w-4 h-4" />
                 </span>
                 <div className="min-w-0 flex-1">

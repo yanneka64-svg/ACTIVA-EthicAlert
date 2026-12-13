@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 import React, { useEffect, useRef, useState } from 'react';
 // === AMÉLIORATION AJOUTÉE (Refactor StaffPortalLayout — extraction par section) ===
 // Seul `ChevronRight` (utilisé par `renderNavButton`, resté ici) est encore
@@ -233,17 +236,17 @@ export const StaffPortalLayout: React.FC<StaffPortalLayoutProps> = ({
         <button
           key={`${item.key}-${item.label}`}
           onClick={() => setCurrentTab(item.key)}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap border transition-all duration-300 ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-[11px] font-semibold whitespace-nowrap transition-all duration-300 ${
             active
-              ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white border-blue-600 shadow-md shadow-blue-600/25'
-              : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
+              ? 'bg-[#1449B0] text-white shadow-md shadow-[#1449B0]/25'
+              : 'bg-white text-slate-600 hover:border-slate-300'
           }`}
         >
           {item.icon}
           <span>{item.label}</span>
           {/* === AMÉLIORATION AJOUTÉE (nouveaux messages visibles rapidement) === */}
           {badgeCount(item.key) > 0 && (
-            <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">{badgeCount(item.key)}</span>
+            <span className="min-w-[18px] h-[18px] px-1 rounded bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">{badgeCount(item.key)}</span>
           )}
         </button>
       );
@@ -256,15 +259,15 @@ export const StaffPortalLayout: React.FC<StaffPortalLayoutProps> = ({
         // === AMÉLIORATION AJOUTÉE (écrans de travail — design modernisé) ===
         // élément actif en dégradé doux avec repère latéral, léger décalage
         // au survol ; hauteur strictement identique actif/inactif (cf. ci-dessous).
-        className={`group relative w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-all duration-300 ${
+        className={`group relative w-full flex items-center justify-between gap-2 px-3 py-2 rounded text-xs font-semibold transition-all duration-300 ${
           active
-            ? 'bg-gradient-to-r from-blue-50 to-blue-50/30 text-blue-700 ring-1 ring-blue-100'
+            ? 'bg-[#EEF3FB] text-[#1449B0] ring-[#EEF3FB]'
             : 'text-slate-600 hover:bg-slate-50 hover:translate-x-0.5'
         }`}
       >
         <span
           aria-hidden="true"
-          className={`absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full bg-gradient-to-b from-blue-500 to-sky-400 transition-opacity duration-300 ${active ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-[#1449B0] transition-opacity duration-300 ${active ? 'opacity-100' : 'opacity-0'}`}
         />
         {/* === AMÉLIORATION AJOUTÉE (Correction bug — la liste change de
             position au clic) === BUG PRÉEXISTANT CORRIGÉ, signalé par
@@ -277,19 +280,19 @@ export const StaffPortalLayout: React.FC<StaffPortalLayoutProps> = ({
             libellé garantit une hauteur strictement identique, actif ou
             non, pour tous les éléments du menu. */}
         <span className="flex items-center gap-2.5 min-w-0">
-          <span className={`transition-colors duration-300 ${active ? 'text-blue-600' : 'text-slate-400 group-hover:text-blue-500'}`}>{item.icon}</span>
+          <span className={`transition-colors duration-300 ${active ? 'text-[#1449B0]' : 'text-slate-400 group-hover:text-[#1449B0]'}`}>{item.icon}</span>
           <span className="truncate">{item.label}</span>
         </span>
         {/* === AMÉLIORATION AJOUTÉE (nouveaux messages visibles rapidement) === */}
         {badgeCount(item.key) > 0 && (
           <span
-            className="ml-auto min-w-[20px] h-5 px-1.5 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center shadow-sm shadow-rose-600/30 motion-safe:animate-pulse"
+            className="ml-auto min-w-[20px] h-5 px-1.5 rounded bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center shadow-sm shadow-rose-600/30 motion-safe:animate-pulse"
             title={(t.chat_unread_badge || '{n} message(s) non lu(s)').replace('{n}', String(badgeCount(item.key)))}
           >
             {badgeCount(item.key)}
           </span>
         )}
-        {active && <ChevronRight className="activa-enter-x w-3.5 h-3.5 text-blue-500 shrink-0" />}
+        {active && <ChevronRight className="activa-enter-x w-3.5 h-3.5 text-[#1449B0] shrink-0" />}
       </button>
     );
   };
@@ -307,8 +310,9 @@ export const StaffPortalLayout: React.FC<StaffPortalLayoutProps> = ({
     <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[200px] lg:h-[230px]"><BrandBlueBackdrop /></div>
     <div className="relative max-w-[1600px] mx-auto px-4 lg:px-6 xl:px-8 pt-6 lg:pt-8 flex flex-wrap items-end justify-between gap-2 text-white">
       <div className="min-w-0">
-        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/75">{spaceTitles[selectedSpace]}</p>
-        <h1 className="mt-1 text-2xl lg:text-[30px] font-extrabold tracking-tight leading-tight truncate">{portalTitle}</h1>
+        {/* === AMÉLIORATION AJOUTÉE (sobriété visuelle) === surtitre masqué (l'espace figure dans le fil d'Ariane). */}
+        <p hidden className="text-[11px] font-bold text-white/75">{spaceTitles[selectedSpace]}</p>
+        <h1 className="text-2xl lg:text-[30px] font-extrabold leading-tight truncate">{portalTitle}</h1>
       </div>
       <p className="hidden sm:block text-xs font-semibold text-white/75 capitalize">{portalToday}</p>
     </div>
@@ -350,7 +354,9 @@ export const StaffPortalLayout: React.FC<StaffPortalLayoutProps> = ({
       </div>
 
       {/* Content canvas — sa propre largeur maximale centrée */}
-      <div ref={contentRef} className="flex-1 min-w-0 w-full max-w-[1600px] mx-auto mt-4 lg:mt-6 mb-6 bg-[#FAFBFE] rounded-t-[24px] lg:rounded-[28px] ring-1 ring-slate-200/90 shadow-[0_30px_60px_-40px_rgb(3_16_48/0.6)] lg:px-6 xl:px-8 lg:py-6">{children}</div>
+      {/* === AMÉLIORATION AJOUTÉE (sobriété visuelle) === panneau gris clair sans cadre ni ombre :
+          les cartes blanches s'y détachent sans bordure. */}
+      <div ref={contentRef} className="flex-1 min-w-0 w-full max-w-[1600px] mx-auto mt-4 lg:mt-6 mb-6 bg-[#EEF1F6] rounded-t lg:rounded lg:px-6 xl:px-8 lg:py-6">{children}</div>
       {/* === AMÉLIORATION AJOUTÉE (nouveaux messages visibles rapidement) === */}
       {toast && (
         <NewMessageToast

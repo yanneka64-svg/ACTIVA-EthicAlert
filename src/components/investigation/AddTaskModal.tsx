@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -51,8 +54,8 @@ export const AddTaskModal: React.FC<AddTaskModalProps> = ({
 }) => {
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-lg w-full p-6 space-y-4 text-xs">
-        <div className="border-b border-slate-100 pb-3">
+      <div className="bg-white rounded shadow-2xl max-w-lg w-full p-6 space-y-4 text-xs">
+        <div className=" pb-3">
           <h3 className="text-sm font-bold text-slate-900">{t.btn_add_task}</h3>
           <p className="text-slate-500 text-[11px] mt-0.5">{selectedAlert.trackingNumber}</p>
         </div>
@@ -64,7 +67,7 @@ export const AddTaskModal: React.FC<AddTaskModalProps> = ({
               type="text"
               value={taskTitle}
               onChange={(e) => setTaskTitle(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+              className="w-full px-3 py-2 border border-slate-300 rounded"
               required
             />
           </div>
@@ -75,7 +78,7 @@ export const AddTaskModal: React.FC<AddTaskModalProps> = ({
               rows={2}
               value={taskDescription}
               onChange={(e) => setTaskDescription(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+              className="w-full px-3 py-2 border border-slate-300 rounded"
             />
           </div>
 
@@ -85,7 +88,7 @@ export const AddTaskModal: React.FC<AddTaskModalProps> = ({
               <select
                 value={taskOwnerId}
                 onChange={(e) => setTaskOwnerId(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"
+                className="w-full px-3 py-2 border border-slate-300 rounded bg-white"
                 required
               >
                 <option value="">—</option>
@@ -100,7 +103,7 @@ export const AddTaskModal: React.FC<AddTaskModalProps> = ({
                 type="date"
                 value={taskDueDate}
                 onChange={(e) => setTaskDueDate(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+                className="w-full px-3 py-2 border border-slate-300 rounded"
                 required
               />
             </div>
@@ -118,8 +121,8 @@ export const AddTaskModal: React.FC<AddTaskModalProps> = ({
                   key={p}
                   type="button"
                   onClick={() => setTaskPriority(p)}
-                  className={`flex-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition ${
-                    taskPriority === p ? 'bg-[#0B2545] text-white border-[#0B2545]' : 'bg-white text-slate-600 border-slate-200 hover:border-blue-300'
+                  className={`flex-1 px-2.5 py-1.5 rounded text-[11px] font-bold transition ${
+                    taskPriority === p ? 'bg-[#0B2545] text-white border-[#0B2545]' : 'bg-white text-slate-600 hover:border-[#EEF3FB]'
                   }`}
                 >
                   {p === 'low' ? t.task_priority_low : p === 'medium' ? t.task_priority_medium : t.task_priority_high}
@@ -128,11 +131,11 @@ export const AddTaskModal: React.FC<AddTaskModalProps> = ({
             </div>
           </div>
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
-            <button type="button" onClick={() => setShowAddTaskModal(false)} className="px-3 py-1.5 text-slate-600 rounded-lg hover:bg-slate-100">
+          <div className="flex justify-end gap-2 pt-3 border-slate-100">
+            <button type="button" onClick={() => setShowAddTaskModal(false)} className="px-3 py-1.5 text-slate-600 rounded hover:bg-slate-100">
               {t.btn_cancel}
             </button>
-            <button type="submit" className="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold">
+            <button type="submit" className="px-4 py-1.5 rounded bg-[#1449B0] hover:bg-[#1449B0] text-white font-bold">
               {t.btn_add_task}
             </button>
           </div>

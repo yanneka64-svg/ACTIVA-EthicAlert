@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Recherche avancée dédiée) ===
  *
@@ -104,7 +107,7 @@ export const AdvancedSearchView: React.FC<AdvancedSearchViewProps> = ({ lang, ac
     {
       key: 'ref',
       header: t.srch_col_case,
-      render: (a) => <span className="font-mono font-bold text-[#0B2545]">{a.trackingNumber}</span>,
+      render: (a) => <span className="tabular-nums font-bold text-[#0B2545]">{a.trackingNumber}</span>,
     },
     {
       key: 'category',
@@ -146,15 +149,15 @@ export const AdvancedSearchView: React.FC<AdvancedSearchViewProps> = ({ lang, ac
     },
   ];
 
-  const selectClass = 'w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-slate-700';
-  const labelClass = 'block text-[10px] font-bold text-slate-500 uppercase mb-1';
+  const selectClass = 'w-full px-2.5 py-1.5 border border-slate-300 rounded bg-white text-slate-700';
+  const labelClass = 'block text-[10px] font-bold text-slate-500 mb-1';
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div>
           <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-            <SlidersHorizontal className="w-5 h-5 text-blue-700" />
+            <SlidersHorizontal className="w-5 h-5 text-[#1449B0]" />
             {t.search_advanced_title}
           </h2>
           <p className="text-xs text-slate-600 mt-1">{t.search_advanced_subtitle}</p>
@@ -162,7 +165,7 @@ export const AdvancedSearchView: React.FC<AdvancedSearchViewProps> = ({ lang, ac
         {hasActiveCriteria(criteria) && (
           <button
             onClick={() => setCriteria(EMPTY_CRITERIA)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-50 text-xs font-semibold"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded text-slate-600 hover:bg-slate-50 text-xs font-semibold"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             {t.op_reset}
@@ -170,7 +173,7 @@ export const AdvancedSearchView: React.FC<AdvancedSearchViewProps> = ({ lang, ac
         )}
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4 text-xs">
+      <div className="bg-white rounded shadow-sm p-5 space-y-4 text-xs">
         <div>
           <label className={labelClass}>{t.srch_keywords}</label>
           <input

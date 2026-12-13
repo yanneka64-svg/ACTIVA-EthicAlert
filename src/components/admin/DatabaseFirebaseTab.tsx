@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor AdminConfigView — extraction par
  * onglet) ===
@@ -132,8 +135,8 @@ service cloud.firestore {
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6 text-xs">
-      <div className="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div className="bg-white rounded shadow-sm p-6 space-y-6 text-xs">
+      <div className=" pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
             <Database className="w-4 h-4 text-amber-500" />
@@ -142,10 +145,10 @@ service cloud.firestore {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className={`px-3 py-1 rounded-full font-bold text-xs flex items-center gap-1.5 ${
+          <span className={`px-3 py-1 rounded font-bold text-xs flex items-center gap-1.5 ${
             isFirebaseConfigured()
-              ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-              : 'bg-amber-50 text-amber-800 border border-amber-200'
+              ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+              : 'bg-amber-50 text-amber-800 border-amber-200'
           }`}>
             <Cloud className="w-3.5 h-3.5" />
             {isFirebaseConfigured()
@@ -164,7 +167,7 @@ service cloud.firestore {
                   setTimeout(() => setSaveBanner(''), 3000);
                 }
               }}
-              className="px-2.5 py-1 text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg font-medium text-[11px]"
+              className="px-2.5 py-1 text-rose-600 hover:bg-rose-50 border-rose-200 rounded font-medium text-[11px]"
             >
               Déconnecter
             </button>
@@ -173,21 +176,21 @@ service cloud.firestore {
       </div>
 
       {fbSyncStatus && (
-        <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 font-semibold text-xs flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-blue-600" />
+        <div className="p-3 rounded bg-[#EEF3FB] text-[#0B2545] font-semibold text-xs flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-[#1449B0]" />
           <span>{fbSyncStatus}</span>
         </div>
       )}
 
       {/* Form to connect Firebase Project */}
-      <div className="p-5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-4">
+      <div className="p-5 rounded bg-slate-50/70 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h4 className="font-bold text-slate-900 text-xs uppercase tracking-wider">
+            <h4 className="font-bold text-slate-900 text-xs ">
               Identifiants de l'application Web Firebase
             </h4>
             <p className="text-slate-500 text-[11px]">
-              Disponibles sur <a href="https://console.firebase.google.com" target="_blank" rel="noreferrer" className="text-blue-600 underline font-medium">console.firebase.google.com</a> &gt; Projet <strong>activa-whistleblowing</strong> &gt; Paramètres du projet &gt; Vos applications (Web).
+              Disponibles sur <a href="https://console.firebase.google.com" target="_blank" rel="noreferrer" className="text-[#1449B0] underline font-medium">console.firebase.google.com</a> &gt; Projet <strong>activa-whistleblowing</strong> &gt; Paramètres du projet &gt; Vos applications (Web).
             </p>
           </div>
 
@@ -196,7 +199,7 @@ service cloud.firestore {
             <button
               type="button"
               onClick={handleManualCloudSync}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition shadow-xs"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#1449B0] hover:bg-[#1449B0] text-white font-bold text-xs transition shadow-xs"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Synchroniser alertes vers Cloud</span>
@@ -205,9 +208,9 @@ service cloud.firestore {
         </div>
 
         {/* Quick snippet paste */}
-        <div className="p-3 bg-white rounded-xl border border-slate-200 space-y-2">
+        <div className="p-3 bg-white rounded space-y-2">
           <label className="block font-semibold text-slate-700 text-[11px]">
-            Option rapide : Collez ici l'objet <code className="text-blue-700 font-mono">firebaseConfig</code> de la console Firebase
+            Option rapide : Collez ici l'objet <code className="text-[#1449B0] tabular-nums">firebaseConfig</code> de la console Firebase
           </label>
           <div className="flex gap-2">
             <input
@@ -215,12 +218,12 @@ service cloud.firestore {
               value={fbSnippet}
               onChange={(e) => setFbSnippet(e.target.value)}
               /* === AMÉLIORATION AJOUTÉE : exemple de saisie retiré */
-              className="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-mono"
+              className="flex-1 px-3 py-1.5 border border-slate-300 rounded text-xs tabular-nums"
             />
             <button
               type="button"
               onClick={handleParseSnippet}
-              className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs whitespace-nowrap"
+              className="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs whitespace-nowrap"
             >
               Extraire
             </button>
@@ -238,7 +241,7 @@ service cloud.firestore {
               value={fbProjectId}
               onChange={(e) => setFbProjectId(e.target.value)}
               placeholder="activa-ethicalert"
-              className="w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white font-mono"
+              className="w-full px-3 py-1.5 border border-slate-300 rounded bg-white tabular-nums"
               required
             />
           </div>
@@ -252,7 +255,7 @@ service cloud.firestore {
               value={fbApiKey}
               onChange={(e) => setFbApiKey(e.target.value)}
               placeholder="AIzaSy..."
-              className="w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white font-mono"
+              className="w-full px-3 py-1.5 border border-slate-300 rounded bg-white tabular-nums"
               required
             />
           </div>
@@ -266,7 +269,7 @@ service cloud.firestore {
               value={fbAuthDomain}
               onChange={(e) => setFbAuthDomain(e.target.value)}
               placeholder="activa-ethicalert.firebaseapp.com"
-              className="w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white font-mono"
+              className="w-full px-3 py-1.5 border border-slate-300 rounded bg-white tabular-nums"
             />
           </div>
 
@@ -279,14 +282,14 @@ service cloud.firestore {
               value={fbAppId}
               onChange={(e) => setFbAppId(e.target.value)}
               placeholder="1:123456789:web:abcdef..."
-              className="w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white font-mono"
+              className="w-full px-3 py-1.5 border border-slate-300 rounded bg-white tabular-nums"
             />
           </div>
 
           <div className="sm:col-span-2 flex justify-end pt-2">
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-[#0B2545] hover:bg-[#134074] text-white font-bold text-xs shadow-md transition"
+              className="px-5 py-2 rounded bg-[#0B2545] hover:bg-[#0B2545] text-white font-bold text-xs shadow-md transition"
             >
               Rattacher et Activer la Synchronisation Cloud
             </button>
@@ -296,10 +299,10 @@ service cloud.firestore {
 
       {/* Security Rules & Architecture */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+        <div className="p-4 rounded bg-white space-y-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 font-bold text-slate-900 text-xs">
-              <Server className="w-4 h-4 text-blue-600" />
+              <Server className="w-4 h-4 text-[#1449B0]" />
               <span>Règles de sécurité Firestore</span>
             </div>
             <button
@@ -310,7 +313,7 @@ service cloud.firestore {
               {rulesCopied ? 'Copié !' : 'Copier les règles'}
             </button>
           </div>
-          <pre className="p-3 bg-slate-900 text-amber-300 font-mono text-[10px] rounded-lg overflow-x-auto max-h-44">
+          <pre className="p-3 bg-slate-900 text-amber-300 tabular-nums text-[10px] rounded overflow-x-auto max-h-44">
 {`rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -328,7 +331,7 @@ service cloud.firestore {
           </pre>
         </div>
 
-        <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
+        <div className="p-4 rounded bg-white space-y-2.5">
           <div className="flex items-center gap-1.5 font-bold text-slate-900 text-xs">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
             <span>Garantie de Disponibilité & Traçabilité</span>

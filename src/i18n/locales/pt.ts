@@ -726,7 +726,7 @@ export const pt: Record<string, string> = {
   sidebar_admin_users: 'Usuários',
   sidebar_admin_roles: 'Papéis & Permissões',
   // === AMÉLIORATION AJOUTÉE (Réorganisation navigation — Proposition B) ===
-  sidebar_group_tools: 'FERRAMENTAS',
+  sidebar_group_tools: 'Ferramentas',
   sidebar_op_inbox: 'Caixa de entrada',
   sidebar_op_assign: 'A atribuir',
   sidebar_op_pending: 'Aguardando informações',

@@ -861,7 +861,7 @@ export const fr: Record<string, string> = {
   // (voir StaffPortalLayout.tsx) — ces libellés couvrent les écrans
   // Opérateur/Enquêteur déjà réels (op_*/inv_*) mais jusqu'ici sans aucun
   // bouton de menu.
-  sidebar_group_tools: 'OUTILS',
+  sidebar_group_tools: 'Outils',
   sidebar_op_inbox: 'Boîte de réception',
   sidebar_op_assign: 'À attribuer',
   sidebar_op_pending: 'En attente d’infos',

@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 import React from 'react';
 import { ActivaLogo } from './ui/ActivaLogo';
 import { AlertRecord } from '../types';
@@ -60,7 +63,7 @@ export const ControlPanelPrintView: React.FC<ControlPanelPrintViewProps> = ({
 
   return (
     <div className="print-only bg-white text-slate-900 text-[11px] leading-relaxed p-10">
-      <header className="flex items-start justify-between border-b-2 border-[#0B2545] pb-4 mb-6">
+      <header className="flex items-start justify-between pb-4 mb-6">
         <ActivaLogo className="h-12" />
         <div className="text-right">
           <p className="text-sm font-extrabold text-[#0B2545]">{t.cp_title}</p>
@@ -87,7 +90,7 @@ export const ControlPanelPrintView: React.FC<ControlPanelPrintViewProps> = ({
         <table className="w-full border-collapse">
           <tbody>
             {statusBreakdown.map((s) => (
-              <tr key={s.status} className="border-b border-slate-100">
+              <tr key={s.status} className=" border-slate-100">
                 <td className="py-1 pr-3">{statusLabel(s.status)}</td>
                 <td className="py-1">{s.count}</td>
               </tr>
@@ -101,7 +104,7 @@ export const ControlPanelPrintView: React.FC<ControlPanelPrintViewProps> = ({
         <table className="w-full border-collapse">
           <tbody>
             {priorityBarData.map((p) => (
-              <tr key={p.label} className="border-b border-slate-100">
+              <tr key={p.label} className=" border-slate-100">
                 <td className="py-1 pr-3">{p.label}</td>
                 <td className="py-1">{p.value}</td>
               </tr>
@@ -113,11 +116,11 @@ export const ControlPanelPrintView: React.FC<ControlPanelPrintViewProps> = ({
       <section className="mb-6 break-inside-avoid">
         <h2 className="text-sm font-bold mb-2">{t.desk_cases_count.replace('{n}', String(rows.length))}</h2>
         {rows.length === 0 ? (
-          <p className="italic text-slate-400">{t.print_no_cases_period}</p>
+          <p className="text-slate-400">{t.print_no_cases_period}</p>
         ) : (
           <table className="w-full border-collapse text-[10px]">
             <thead>
-              <tr className="border-b border-slate-300 text-left">
+              <tr className=" text-left">
                 <th className="py-1 pr-2">{t.srch_col_case}</th>
                 <th className="py-1 pr-2">{t.print_date}</th>
                 <th className="py-1 pr-2">{t.desk_col_category}</th>
@@ -132,7 +135,7 @@ export const ControlPanelPrintView: React.FC<ControlPanelPrintViewProps> = ({
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.trackingNumber} className="border-b border-slate-100">
+                <tr key={r.trackingNumber} className=" border-slate-100">
                   <td className="py-1 pr-2">{r.trackingNumber}</td>
                   <td className="py-1 pr-2">{r.date}</td>
                   <td className="py-1 pr-2">{trData(r.category)}</td>
@@ -150,7 +153,7 @@ export const ControlPanelPrintView: React.FC<ControlPanelPrintViewProps> = ({
         )}
       </section>
 
-      <footer className="mt-10 pt-4 border-t border-slate-200 text-slate-400 flex justify-between text-[10px]">
+      <footer className="mt-10 pt-4 text-slate-400 flex justify-between text-[10px]">
         <span>{t.print_footer.replace('{name}', generatedByName)}</span>
         <span>{t.users_group_activa}</span>
       </footer>

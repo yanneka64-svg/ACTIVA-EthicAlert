@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -42,8 +45,8 @@ export function PersonRow({
   const t = currentT();
   const linkedUser = person.linkedUserId ? users.find((u) => u.id === person.linkedUserId) : undefined;
   return (
-    <div className={`flex items-center gap-2.5 ${dense ? 'p-2' : 'p-2.5'} bg-slate-50 rounded-lg border border-slate-100`}>
-      <span className={`${dense ? 'w-8 h-8 text-[11px]' : 'w-9 h-9 text-xs'} rounded-full bg-blue-100 text-blue-800 font-bold flex items-center justify-center shrink-0`}>
+    <div className={`flex items-center gap-2.5 ${dense ? 'p-2' : 'p-2.5'} bg-slate-50 rounded border-slate-100`}>
+      <span className={`${dense ? 'w-8 h-8 text-[11px]' : 'w-9 h-9 text-xs'} rounded bg-[#EEF3FB] text-[#1449B0] font-bold flex items-center justify-center shrink-0`}>
         {(person.name || '??').slice(0, 2).toUpperCase()}
       </span>
       <div className="min-w-0 flex-1">
@@ -60,7 +63,7 @@ export function PersonRow({
         type="button"
         onClick={onLinkClick}
         title={t.inv_link_account}
-        className="shrink-0 p-1 rounded-lg text-slate-400 hover:text-blue-700 hover:bg-blue-50"
+        className="shrink-0 p-1 rounded text-slate-400 hover:text-[#1449B0] hover:bg-[#EEF3FB]"
       >
         <Link2 className="w-3.5 h-3.5" />
       </button>

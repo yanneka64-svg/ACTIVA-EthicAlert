@@ -26,7 +26,7 @@ export const PriorityBadge: React.FC<PriorityBadgeProps> = ({ priority, label, s
   const style = PRIORITY_STYLES[priority] ?? PRIORITY_STYLES.faible;
   const sizing = size === 'sm' ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-xs';
   return (
-    <span className={`rounded font-bold border ${style.bg} ${style.text} ${style.border} ${sizing}`}>
+    <span className={`rounded font-bold ${style.bg} ${style.text} ${style.border} ${sizing}`}>
       {label}
     </span>
   );

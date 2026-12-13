@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 import React, { useState } from 'react';
 import { QrCode, Copy, Check, X, Smartphone, Printer } from 'lucide-react';
 import { Language } from '../types';
@@ -29,17 +32,17 @@ export const QrCodeModal: React.FC<QrCodeModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn">
-      <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden text-center">
+      <div className="bg-white rounded shadow-2xl max-w-md w-full overflow-hidden text-center">
         {/* Header */}
         <div className="bg-[#0B2545] p-6 text-white relative">
           <button
             onClick={onClose}
-            className="absolute right-4 top-4 text-slate-300 hover:text-white p-1 rounded-lg hover:bg-white/10"
+            className="absolute right-4 top-4 text-slate-300 hover:text-white p-1 rounded hover:bg-white/10"
           >
             <X className="w-5 h-5" />
           </button>
 
-          <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center mx-auto mb-3">
+          <div className="w-12 h-12 rounded bg-amber-500/20 border-amber-400/40 flex items-center justify-center mx-auto mb-3">
             <QrCode className="w-6 h-6 text-amber-400" />
           </div>
 
@@ -53,7 +56,7 @@ export const QrCodeModal: React.FC<QrCodeModalProps> = ({
 
         {/* QR Code Container */}
         <div className="p-6 bg-slate-50 space-y-4">
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm max-w-[240px] mx-auto">
+          <div className="bg-white p-6 rounded shadow-sm max-w-[240px] mx-auto">
             {/* High visual quality SVG QR code simulation for ACTIVA EthicAlert */}
             <svg
               viewBox="0 0 160 160"
@@ -109,14 +112,14 @@ export const QrCodeModal: React.FC<QrCodeModalProps> = ({
           </div>
 
           <div className="text-xs text-slate-600 flex items-center justify-center gap-1.5 font-medium">
-            <Smartphone className="w-4 h-4 text-blue-700" />
+            <Smartphone className="w-4 h-4 text-[#1449B0]" />
             <span>{t.qr_scan_hint}</span>
           </div>
 
           <div className="pt-2 flex items-center justify-center gap-2">
             <button
               onClick={handleCopyLink}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 transition"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? t.qr_link_copied : t.qr_copy_link}</span>
@@ -124,7 +127,7 @@ export const QrCodeModal: React.FC<QrCodeModalProps> = ({
 
             <button
               onClick={() => window.print()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0B2545] hover:bg-[#134074] text-xs font-semibold text-white transition"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0B2545] hover:bg-[#0B2545] text-xs font-semibold text-white transition"
             >
               <Printer className="w-3.5 h-3.5 text-amber-400" />
               <span>{t.qr_print_poster}</span>

@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 import React, { useState, useEffect, useRef } from 'react';
 import {
   RotateCcw,
@@ -821,7 +824,7 @@ export const InvestigationDesk: React.FC<InvestigationDeskProps> = ({
           CaseListView.tsx (voir ci-dessus) — celle-ci ne couvre plus que le
           mode détail. */}
       {viewMode === 'detail' && hasConfidentialRoutingExclusion && (
-        <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-600">
+        <div className="flex items-center gap-2 px-4 py-2.5 rounded bg-slate-50 text-slate-600">
           <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
           <span>{t.desk_confidential_routing_note}</span>
         </div>
@@ -870,7 +873,7 @@ export const InvestigationDesk: React.FC<InvestigationDeskProps> = ({
 
           {/* Two-column layout: tabs/content (left) + Statut/Infos/Liens (right) */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
-          <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div className="lg:col-span-2 bg-white rounded shadow-sm overflow-hidden">
             {/* === AMÉLIORATION AJOUTÉE (Phase 11) === Les 9 onglets exacts de
                 la maquette : Vue d'ensemble, Allégations, Personnes, Preuves,
                 Tâches, Communications, Mesures correctives, Rapport, Journal
@@ -1120,11 +1123,11 @@ export const InvestigationDesk: React.FC<InvestigationDeskProps> = ({
           </div>
         </div>
         ) : (
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-12 text-center text-slate-400 text-xs space-y-3">
+          <div className="bg-white rounded shadow-sm p-12 text-center text-slate-400 text-xs space-y-3">
             <p>{t.desk_no_match}</p>
             <button
               onClick={() => setViewMode('list')}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1449B0] hover:underline"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               {t.btn_back_to_list}

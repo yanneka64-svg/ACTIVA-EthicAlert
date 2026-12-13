@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor AdminConfigView — extraction par
  * onglet) ===
@@ -105,7 +108,7 @@ export const EntitiesTab: React.FC<EntitiesTabProps> = ({ entities, countries, a
       {/* === AMÉLIORATION AJOUTÉE (écrans d'administration modernisés) ===
           en-tête avec icône, recherche, pays et code dossier
           mis en avant sur chaque carte. Mêmes actions (modifier, supprimer). */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5 text-xs">
+      <div className="bg-white rounded shadow-sm p-6 space-y-5 text-xs">
         <AdminPageHeader
           icon={<Building2 />}
           tone="violet"
@@ -116,7 +119,7 @@ export const EntitiesTab: React.FC<EntitiesTabProps> = ({ entities, countries, a
               <SearchField id="entities-search" value={entQuery} onChange={setEntQuery} placeholder={t.ent_search_ph} />
               <button
                 onClick={openAddEntity}
-                className="activa-shine inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold shadow-md shadow-blue-600/25 transition whitespace-nowrap"
+                className="activa-shine inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#1449B0] hover:bg-[#1449B0] text-white font-bold shadow-md shadow-[#1449B0]/25 transition whitespace-nowrap"
               >
                 <Plus className="w-4 h-4" /> {t.ent_add}
               </button>
@@ -132,9 +135,9 @@ export const EntitiesTab: React.FC<EntitiesTabProps> = ({ entities, countries, a
             {shownEntities.map((ent) => (
               <div
                 key={ent.id}
-                className="group flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-200 hover:shadow-[0_14px_30px_-20px_rgb(76_29_149/0.45)]"
+                className="group flex items-center gap-3 p-3.5 rounded bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-200 hover:shadow-[0_14px_30px_-20px_rgb(76_29_149/0.45)]"
               >
-                <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-50 to-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200/70 flex items-center justify-center shrink-0 font-mono font-bold text-[11px]">
+                <span className="w-10 h-10 rounded bg-violet-50 text-violet-700 ring-violet-200/70 flex items-center justify-center shrink-0 tabular-nums font-bold text-[11px]">
                   {ent.flag}
                 </span>
                 <div className="min-w-0 flex-1">
@@ -142,20 +145,20 @@ export const EntitiesTab: React.FC<EntitiesTabProps> = ({ entities, countries, a
                   <div className="mt-1 flex items-center gap-2 text-[11px] text-slate-500 min-w-0">
                     <span className="truncate">{ent.country}</span>
                     <span className="text-slate-300">·</span>
-                    <span className="px-1.5 py-0.5 rounded-md bg-[#0B2545] text-white font-mono font-bold text-[10px] tracking-wide" title={t.ent_case_code}>{ent.code}</span>
+                    <span className="px-1.5 py-0.5 rounded bg-[#0B2545] text-white tabular-nums font-bold text-[10px] " title={t.ent_case_code}>{ent.code}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-0.5 shrink-0 opacity-70 group-hover:opacity-100 transition-opacity">
-                  <button onClick={() => openEditEntity(ent)} className="p-2 rounded-xl hover:bg-slate-100 text-slate-600" title={t.btn_modify}>
+                  <button onClick={() => openEditEntity(ent)} className="p-2 rounded hover:bg-slate-100 text-slate-600" title={t.btn_modify}>
                     <Pencil className="w-4 h-4" />
                   </button>
                   {deleteEntityConfirmId === ent.id ? (
                     <div className="flex items-center gap-1">
-                      <button onClick={() => handleDeleteEntity(ent)} className="px-2 py-1 rounded-lg bg-rose-600 text-white font-bold text-[10px]">{t.common_confirm}</button>
-                      <button onClick={() => setDeleteEntityConfirmId(null)} className="px-2 py-1 rounded-lg bg-slate-200 text-slate-700 text-[10px]">{t.btn_cancel}</button>
+                      <button onClick={() => handleDeleteEntity(ent)} className="px-2 py-1 rounded bg-rose-600 text-white font-bold text-[10px]">{t.common_confirm}</button>
+                      <button onClick={() => setDeleteEntityConfirmId(null)} className="px-2 py-1 rounded bg-slate-200 text-slate-700 text-[10px]">{t.btn_cancel}</button>
                     </div>
                   ) : (
-                    <button onClick={() => setDeleteEntityConfirmId(ent.id)} className="p-2 rounded-xl hover:bg-rose-50 text-rose-600" title={t.common_delete}>
+                    <button onClick={() => setDeleteEntityConfirmId(ent.id)} className="p-2 rounded hover:bg-rose-50 text-rose-600" title={t.common_delete}>
                       <Trash2 className="w-4 h-4" />
                     </button>
                   )}
@@ -169,8 +172,8 @@ export const EntitiesTab: React.FC<EntitiesTabProps> = ({ entities, countries, a
       {/* MODAL: ADD/EDIT ENTITY */}
       {showEntityModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-4 text-xs">
-            <div className="border-b border-slate-100 pb-3">
+          <div className="bg-white rounded shadow-2xl max-w-md w-full p-6 space-y-4 text-xs">
+            <div className=" pb-3">
               <h3 className="text-sm font-bold text-slate-900">
                 {editingEntityId ? t.ent_edit : t.ent_add}
               </h3>
@@ -178,11 +181,11 @@ export const EntitiesTab: React.FC<EntitiesTabProps> = ({ entities, countries, a
             <form onSubmit={handleSaveEntity} className="space-y-3">
               <div>
                 <label className="block font-semibold text-slate-700 mb-1">{t.ent_name_req}</label>
-                <input type="text" value={entityName} onChange={(e) => setEntityName(e.target.value)} /* === AMÉLIORATION AJOUTÉE : exemple de saisie retiré (était placeholder={t.ent_name_ph}) */ className="w-full px-3 py-1.5 border border-slate-300 rounded-lg" required />
+                <input type="text" value={entityName} onChange={(e) => setEntityName(e.target.value)} /* === AMÉLIORATION AJOUTÉE : exemple de saisie retiré (était placeholder={t.ent_name_ph}) */ className="w-full px-3 py-1.5 border border-slate-300 rounded" required />
               </div>
               <div>
                 <label className="block font-semibold text-slate-700 mb-1">{t.ent_country_req}</label>
-                <select value={entityCountry} onChange={(e) => setEntityCountry(e.target.value)} className="w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white" required>
+                <select value={entityCountry} onChange={(e) => setEntityCountry(e.target.value)} className="w-full px-3 py-1.5 border border-slate-300 rounded bg-white" required>
                   <option value="">{t.ent_select_country}</option>
                   {countries.map((c) => (
                     <option key={c.code} value={c.name}>{c.flag} {c.name}</option>
@@ -191,7 +194,7 @@ export const EntitiesTab: React.FC<EntitiesTabProps> = ({ entities, countries, a
               </div>
               <div>
                 <label className="block font-semibold text-slate-700 mb-1">{t.ent_flag_emoji}</label>
-                <input type="text" value={entityFlag} onChange={(e) => setEntityFlag(e.target.value)} placeholder="🇧🇯" className="w-full px-3 py-1.5 border border-slate-300 rounded-lg" maxLength={8} />
+                <input type="text" value={entityFlag} onChange={(e) => setEntityFlag(e.target.value)} placeholder="🇧🇯" className="w-full px-3 py-1.5 border border-slate-300 rounded" maxLength={8} />
               </div>
               {/* === AMÉLIORATION AJOUTÉE (numérotation officielle des
                   dossiers) === code utilisé comme préfixe du numéro de
@@ -203,7 +206,7 @@ export const EntitiesTab: React.FC<EntitiesTabProps> = ({ entities, countries, a
                   value={entityCode}
                   onChange={(e) => setEntityCode(e.target.value.toUpperCase())}
                   /* === AMÉLIORATION AJOUTÉE : exemple de saisie retiré (était placeholder={t.ent_code_ph}) */
-                  className="w-full px-3 py-1.5 border border-slate-300 rounded-lg font-mono uppercase"
+                  className="w-full px-3 py-1.5 border border-slate-300 rounded tabular-nums "
                   maxLength={6}
                   pattern="[A-Za-z]{2,6}"
                   title={t.ent_code_title}
@@ -211,9 +214,9 @@ export const EntitiesTab: React.FC<EntitiesTabProps> = ({ entities, countries, a
                 />
                 <p className="mt-1 text-[10px] text-slate-500">{t.ent_code_hint}</p>
               </div>
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
-                <button type="button" onClick={() => setShowEntityModal(false)} className="px-3 py-1.5 text-slate-600 rounded-lg hover:bg-slate-100">{t.btn_cancel}</button>
-                <button type="submit" className="px-4 py-1.5 rounded-xl bg-[#0B2545] hover:bg-[#134074] text-white font-bold">
+              <div className="flex justify-end gap-2 pt-3 border-slate-100">
+                <button type="button" onClick={() => setShowEntityModal(false)} className="px-3 py-1.5 text-slate-600 rounded hover:bg-slate-100">{t.btn_cancel}</button>
+                <button type="submit" className="px-4 py-1.5 rounded bg-[#0B2545] hover:bg-[#0B2545] text-white font-bold">
                   {editingEntityId ? t.users_save : t.users_add}
                 </button>
               </div>

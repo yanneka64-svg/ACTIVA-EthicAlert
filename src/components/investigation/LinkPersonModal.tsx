@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -39,7 +42,7 @@ export const LinkPersonModal: React.FC<LinkPersonModalProps> = ({
   const t = currentT();
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <form onSubmit={handleLinkPerson} className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-sm w-full p-6 space-y-3 text-xs">
+      <form onSubmit={handleLinkPerson} className="bg-white rounded shadow-2xl max-w-sm w-full p-6 space-y-3 text-xs">
         <h3 className="text-sm font-bold text-slate-900">
           {t.inv_link_title.replace('{name}', linkingPerson.currentName || t.desk_confidential)}
         </h3>
@@ -48,8 +51,8 @@ export const LinkPersonModal: React.FC<LinkPersonModalProps> = ({
         </p>
         <LinkedAccountSelect users={allUsers} value={linkingUserId} onChange={setLinkingUserId} />
         <div className="flex justify-end gap-2 pt-2">
-          <button type="button" onClick={() => setLinkingPerson(null)} className="px-3 py-1.5 text-slate-600 rounded-lg hover:bg-slate-100">{t.btn_cancel}</button>
-          <button type="submit" className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold">{t.users_save}</button>
+          <button type="button" onClick={() => setLinkingPerson(null)} className="px-3 py-1.5 text-slate-600 rounded hover:bg-slate-100">{t.btn_cancel}</button>
+          <button type="submit" className="px-3 py-1.5 rounded bg-[#1449B0] hover:bg-[#1449B0] text-white font-bold">{t.users_save}</button>
         </div>
       </form>
     </div>

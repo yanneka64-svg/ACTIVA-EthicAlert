@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -42,8 +45,8 @@ export const AssignModal: React.FC<AssignModalProps> = ({
   const t = currentT();
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-4 text-xs">
-        <div className="border-b border-slate-100 pb-3">
+      <div className="bg-white rounded shadow-2xl max-w-md w-full p-6 space-y-4 text-xs">
+        <div className=" pb-3">
           <h3 className="text-sm font-bold text-slate-900">
             {t.inv_assign_title}
           </h3>
@@ -64,14 +67,14 @@ export const AssignModal: React.FC<AssignModalProps> = ({
             jusqu'ici invisible ici. */}
         <div className="space-y-3 max-h-72 overflow-y-auto">
           {assignCandidates && assignCandidates.compatible.length === 0 && assignCandidates.groupAuthorized.length === 0 && (
-            <p className="text-slate-500 text-[11px] italic p-2">
+            <p className="text-slate-500 text-[11px] p-2">
               {t.inv_assign_none}
             </p>
           )}
 
           {assignCandidates && assignCandidates.compatible.length > 0 && (
             <div className="space-y-1.5">
-              <div className="text-[10px] font-bold uppercase tracking-wide text-emerald-700">
+              <div className="text-[10px] font-bold text-emerald-700">
                 {t.inv_compatible_entity.replace('{entity}', selectedAlert.concernedEntity)}
               </div>
               {assignCandidates.compatible.map((c) => (
@@ -93,7 +96,7 @@ export const AssignModal: React.FC<AssignModalProps> = ({
 
           {assignCandidates && assignCandidates.groupAuthorized.length > 0 && (
             <div className="space-y-1.5">
-              <div className="text-[10px] font-bold uppercase tracking-wide text-indigo-700">
+              <div className="text-[10px] font-bold text-[#1449B0]">
                 {t.inv_assign_group}
               </div>
               {assignCandidates.groupAuthorized.map((c) => (
@@ -114,16 +117,16 @@ export const AssignModal: React.FC<AssignModalProps> = ({
           )}
         </div>
 
-        <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+        <div className="flex justify-end gap-2 pt-3 border-slate-100">
           <button
             onClick={() => setShowAssignModal(false)}
-            className="px-3 py-1.5 text-slate-600 rounded-lg hover:bg-slate-100"
+            className="px-3 py-1.5 text-slate-600 rounded hover:bg-slate-100"
           >
             {t.btn_cancel}
           </button>
           <button
             onClick={handleAssignInvestigators}
-            className="px-4 py-1.5 rounded-xl bg-[#0B2545] hover:bg-[#134074] text-white font-bold"
+            className="px-4 py-1.5 rounded bg-[#0B2545] hover:bg-[#0B2545] text-white font-bold"
           >
             {t.inv_assign_save}
           </button>
