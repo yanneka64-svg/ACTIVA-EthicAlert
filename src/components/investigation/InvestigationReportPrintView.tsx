@@ -16,7 +16,7 @@
  */
 import React from 'react';
 import { ActivaLogo } from '../ui/ActivaLogo';
-import { findingNumber, type StructuredInvestigationReport } from '../../domain/investigationReport';
+import { findingNumber, sectionNumber, type StructuredInvestigationReport } from '../../domain/investigationReport';
 
 interface InvestigationReportPrintViewProps {
   report: StructuredInvestigationReport;
@@ -120,22 +120,26 @@ export const InvestigationReportPrintView: React.FC<InvestigationReportPrintView
         </tbody>
       </table>
 
-      <H1 n="1.">{t.irpt_s1}</H1>
+      <H1 n={sectionNumber('background')}>{t.irpt_s1}</H1>
       <Paragraphs text={r.background} />
 
-      <H1 n="2.">{t.irpt_s2}</H1>
+      {/* === AMÉLIORATION AJOUTÉE (résumé synoptique / executive summary) === */}
+      <H1 n={sectionNumber('summary')}>{t.irpt_summary}</H1>
+      <Paragraphs text={r.executiveSummary} />
+
+      <H1 n={sectionNumber('objectives')}>{t.irpt_s2}</H1>
       {r.objectives.length > 0 && <p className="mb-1">{t.irpt_s2_objectives}</p>}
       <Bullets items={r.objectives} />
       {r.workPerformed.length > 0 && <p className="mb-1 mt-2">{t.irpt_s2_work}</p>}
       <Bullets items={r.workPerformed} />
 
-      <H1 n="3.">{t.irpt_s3}</H1>
+      <H1 n={sectionNumber('scope')}>{t.irpt_s3}</H1>
       <Paragraphs text={r.scope} />
 
-      <H1 n="4.">{t.irpt_s4}</H1>
+      <H1 n={sectionNumber('limitations')}>{t.irpt_s4}</H1>
       <Bullets items={r.limitations} />
 
-      <H1 n="5.">{t.irpt_s5}</H1>
+      <H1 n={sectionNumber('findings')}>{t.irpt_s5}</H1>
       {r.findings.map((f, i) => (
         <section key={i}>
           <h3 className="mt-4 mb-1.5 text-[12px] font-bold text-[#0B2545]">
@@ -146,7 +150,7 @@ export const InvestigationReportPrintView: React.FC<InvestigationReportPrintView
         </section>
       ))}
 
-      <H1 n="6.">{t.irpt_s6}</H1>
+      <H1 n={sectionNumber('conclusion')}>{t.irpt_s6}</H1>
       {r.conclusions.map((c, i) => (
         <p key={i} className="mb-2 text-justify whitespace-pre-line">
           {c.lead && <strong className="font-bold">{c.lead} : </strong>}
@@ -154,7 +158,7 @@ export const InvestigationReportPrintView: React.FC<InvestigationReportPrintView
         </p>
       ))}
 
-      <H1 n="7.">{t.irpt_s7}</H1>
+      <H1 n={sectionNumber('recommendations')}>{t.irpt_s7}</H1>
       {r.recommendations.length > 0 && (
         <table className="w-full border-collapse mb-2">
           <thead>
@@ -176,7 +180,7 @@ export const InvestigationReportPrintView: React.FC<InvestigationReportPrintView
         </table>
       )}
 
-      <H1 n="8.">{t.irpt_s8}</H1>
+      <H1 n={sectionNumber('outstandingWork')}>{t.irpt_s8}</H1>
       <Bullets items={r.outstandingWork} />
 
       {r.annexes.length > 0 && (

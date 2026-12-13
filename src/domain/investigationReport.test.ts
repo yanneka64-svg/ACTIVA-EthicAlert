@@ -30,7 +30,7 @@ const alert = {
 const L: ReportSectionLabels = {
   title_preliminary: 'Rapport d’investigation préliminaire', title_final: 'Rapport d’investigation final',
   reference: 'Référence du dossier', subject: 'Objet', to: 'À', from: 'De', status: 'Statut', date: 'Date',
-  s1: 'Contexte', s2: 'Objectifs et méthodologie', s2_objectives: 'Objectifs', s2_work: 'Travaux réalisés',
+  s1: 'Contexte', summary: 'Résumé synoptique', s2: 'Objectifs et méthodologie', s2_objectives: 'Objectifs', s2_work: 'Travaux réalisés',
   s3: 'Périmètre', s4: 'Limites', s5: 'Constatations', s6: 'Conclusion', s7: 'Recommandations',
   s7_owner: 'Responsable', s7_deadline: 'Échéance', s8: 'Travaux restant à réaliser', annexes: 'Annexes', annex: 'Annexe',
 };
@@ -74,6 +74,13 @@ describe('rapport prérempli', () => {
     expect(back.limitations).toEqual(['Explications attendues']);
     expect(isReportDraftEmpty(back)).toBe(false);
   });
+  it('rapport enregistré avant le résumé synoptique : relu sans erreur', () => {
+    const old = parseReport('{"background":"Contexte.","findings":[]}')!;
+    expect(old.executiveSummary).toBe('');
+    expect(old.background).toBe('Contexte.');
+    const withSummary = parseReport(serializeReport({ ...r, executiveSummary: 'Synthèse.' }))!;
+    expect(withSummary.executiveSummary).toBe('Synthèse.');
+  });
   it('JSON illisible ou inattendu : jamais d’erreur', () => {
     expect(parseReport('pas du json')).toBeNull();
     expect(parseReport('{"findings":"x","recipients":[1]}')!.findings).toEqual([]);
@@ -81,8 +88,11 @@ describe('rapport prérempli', () => {
   it('version texte : même plan numéroté', () => {
     const txt = reportToPlainText({ ...r, findings: [{ title: 'Revue des demandes', body: 'Constat.' }] }, L);
     expect(txt).toContain('1. Contexte');
-    expect(txt).toContain('5.1. Revue des demandes');
-    expect(txt).toContain('7. Recommandations');
+    expect(txt).toContain('2. Résumé synoptique');
+    expect(txt).toContain('6.1. Revue des demandes');
+    expect(txt).toContain('8. Recommandations');
+    expect(txt.indexOf('1. Contexte')).toBeLessThan(txt.indexOf('2. Résumé synoptique'));
+    expect(txt.indexOf('2. Résumé synoptique')).toBeLessThan(txt.indexOf('3. Objectifs'));
     expect(txt).toContain('Annexe 01 – Factures Syriana.pdf');
   });
 });

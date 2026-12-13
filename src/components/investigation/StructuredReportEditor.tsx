@@ -16,6 +16,7 @@ import { FileText, Paperclip, Plus, Printer, Trash2, X } from 'lucide-react';
 import type { AlertRecord, EvidenceFile } from '../../types';
 import {
   findingNumber,
+  sectionNumber,
   type ReportConclusion,
   type ReportFinding,
   type ReportPerson,
@@ -176,12 +177,18 @@ export const StructuredReportEditor: React.FC<StructuredReportEditorProps> = ({
           </section>
 
           <section className="rounded bg-white p-5 space-y-3">
-            <SectionTitle n="1.">{t.irpt_s1}</SectionTitle>
+            <SectionTitle n={sectionNumber('background')}>{t.irpt_s1}</SectionTitle>
             <textarea id="irpt-background" rows={6} className={area} placeholder={t.irpt_bg_hint} value={r.background} onChange={(e) => set('background', e.target.value)} />
           </section>
 
+          {/* === AMÉLIORATION AJOUTÉE (résumé synoptique / executive summary) === */}
           <section className="rounded bg-white p-5 space-y-3">
-            <SectionTitle n="2.">{t.irpt_s2}</SectionTitle>
+            <SectionTitle n={sectionNumber('summary')}>{t.irpt_summary}</SectionTitle>
+            <textarea id="irpt-summary" rows={8} className={area} placeholder={t.irpt_summary_hint} value={r.executiveSummary} onChange={(e) => set('executiveSummary', e.target.value)} />
+          </section>
+
+          <section className="rounded bg-white p-5 space-y-3">
+            <SectionTitle n={sectionNumber('objectives')}>{t.irpt_s2}</SectionTitle>
             <p className="text-xs font-semibold text-slate-600">{t.irpt_s2_objectives}</p>
             <LineList id="irpt-objective" items={r.objectives} onChange={(v) => set('objectives', v)} t={t} />
             <p className="pt-2 text-xs font-semibold text-slate-600">{t.irpt_s2_work}</p>
@@ -189,17 +196,17 @@ export const StructuredReportEditor: React.FC<StructuredReportEditorProps> = ({
           </section>
 
           <section className="rounded bg-white p-5 space-y-3">
-            <SectionTitle n="3.">{t.irpt_s3}</SectionTitle>
+            <SectionTitle n={sectionNumber('scope')}>{t.irpt_s3}</SectionTitle>
             <textarea id="irpt-scope" rows={4} className={area} placeholder={t.irpt_scope_hint} value={r.scope} onChange={(e) => set('scope', e.target.value)} />
           </section>
 
           <section className="rounded bg-white p-5 space-y-3">
-            <SectionTitle n="4.">{t.irpt_s4}</SectionTitle>
+            <SectionTitle n={sectionNumber('limitations')}>{t.irpt_s4}</SectionTitle>
             <LineList id="irpt-limitation" items={r.limitations} onChange={(v) => set('limitations', v)} t={t} multiline />
           </section>
 
           <section className="rounded bg-white p-5 space-y-4">
-            <SectionTitle n="5.">{t.irpt_s5}</SectionTitle>
+            <SectionTitle n={sectionNumber('findings')}>{t.irpt_s5}</SectionTitle>
             {r.findings.map((f, i) => (
               <div key={i} className="space-y-2">
                 <div className="flex items-center gap-2">
@@ -219,7 +226,7 @@ export const StructuredReportEditor: React.FC<StructuredReportEditorProps> = ({
           </section>
 
           <section className="rounded bg-white p-5 space-y-3">
-            <SectionTitle n="6.">{t.irpt_s6}</SectionTitle>
+            <SectionTitle n={sectionNumber('conclusion')}>{t.irpt_s6}</SectionTitle>
             {r.conclusions.map((c, i) => (
               <div key={i} className="flex items-start gap-2">
                 <div className="flex-1 space-y-2">
@@ -238,7 +245,7 @@ export const StructuredReportEditor: React.FC<StructuredReportEditorProps> = ({
           </section>
 
           <section className="rounded bg-white p-5 space-y-3">
-            <SectionTitle n="7.">{t.irpt_s7}</SectionTitle>
+            <SectionTitle n={sectionNumber('recommendations')}>{t.irpt_s7}</SectionTitle>
             {r.recommendations.length > 0 && (
               <div className="hidden sm:grid grid-cols-[2fr_1.2fr_9rem_2rem] gap-2 text-[11px] font-semibold text-slate-500">
                 <span>{t.irpt_reco_text}</span>
@@ -264,7 +271,7 @@ export const StructuredReportEditor: React.FC<StructuredReportEditorProps> = ({
           </section>
 
           <section className="rounded bg-white p-5 space-y-3">
-            <SectionTitle n="8.">{t.irpt_s8}</SectionTitle>
+            <SectionTitle n={sectionNumber('outstandingWork')}>{t.irpt_s8}</SectionTitle>
             <LineList id="irpt-outstanding" items={r.outstandingWork} onChange={(v) => set('outstandingWork', v)} t={t} />
           </section>
 

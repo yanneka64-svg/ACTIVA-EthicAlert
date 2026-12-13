@@ -372,6 +372,9 @@ export const en: Record<string, string> = {
   irpt_status: 'Status',
   irpt_date: 'Date',
   irpt_s1: 'Background',
+  // === AMÉLIORATION AJOUTÉE (résumé synoptique) ===
+  irpt_summary: 'Executive summary',
+  irpt_summary_hint: 'Summary for the recipients: established facts, key findings, conclusion and decisions required, in a few paragraphs.',
   irpt_s2: 'Objectives and methodology',
   irpt_s2_objectives: 'The investigation sought to:',
   irpt_s2_work: 'The investigation included the following work:',

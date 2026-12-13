@@ -21,7 +21,7 @@ export function reportLabelsFrom(t: Record<string, string>): ReportSectionLabels
   const k = (key: string) => t[`irpt_${key}`] ?? key;
   return {
     title_preliminary: k('title_preliminary'), title_final: k('title_final'), reference: k('reference'), subject: k('subject'),
-    to: k('to'), from: k('from'), status: k('status'), date: k('date'), s1: k('s1'), s2: k('s2'),
+    to: k('to'), from: k('from'), status: k('status'), date: k('date'), s1: k('s1'), summary: k('summary'), s2: k('s2'),
     s2_objectives: k('s2_objectives'), s2_work: k('s2_work'), s3: k('s3'), s4: k('s4'), s5: k('s5'), s6: k('s6'),
     s7: k('s7'), s7_owner: k('s7_owner'), s7_deadline: k('s7_deadline'), s8: k('s8'), annexes: k('annexes'), annex: k('annex'),
   };

@@ -57,6 +57,10 @@ export interface StructuredInvestigationReport {
   recipients: ReportPerson[];
   author: ReportPerson;
   background: string;
+  // === AMÉLIORATION AJOUTÉE (résumé synoptique / executive summary) ===
+  // Section 2 du rapport, juste après le contexte. Absent des rapports
+  // enregistrés avant son ajout : lu comme une chaîne vide.
+  executiveSummary: string;
   objectives: string[];
   workPerformed: string[];
   scope: string;
@@ -193,6 +197,7 @@ export function createDefaultReport(
     recipients: suggestRecipients(alert, lang),
     author,
     background: L.background(formatLongDate(dateOnly(alert.createdAt), lang), L.channels[alert.channel] ?? '', alert.category, alert.concernedEntity, alert.country),
+    executiveSummary: '',
     objectives: [L.objective1, L.objective2, L.objective3],
     workPerformed: work,
     scope: '',
@@ -239,6 +244,7 @@ export function parseReport(json: string | undefined | null): StructuredInvestig
     recipients: Array.isArray(o.recipients) ? o.recipients.slice(0, 20).map(person) : [],
     author: person(o.author),
     background: str(o.background, LONG),
+    executiveSummary: str(o.executiveSummary, LONG),
     objectives: strList(o.objectives),
     workPerformed: strList(o.workPerformed),
     scope: str(o.scope, LONG),
@@ -285,6 +291,8 @@ export interface ReportSectionLabels {
   status: string;
   date: string;
   s1: string;
+  /** Résumé synoptique (executive summary). */
+  summary: string;
   s2: string;
   s2_objectives: string;
   s2_work: string;
@@ -300,8 +308,26 @@ export interface ReportSectionLabels {
   annex: string;
 }
 
-/** Numérotation des sous-parties de constatations : « 5.1. », « 5.2. »… */
-export const findingNumber = (i: number): string => `5.${i + 1}.`;
+// === AMÉLIORATION AJOUTÉE (résumé synoptique) === Numéro de chaque section
+// du rapport, en un seul endroit : l'éditeur, l'impression et la version texte
+// partagent ainsi la même numérotation.
+export const REPORT_SECTION_NUMBERS = {
+  background: 1,
+  summary: 2,
+  objectives: 3,
+  scope: 4,
+  limitations: 5,
+  findings: 6,
+  conclusion: 7,
+  recommendations: 8,
+  outstandingWork: 9,
+} as const;
+export type ReportSectionKey = keyof typeof REPORT_SECTION_NUMBERS;
+/** Libellé numéroté d'une section : « 1. », « 2. »… */
+export const sectionNumber = (key: ReportSectionKey): string => `${REPORT_SECTION_NUMBERS[key]}.`;
+
+/** Numérotation des sous-parties de constatations : « 6.1. », « 6.2. »… */
+export const findingNumber = (i: number): string => `${REPORT_SECTION_NUMBERS.findings}.${i + 1}.`;
 
 /**
  * Version texte du rapport (champ historique `investigationReport`) : même
@@ -320,8 +346,10 @@ export function reportToPlainText(r: StructuredInvestigationReport, L: ReportSec
     lines.push('', title);
     if (body) lines.push(body);
   };
-  section(`1. ${L.s1}`, r.background);
-  section(`2. ${L.s2}`);
+  const N = sectionNumber;
+  section(`${N('background')} ${L.s1}`, r.background);
+  section(`${N('summary')} ${L.summary}`, r.executiveSummary);
+  section(`${N('objectives')} ${L.s2}`);
   if (r.objectives.length) {
     lines.push(L.s2_objectives);
     bullet(r.objectives);
@@ -330,19 +358,19 @@ export function reportToPlainText(r: StructuredInvestigationReport, L: ReportSec
     lines.push(L.s2_work);
     bullet(r.workPerformed);
   }
-  section(`3. ${L.s3}`, r.scope);
-  section(`4. ${L.s4}`);
+  section(`${N('scope')} ${L.s3}`, r.scope);
+  section(`${N('limitations')} ${L.s4}`);
   bullet(r.limitations);
-  section(`5. ${L.s5}`);
+  section(`${N('findings')} ${L.s5}`);
   r.findings.forEach((f, i) => {
     lines.push(`${findingNumber(i)} ${f.title}`.trim());
     if (f.body) lines.push(f.body);
   });
-  section(`6. ${L.s6}`);
+  section(`${N('conclusion')} ${L.s6}`);
   r.conclusions.forEach((c) => lines.push(c.lead ? `${c.lead} : ${c.body}` : c.body));
-  section(`7. ${L.s7}`);
+  section(`${N('recommendations')} ${L.s7}`);
   r.recommendations.forEach((x) => lines.push(`• ${x.text}${x.owner ? ` — ${L.s7_owner} : ${x.owner}` : ''}${x.deadline ? ` — ${L.s7_deadline} : ${x.deadline}` : ''}`));
-  section(`8. ${L.s8}`);
+  section(`${N('outstandingWork')} ${L.s8}`);
   bullet(r.outstandingWork);
   if (r.annexes.length) {
     section(L.annexes);
