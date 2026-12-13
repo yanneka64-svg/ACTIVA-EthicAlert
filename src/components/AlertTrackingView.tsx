@@ -1,3 +1,5 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 // === AMÉLIORATION AJOUTÉE (Refactor AlertTrackingView — extraction par
 // section) === les icônes de chaque bloc sont désormais importées par leur
@@ -688,7 +690,7 @@ export const AlertTrackingView: React.FC<AlertTrackingViewProps> = ({
     <div className="activa-form max-w-6xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
       <button
         onClick={goBackToLogin}
-        className="activa-enter group flex items-center gap-1.5 px-2.5 py-1.5 -ml-2.5 rounded-full text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-white transition-all mb-4"
+        className="activa-enter group flex items-center gap-1.5 px-2.5 py-1.5 -ml-2.5 rounded text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-white transition-all mb-4"
       >
         <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-0.5" strokeWidth={2} />
         {t.track_back}

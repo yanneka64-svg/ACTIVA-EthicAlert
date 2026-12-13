@@ -1,3 +1,5 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor AlertSubmissionFlow — extraction par
  * étape) ===
@@ -31,13 +33,13 @@ export const ConfidentialityGate: React.FC<ConfidentialityGateProps> = ({
   return (
     // === AMÉLIORATION AJOUTÉE (formulaire — design modernisé) === la fenêtre
     // apparaît en douceur ; bouton de confirmation en dégradé avec reflet.
-    <div className="activa-fade-in fixed inset-0 z-50 bg-[#0B2A66]/70 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="activa-modal-in relative w-full max-w-4xl bg-white rounded-[28px] ring-1 ring-slate-200/90 shadow-[0_40px_80px_-30px_rgb(3_16_48/0.85)] overflow-hidden grid grid-cols-1 md:grid-cols-[5fr_7fr]">
+    <div className="activa-fade-in fixed inset-0 z-50 bg-[#0B2545]/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="activa-modal-in relative w-full max-w-4xl bg-white rounded shadow-[0_24px_60px_-30px_rgb(3_16_48/0.6)] overflow-hidden grid grid-cols-1 md:grid-cols-[5fr_7fr]">
         <button
           type="button"
           onClick={onCancel}
           aria-label={t.confidentiality_gate_cancel}
-          className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white flex items-center justify-center text-slate-500 shadow-sm"
+          className="absolute top-4 right-4 z-10 w-9 h-9 rounded bg-white/90 hover:bg-white flex items-center justify-center text-slate-500 shadow-sm"
         >
           <X className="w-5 h-5" />
         </button>
@@ -68,7 +70,7 @@ export const ConfidentialityGate: React.FC<ConfidentialityGateProps> = ({
           />
           {/* === AMÉLIORATION AJOUTÉE (couleurs ACTIVA) === voile bleu ACTIVA
               léger à la place de la simple baisse de luminosité. */}
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#12305F]/70 via-[#1449B0]/25 to-[#1449B0]/10" />
+          <div aria-hidden="true" className="absolute inset-0 bg-[#0B2545]/70 " />
         </div>
 
         {/* === AMÉLIORATION AJOUTÉE (fenêtre de confidentialité revue) ===
@@ -82,14 +84,14 @@ export const ConfidentialityGate: React.FC<ConfidentialityGateProps> = ({
             gauche. */}
         <div className="p-6 sm:p-12 flex flex-col justify-center space-y-6">
           <div>
-            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#1449B0]">
+            <span hidden className="inline-flex items-center gap-2 text-[11px] font-bold text-[#1449B0]">
               <ShieldCheck className="w-4 h-4" strokeWidth={2} />
               {t.confidentiality_gate_eyebrow}
             </span>
-            <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#12305F] leading-tight [text-wrap:balance]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B2545] leading-tight [text-wrap:balance]">
               {t.confidentiality_gate_title}
             </h2>
-            <div className="mt-3 w-10 h-1 rounded-full bg-[#1449B0]" />
+            <div hidden className="mt-3 w-10 h-1 rounded bg-[#1449B0]" />
           </div>
           {/* === AMÉLIORATION AJOUTÉE (texte en un bloc) === sur demande
               explicite : les trois phrases (mêmes clés de traduction) forment
@@ -109,7 +111,7 @@ export const ConfidentialityGate: React.FC<ConfidentialityGateProps> = ({
             <button
               type="button"
               onClick={onCancel}
-              className="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 hover:border-slate-400 transition-all duration-300"
+              className="px-5 py-3 rounded bg-slate-100 text-slate-700 font-semibold text-sm hover:bg-slate-200 transition-colors duration-300"
             >
               {t.confidentiality_gate_cancel}
             </button>
@@ -117,7 +119,7 @@ export const ConfidentialityGate: React.FC<ConfidentialityGateProps> = ({
               type="button"
               id="confidentiality-gate-confirm"
               onClick={() => setConfidentialityConfirmed(true)}
-              className="activa-shine group flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#2B5FC8] to-[#1449B0] hover:from-[#1449B0] hover:to-[#0F3C93] text-white font-bold text-sm shadow-lg shadow-[#1449B0]/30 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1449B0]/30"
+              className="group flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded bg-[#1449B0] hover:bg-[#1449B0] text-white font-bold text-sm shadow-lg shadow-[#1449B0]/30 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1449B0]/30"
             >
               {t.confidentiality_gate_confirm}
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />

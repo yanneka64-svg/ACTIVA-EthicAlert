@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor AlertTrackingView — extraction par
  * section) ===
@@ -26,7 +29,7 @@ export const TrackingUpdatesTab: React.FC<TrackingUpdatesTabProps> = ({
   timelineItems,
 }) => {
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+    <div className="bg-white rounded shadow-sm p-6">
       <h3 className="text-lg font-bold text-slate-900">{t.track_updates_title}</h3>
       <p className="text-xs text-slate-500 mb-6">{t.track_updates_subtitle}</p>
 
@@ -37,18 +40,18 @@ export const TrackingUpdatesTab: React.FC<TrackingUpdatesTabProps> = ({
               <span className="absolute left-[11px] top-6 h-[calc(100%+0.5rem)] w-px bg-slate-200" />
             )}
             <span
-              className={`absolute left-0 top-0.5 w-6 h-6 rounded-full flex items-center justify-center shrink-0 border-2 ${
+              className={`absolute left-0 top-0.5 w-6 h-6 rounded flex items-center justify-center shrink-0 border-2 ${
                 item.state === 'done'
-                  ? 'bg-emerald-500 border-emerald-500 text-white'
+                  ? 'bg-[#128C5E] text-white'
                   : item.state === 'current'
-                  ? 'bg-blue-600 border-blue-600 text-white'
-                  : 'bg-white border-slate-200 text-slate-300'
+                  ? 'bg-[#1449B0] text-white'
+                  : 'bg-white text-slate-300'
               }`}
             >
               {item.state === 'done' ? (
                 <CheckCircle2 className="w-3.5 h-3.5" />
               ) : (
-                <span className={`w-2 h-2 rounded-full ${item.state === 'current' ? 'bg-white' : 'bg-slate-300'}`} />
+                <span className={`w-2 h-2 rounded ${item.state === 'current' ? 'bg-white' : 'bg-slate-300'}`} />
               )}
             </span>
             <div className={item.state === 'pending' ? 'opacity-60' : ''}>

@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor AlertSubmissionFlow — extraction par
  * étape) ===
@@ -44,7 +47,7 @@ export const WizardSidebar: React.FC<WizardSidebarProps> = ({
     // reliées par un fil vertical qui se colore au fil de l'avancement,
     // étape active avec halo pulsé, coche animée pour les étapes faites.
     <aside className="space-y-4">
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgb(15_23_42/0.04),0_18px_40px_-20px_rgb(15_23_42/0.18)] p-5">
+      <div className="bg-white rounded shadow-[0_1px_2px_rgb(15_23_42/0.04),0_18px_40px_-20px_rgb(15_23_42/0.18)] p-5">
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-base font-bold text-slate-900">{t.wizard_sidebar_title}</h2>
         </div>
@@ -57,7 +60,7 @@ export const WizardSidebar: React.FC<WizardSidebarProps> = ({
                   <span
                     aria-hidden="true"
                     className={`absolute left-[23px] top-[42px] bottom-[-10px] w-px transition-colors duration-500 ${
-                      status === 'done' ? 'bg-emerald-300' : 'bg-slate-200'
+                      status === 'done' ? 'bg-[#E8F8EF]' : 'bg-slate-200'
                     }`}
                   />
                 )}
@@ -65,21 +68,21 @@ export const WizardSidebar: React.FC<WizardSidebarProps> = ({
                   type="button"
                   onClick={() => !submittedAlert && setCurrentStep(s.num)}
                   disabled={!!submittedAlert}
-                  className={`relative w-full flex items-start gap-3 p-2.5 rounded-xl text-left transition-all duration-300 ${
+                  className={`relative w-full flex items-start gap-3 p-2.5 rounded text-left transition-all duration-300 ${
                     status === 'active'
-                      ? 'bg-gradient-to-r from-blue-50 to-blue-50/30 ring-1 ring-blue-100'
+                      ? 'bg-[#EEF3FB] ring-[#EEF3FB]'
                       : submittedAlert
                       ? ''
                       : 'hover:bg-slate-50 hover:translate-x-0.5'
                   }`}
                 >
                   <span
-                    className={`relative w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 transition-colors duration-300 ${
+                    className={`relative w-7 h-7 rounded flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 transition-colors duration-300 ${
                       status === 'done'
-                        ? 'bg-gradient-to-br from-emerald-400 to-emerald-600 text-white shadow-sm shadow-emerald-500/30'
+                        ? 'bg-[#128C5E] text-white shadow-sm shadow-[#128C5E]/30'
                         : status === 'active'
-                        ? 'activa-pulse-dot bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-md shadow-blue-600/30'
-                        : 'bg-white text-slate-400 ring-1 ring-inset ring-slate-200'
+                        ? 'activa-pulse-dot bg-[#1449B0] text-white shadow-md shadow-[#1449B0]/30'
+                        : 'bg-white text-slate-400 ring-slate-200'
                     }`}
                   >
                     {status === 'done' ? <Check key="done" className="activa-pop w-3.5 h-3.5" strokeWidth={3} /> : s.num}
@@ -97,8 +100,10 @@ export const WizardSidebar: React.FC<WizardSidebarProps> = ({
         </ol>
       </div>
 
-      <div className="bg-gradient-to-br from-blue-50 to-sky-50/60 border border-blue-100 rounded-2xl p-5 flex gap-3">
-        <span className="w-9 h-9 rounded-xl bg-white text-blue-700 ring-1 ring-inset ring-blue-200/70 shadow-sm flex items-center justify-center shrink-0">
+      {/* === AMÉLIORATION AJOUTÉE (sobriété visuelle) === encart masqué : le même message figure
+          déjà dans la fenêtre « Votre signalement est confidentiel » (« texte qui se répète »). */}
+      <div hidden className="bg-[#EEF3FB] rounded p-5 flex gap-3">
+        <span className="w-9 h-9 rounded bg-white text-[#1449B0] ring-[#EEF3FB]/70 shadow-sm flex items-center justify-center shrink-0">
           <ShieldCheck className="w-[18px] h-[18px]" strokeWidth={1.75} />
         </span>
         <div>

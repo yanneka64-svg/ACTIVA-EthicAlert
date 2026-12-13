@@ -1,3 +1,5 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor Navbar — extraction par section) ===
  *
@@ -74,7 +76,13 @@ export const PublicActionButtons: React.FC<PublicActionButtonsProps> = ({
         onClick={() => setCurrentTab('track')}
         aria-label={t.btn_track_existing}
         title={t.btn_track_existing}
-        className="hidden md:flex items-center gap-2 px-4 lg:px-3 xl:px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-[#1449B0] hover:bg-[#EAF0FA] text-xs font-bold transition whitespace-nowrap"
+        // === AMÉLIORATION AJOUTÉE (sobriété visuelle) === replié lui aussi tant que les
+        // boutons du haut de l'accueil sont à l'écran (« texte qui se répète ») ; sans bordure.
+        aria-hidden={heroCtaVisible || undefined}
+        tabIndex={heroCtaVisible ? -1 : undefined}
+        className={`hidden md:flex items-center gap-2 py-2.5 rounded bg-[#EEF3FB] text-[#1449B0] hover:bg-[#EEF3FB] text-xs font-bold whitespace-nowrap overflow-hidden transition-all duration-500 ease-out ${
+          heroCtaVisible ? 'max-w-0 px-0 opacity-0 pointer-events-none -ml-2' : 'max-w-[280px] px-4 lg:px-3 xl:px-4 opacity-100'
+        }`}
       >
         <Search className="w-4 h-4 shrink-0" />
         {/* === AMÉLIORATION AJOUTÉE (en-tête sans débordement) === icône seule
@@ -103,7 +111,7 @@ export const PublicActionButtons: React.FC<PublicActionButtonsProps> = ({
         // invisible, hors tabulation) tant que le bouton principal de l'accueil est à l'écran.
         aria-hidden={heroCtaVisible || undefined}
         tabIndex={heroCtaVisible ? -1 : undefined}
-        className={`order-3 lg:order-none flex items-center gap-1.5 py-2 rounded-xl bg-[#1449B0] hover:bg-[#0F3C93] text-white text-xs font-bold shadow-sm whitespace-nowrap overflow-hidden transition-all duration-500 ease-out ${
+        className={`order-3 lg:order-none flex items-center gap-1.5 py-2 rounded bg-[#1449B0] hover:bg-[#1449B0] text-white text-xs font-bold shadow-sm whitespace-nowrap overflow-hidden transition-all duration-500 ease-out ${
           heroCtaVisible ? 'max-w-0 px-0 opacity-0 pointer-events-none -ml-2' : 'max-w-[280px] px-2.5 xl:px-3.5 opacity-100'
         }`}
         // === AMÉLIORATION AJOUTÉE (débordement en-tête 640–1279px) ===
@@ -118,7 +126,8 @@ export const PublicActionButtons: React.FC<PublicActionButtonsProps> = ({
         <Send className="w-3.5 h-3.5" />
         <span className="hidden xl:inline">{t.btn_new_alert}</span>
       </button>
-      <div className="hidden md:block w-px h-6 bg-slate-200" />
+      {/* === AMÉLIORATION AJOUTÉE (sobriété visuelle) === séparateur vertical masqué. */}
+      <div hidden className="hidden md:block w-px h-6 bg-slate-200" />
     </>
   );
 };

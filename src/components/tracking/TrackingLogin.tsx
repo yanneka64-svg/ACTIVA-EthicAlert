@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor AlertTrackingView — extraction par
  * section) ===
@@ -78,11 +81,11 @@ export const TrackingLogin: React.FC<TrackingLoginProps> = ({
       <BrandBlueBackdrop />
       <div className="relative w-full mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-8 items-center">
         <div className="lg:col-start-1 lg:row-start-1 self-end">
-          <p className="activa-enter flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-white/80" style={{ '--d': '100ms' } as React.CSSProperties}>
+          <p hidden className="activa-enter flex items-center gap-2 text-[11px] sm:text-xs font-bold text-white/80" style={{ '--d': '100ms' } as React.CSSProperties}>
             <ShieldCheck className="w-4 h-4 shrink-0" strokeWidth={2} />
             {t.track_eyebrow}
           </p>
-          <h1 className="activa-enter mt-3 text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-[-0.03em] leading-[1.1] text-white [text-wrap:balance]" style={{ '--d': '200ms' } as React.CSSProperties}>
+          <h1 className="activa-enter mt-3 text-3xl sm:text-4xl lg:text-[44px] font-extrabold leading-[1.1] text-white [text-wrap:balance]" style={{ '--d': '200ms' } as React.CSSProperties}>
             {t.track_title_part1}{' '}{t.track_title_part2}
           </h1>
           <p className="activa-enter mt-4 max-w-xl text-sm sm:text-base text-white/85 leading-relaxed text-justify [hyphens:manual] [text-align-last:left]" style={{ '--d': '300ms' } as React.CSSProperties}>
@@ -91,10 +94,10 @@ export const TrackingLogin: React.FC<TrackingLoginProps> = ({
         </div>
 
         <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2">
-          <div className="activa-modal-in w-full max-w-[520px] lg:ml-auto bg-white rounded-[28px] border border-slate-200/90 shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)] p-6 sm:p-9">
-            <h2 className="text-lg sm:text-xl font-extrabold tracking-tight text-[#12305F] mb-5">{t.track_card_title}</h2>
+          <div className="activa-modal-in w-full max-w-[520px] lg:ml-auto bg-white rounded shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)] p-6 sm:p-9">
+            <h2 className="text-lg sm:text-xl font-extrabold text-[#0B2545] mb-5">{t.track_card_title}</h2>
             {loginError && (
-              <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium">
+              <div className="mb-4 p-3 rounded bg-rose-50 border-rose-200 text-rose-800 text-xs font-medium">
                 {loginError}
               </div>
             )}
@@ -111,7 +114,7 @@ export const TrackingLogin: React.FC<TrackingLoginProps> = ({
                     id="input-tracking-number"
                     value={trackingNumberInput}
                     onChange={(e) => setTrackingNumberInput(e.target.value)}
-                    className="w-full pl-10 pr-3.5 py-3 text-sm font-mono font-bold bg-slate-50/60 focus:bg-white border border-slate-300 rounded-xl outline-none focus:border-[#1449B0] focus:ring-4 focus:ring-[#1449B0]/15 uppercase tracking-wider"
+                    className="w-full pl-10 pr-3.5 py-3 text-sm tabular-nums font-bold bg-slate-50/60 focus:bg-white border border-slate-300 rounded outline-none focus:border-[#1449B0] focus:ring-4 focus:ring-[#1449B0]/15 "
                   />
                 </div>
               </div>
@@ -128,12 +131,12 @@ export const TrackingLogin: React.FC<TrackingLoginProps> = ({
                     value={passwordInput}
                     onChange={(e) => setPasswordInput(e.target.value)}
                     placeholder={t.track_placeholder_password}
-                    className="w-full pl-10 pr-10 py-3 text-sm bg-slate-50/60 focus:bg-white border border-slate-300 rounded-xl outline-none focus:border-[#1449B0] focus:ring-4 focus:ring-[#1449B0]/15"
+                    className="w-full pl-10 pr-10 py-3 text-sm bg-slate-50/60 focus:bg-white border border-slate-300 rounded outline-none focus:border-[#1449B0] focus:ring-4 focus:ring-[#1449B0]/15"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" strokeWidth={1.75} /> : <Eye className="w-4 h-4" strokeWidth={1.75} />}
                   </button>
@@ -146,14 +149,14 @@ export const TrackingLogin: React.FC<TrackingLoginProps> = ({
                 type="submit"
                 id="btn-submit-tracking-login"
                 disabled={isVerifying}
-                className="activa-shine group w-full py-3.5 rounded-xl bg-gradient-to-r from-[#2B5FC8] to-[#1449B0] hover:from-[#1449B0] hover:to-[#0F3C93] disabled:opacity-60 text-white text-sm font-bold shadow-lg shadow-[#1449B0]/30 hover:shadow-xl enabled:hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1449B0]/30"
+                className="group w-full py-3.5 rounded bg-[#1449B0] hover:bg-[#1449B0] disabled:opacity-60 text-white text-sm font-bold shadow-lg shadow-[#1449B0]/30 hover:shadow-xl enabled:hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1449B0]/30"
               >
                 <span>{isVerifying ? t.common_verifying : t.btn_login_tracking}</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />
               </button>
             </form>
 
-            <div className="mt-6 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-[13px]">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-[13px]">
               <span className="text-slate-500">{t.track_no_alert_yet}</span>
               <button
                 type="button"
@@ -168,14 +171,14 @@ export const TrackingLogin: React.FC<TrackingLoginProps> = ({
           </div>
         </div>
 
-        <ul className="lg:col-start-1 lg:row-start-2 self-start divide-y divide-white/15 border-t border-white/15">
+        <ul className="lg:col-start-1 lg:row-start-2 self-start">
           {CAN_DO.map(({ Icon, title, desc }, i) => (
             <li
               key={title}
               className="activa-enter flex items-start gap-4 py-4"
               style={{ '--d': `${400 + i * 100}ms` } as React.CSSProperties}
             >
-              <span className="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md ring-1 ring-inset ring-white/25 text-white flex items-center justify-center shrink-0">
+              <span className="w-10 h-10 rounded bg-white/15 text-white flex items-center justify-center shrink-0">
                 <Icon className="w-[18px] h-[18px]" strokeWidth={1.75} />
               </span>
               <div>

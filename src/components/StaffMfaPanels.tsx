@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (double authentification du personnel) ===
  *
@@ -27,15 +30,15 @@ import { errorCode } from '../services/staffMfa';
 type T = Record<string, string>;
 
 const INPUT =
-  'w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white text-xs focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none';
+  'w-full px-3.5 py-3 rounded border border-slate-300 bg-slate-50/60 focus:bg-white text-xs focus:ring-4 focus:ring-[#1449B0]/15 focus:border-[#1449B0] outline-none';
 // === AMÉLIORATION AJOUTÉE (version sobre, sur demande) === bouton simple, sans effets.
 export const MFA_PRIMARY_BTN_PLAIN =
-  'w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#0B2545] enabled:hover:bg-[#134074] text-white text-xs font-bold disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200';
+  'w-full flex items-center justify-center gap-2 px-4 py-3 rounded bg-[#0B2545] enabled:hover:bg-[#0B2545] text-white text-xs font-bold disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#EEF3FB]';
 // === AMÉLIORATION AJOUTÉE (présentation plus stylée, sur demande) === même
 // bouton que l'écran de connexion : dégradé ACTIVA, ombre douce, reflet au survol.
 // (La version unie reste disponible : MFA_PRIMARY_BTN_PLAIN.)
 export const MFA_PRIMARY_BTN =
-  'activa-shine w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#0B2545] to-[#134074] text-white text-xs font-bold shadow-lg shadow-[#0B2545]/25 enabled:hover:shadow-xl enabled:hover:-translate-y-0.5 disabled:opacity-40 disabled:shadow-none transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200';
+  'w-full flex items-center justify-center gap-2 px-4 py-3 rounded bg-[#0B2545] text-white text-xs font-bold shadow-lg shadow-[#0B2545]/25 enabled:hover:shadow-xl enabled:hover:-translate-y-0.5 disabled:opacity-40 disabled:shadow-none transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#EEF3FB]';
 const PRIMARY_BTN = MFA_PRIMARY_BTN;
 
 /**
@@ -47,12 +50,12 @@ const PRIMARY_BTN = MFA_PRIMARY_BTN;
 export function MfaCardHeader({ icon: Icon = ShieldCheck, title, subtitle }: { icon?: LucideIcon; title: string; subtitle?: string }) {
   return (
     <div className="text-center mb-5">
-      <span className="activa-enter inline-flex w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 text-white items-center justify-center mx-auto mb-3 shadow-lg shadow-blue-600/30">
+      <span className="activa-enter inline-flex w-12 h-12 rounded bg-[#1449B0] text-white items-center justify-center mx-auto mb-3 shadow-lg shadow-[#1449B0]/30">
         <Icon className="w-5 h-5" strokeWidth={1.9} />
       </span>
-      <p className="text-base font-extrabold tracking-tight text-slate-900 [text-wrap:balance]">{title}</p>
+      <p className="text-base font-extrabold text-slate-900 [text-wrap:balance]">{title}</p>
       {subtitle && <p className="mt-1.5 text-xs text-slate-600 leading-relaxed [text-wrap:balance]">{subtitle}</p>}
-      <div className="activa-draw-x w-10 h-1 rounded-full bg-gradient-to-r from-blue-600 to-sky-400 mx-auto mt-3" style={{ transformOrigin: 'center' }} />
+      <div className="activa-draw-x w-10 h-1 rounded bg-[#1449B0] mx-auto mt-3" style={{ transformOrigin: 'center' }} />
     </div>
   );
 }
@@ -60,7 +63,7 @@ export function MfaCardHeader({ icon: Icon = ShieldCheck, title, subtitle }: { i
 /** Pastille numérotée d'une étape (1 : scanner, 2 : saisir le code). */
 function StepBadge({ n }: { n: number }) {
   return (
-    <span aria-hidden="true" className="shrink-0 inline-flex w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-bold items-center justify-center tabular-nums">
+    <span aria-hidden="true" className="shrink-0 inline-flex w-5 h-5 rounded bg-[#1449B0] text-white text-[10px] font-bold items-center justify-center tabular-nums">
       {n}
     </span>
   );
@@ -85,7 +88,7 @@ export function mfaErrorMessage(t: T, e: unknown): string {
 function ErrorNote({ text }: { text: string }) {
   if (!text) return null;
   return (
-    <p role="alert" className="activa-enter text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
+    <p role="alert" className="activa-enter text-[11px] font-semibold text-rose-700 bg-rose-50 border-rose-200 rounded px-3 py-2">
       {text}
     </p>
   );
@@ -119,13 +122,13 @@ export function TotpCodeInput({
     const digit = value[i] ?? '';
     const isActive = focused && i === active && value.length < 6;
     const tone = isActive
-      ? 'border-blue-500 bg-white ring-4 ring-blue-500/15'
+      ? ' bg-white ring-4 ring-[#1449B0]/15'
       : digit
-        ? 'border-blue-200 bg-blue-50/60'
-        : 'border-slate-200 bg-slate-50';
+        ? ' bg-[#EEF3FB]/60'
+        : ' bg-slate-50';
     return (
-      <span key={i} className={`h-12 flex-1 min-w-0 rounded-xl border flex items-center justify-center text-xl font-extrabold tabular-nums text-[#0B2545] transition-all duration-150 ${tone}`}>
-        {digit || (isActive ? <span className="w-0.5 h-5 rounded-full bg-blue-600 animate-pulse" /> : <span className="w-1.5 h-1.5 rounded-full bg-slate-300" />)}
+      <span key={i} className={`h-12 flex-1 min-w-0 rounded flex items-center justify-center text-xl font-extrabold tabular-nums text-[#0B2545] transition-all duration-150 ${tone}`}>
+        {digit || (isActive ? <span className="w-0.5 h-5 rounded bg-[#1449B0] animate-pulse" /> : <span className="w-1.5 h-1.5 rounded bg-slate-300" />)}
       </span>
     );
   };
@@ -138,7 +141,7 @@ export function TotpCodeInput({
       <div className="relative">
         <div aria-hidden="true" className="flex items-center gap-1.5 sm:gap-2 pointer-events-none select-none">
           {[0, 1, 2].map(slot)}
-          <span className="w-2 h-0.5 shrink-0 rounded-full bg-slate-300" />
+          <span className="w-2 h-0.5 shrink-0 rounded bg-slate-300" />
           {[3, 4, 5].map(slot)}
         </div>
         <input
@@ -169,7 +172,7 @@ function QrCode({ text }: { text: string }) {
   }, [text]);
   return (
     <div
-      className="w-40 h-40 mx-auto p-2 rounded-xl bg-white ring-1 ring-slate-200 shadow-[0_10px_24px_-14px_rgb(11_37_69/0.45)] [&_svg]:w-full [&_svg]:h-full"
+      className="w-40 h-40 mx-auto p-2 rounded bg-white shadow-[0_10px_24px_-14px_rgb(11_37_69/0.45)] [&_svg]:w-full [&_svg]:h-full"
       role="img"
       aria-label="QR code"
       dangerouslySetInnerHTML={{ __html: svg }}
@@ -283,7 +286,7 @@ export function StaffMfaSetup({
     return (
       <div className="text-center space-y-4" id="mfa-setup-done">
         <div>
-          <p className="flex items-center justify-center gap-1.5 text-sm font-bold text-emerald-700">
+          <p className="flex items-center justify-center gap-1.5 text-sm font-bold text-[#128C5E]">
             <Check className="w-4 h-4" strokeWidth={2.5} /> {t.mfa_done_title}
           </p>
           <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{t.mfa_done_body}</p>
@@ -312,7 +315,7 @@ export function StaffMfaSetup({
       <form onSubmit={confirmPassword} className="space-y-4" id="mfa-setup-password">
         <p className="text-xs text-slate-600 leading-relaxed">{t.mfa_password_prompt}</p>
         <div>
-          <label htmlFor="input-mfa-password" className="block text-[10px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
+          <label htmlFor="input-mfa-password" className="block text-[10px] font-bold text-slate-600 mb-1.5">
             {t.mfa_password_label}
           </label>
           <input id="input-mfa-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={INPUT} />
@@ -335,20 +338,20 @@ export function StaffMfaSetup({
         <StepBadge n={1} />
         <span>{t.mfa_step_scan}</span>
       </p>
-      <div className="rounded-2xl bg-gradient-to-b from-blue-50 to-slate-50/40 ring-1 ring-blue-100 px-4 pt-4 pb-3">
+      <div className="rounded bg-[#EEF3FB] px-4 pt-4 pb-3">
       {start ? (
         <QrCode text={start.uri} />
       ) : (
-        <div className="w-40 h-40 mx-auto rounded-xl bg-white/80 animate-pulse" aria-hidden="true" />
+        <div className="w-40 h-40 mx-auto rounded bg-white/80 animate-pulse" aria-hidden="true" />
       )}
       {start && (
         <details className="mt-3 text-center">
-          <summary className="cursor-pointer text-[11px] font-semibold text-blue-700 hover:underline">{t.mfa_manual}</summary>
+          <summary className="cursor-pointer text-[11px] font-semibold text-[#1449B0] hover:underline">{t.mfa_manual}</summary>
           <div className="mt-2 flex items-center gap-2 text-left">
-            <code id="mfa-secret-key" className="flex-1 min-w-0 rounded-lg bg-white ring-1 ring-slate-200 px-2.5 py-2 text-[11.5px] font-bold tracking-wider text-slate-800 break-all">
+            <code id="mfa-secret-key" className="flex-1 min-w-0 rounded bg-white px-2.5 py-2 text-[11.5px] font-bold text-slate-800 break-all">
               {formatTotpSecret(start.key)}
             </code>
-            <button type="button" onClick={() => void copyKey()} aria-label={t.mfa_copy} title={t.mfa_copy} className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-lg bg-white text-blue-700 ring-1 ring-slate-200 hover:bg-blue-50">
+            <button type="button" onClick={() => void copyKey()} aria-label={t.mfa_copy} title={t.mfa_copy} className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded bg-white text-[#1449B0] hover:bg-[#EEF3FB]">
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
             </button>
           </div>
@@ -448,27 +451,27 @@ export function StaffMfaDialog({
   // restait sinon enfermée dans la barre du haut (dont le flou d'arrière-plan
   // limite les éléments « fixes ») et apparaissait coupée.
   const dialog = (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center px-4 py-8 bg-[#0B2A66]/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="mfa-dialog-title" onClick={onClose}>
-      <div className="activa-modal-in relative w-full max-w-sm max-h-full overflow-y-auto bg-white rounded-[28px] border border-slate-200/90 shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)] p-6 sm:p-7" onClick={(e) => e.stopPropagation()}>
-        <button type="button" onClick={onClose} aria-label={t.mfa_close} className="absolute right-4 top-4 w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+    <div className="fixed inset-0 z-[80] flex items-center justify-center px-4 py-8 bg-[#0B2545]/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="mfa-dialog-title" onClick={onClose}>
+      <div className="activa-modal-in relative w-full max-w-sm max-h-full overflow-y-auto bg-white rounded shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)] p-6 sm:p-7" onClick={(e) => e.stopPropagation()}>
+        <button type="button" onClick={onClose} aria-label={t.mfa_close} className="absolute right-4 top-4 w-8 h-8 rounded flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100">
           <X className="w-4 h-4" />
         </button>
         {/* === AMÉLIORATION AJOUTÉE (présentation plus stylée) === pastille
             d'icône et statut sous forme de badge. */}
         <div className="mb-5 pr-8 flex items-center gap-3">
-          <span className="shrink-0 inline-flex w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 text-white items-center justify-center shadow-lg shadow-blue-600/30">
+          <span className="shrink-0 inline-flex w-11 h-11 rounded bg-[#1449B0] text-white items-center justify-center shadow-lg shadow-[#1449B0]/30">
             <Smartphone className="w-5 h-5" strokeWidth={1.9} />
           </span>
           <div className="min-w-0">
-            <p id="mfa-dialog-title" className="text-base font-extrabold tracking-tight text-slate-900">Google Authenticator</p>
-            <span className={`mt-1 inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10.5px] font-bold ring-1 ${enrollment ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : 'bg-slate-100 text-slate-600 ring-slate-200'}`}>
-              <span className={`w-1.5 h-1.5 rounded-full ${enrollment ? 'bg-emerald-500' : 'bg-slate-400'}`} />
+            <p id="mfa-dialog-title" className="text-base font-extrabold text-slate-900">Google Authenticator</p>
+            <span className={`mt-1 inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-[10.5px] font-bold ${enrollment ? 'bg-[#E8F8EF] text-[#128C5E] ring-[#E8F8EF]' : 'bg-slate-100 text-slate-600 ring-slate-200'}`}>
+              <span className={`w-1.5 h-1.5 rounded ${enrollment ? 'bg-[#128C5E]' : 'bg-slate-400'}`} />
               {enrollment ? t.mfa_status_on : t.mfa_status_off}
             </span>
           </div>
         </div>
 
-        {info && <p className="mb-4 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">{info}</p>}
+        {info && <p className="mb-4 text-[11px] font-semibold text-[#128C5E] bg-[#E8F8EF] rounded px-3 py-2">{info}</p>}
 
         {step === 'setup' && (
           <StaffMfaSetup
@@ -487,13 +490,13 @@ export function StaffMfaDialog({
           <div className="space-y-4" id="mfa-dialog-status">
             <p className="text-xs text-slate-600 leading-relaxed">{t.mfa_intro}</p>
             {since && (
-              <p className="flex items-center gap-2 rounded-xl bg-emerald-50/70 ring-1 ring-emerald-100 px-3 py-2.5 text-xs font-semibold text-emerald-800">
+              <p className="flex items-center gap-2 rounded bg-[#E8F8EF]/70 px-3 py-2.5 text-xs font-semibold text-[#128C5E]">
                 <ShieldCheck className="w-4 h-4 shrink-0" strokeWidth={2} />
                 {t.mfa_enabled_since.replace('{date}', since)}
               </p>
             )}
             {required ? (
-              <p className="text-[11px] text-slate-500 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">{t.mfa_disable_locked}</p>
+              <p className="text-[11px] text-slate-500 bg-slate-50 rounded px-3 py-2">{t.mfa_disable_locked}</p>
             ) : (
               <button
                 type="button"
@@ -502,7 +505,7 @@ export function StaffMfaDialog({
                   setError('');
                   setStep('disable_password');
                 }}
-                className="w-full rounded-xl px-4 py-2.5 text-xs font-bold text-rose-700 ring-1 ring-rose-200 bg-white hover:bg-rose-50 transition"
+                className="w-full rounded px-4 py-2.5 text-xs font-bold text-rose-700 ring-rose-200 bg-white hover:bg-rose-50 transition"
               >
                 {t.mfa_disable}
               </button>
@@ -514,7 +517,7 @@ export function StaffMfaDialog({
           <form onSubmit={submitPassword} className="space-y-4">
             <p className="text-xs text-slate-600 leading-relaxed">{t.mfa_password_prompt}</p>
             <div>
-              <label htmlFor="input-mfa-disable-password" className="block text-[10px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
+              <label htmlFor="input-mfa-disable-password" className="block text-[10px] font-bold text-slate-600 mb-1.5">
                 {t.mfa_password_label}
               </label>
               <input id="input-mfa-disable-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={INPUT} />

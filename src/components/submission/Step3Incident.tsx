@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor AlertSubmissionFlow — extraction par
  * étape) ===
@@ -59,8 +62,8 @@ interface Step3IncidentProps {
 }
 
 // === AMÉLIORATION AJOUTÉE (champs obligatoires signalés) ===
-const FIELD_BASE = 'w-full px-3 py-2 text-xs border rounded-lg focus:ring-2 focus:outline-none transition-colors';
-const FIELD_OK = 'border-slate-300 focus:ring-blue-500';
+const FIELD_BASE = 'w-full px-3 py-2 text-xs border rounded focus:ring-2 focus:outline-none transition-colors';
+const FIELD_OK = 'border-slate-300 focus:ring-[#1449B0]';
 const FIELD_MISSING = 'border-rose-400 bg-rose-50/50 focus:ring-rose-300 focus:border-rose-500';
 
 function MissingNote({ id, text }: { id: string; text: string }) {
@@ -125,7 +128,7 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
   return (
     <div className="space-y-6 animate-fadeIn">
       <div>
-        <span className="text-xs font-bold text-blue-700 uppercase tracking-wide">{t.wizard_step_of.replace('{n}', '3')}</span>
+        <span className="text-xs font-bold text-[#1449B0] ">{t.wizard_step_of.replace('{n}', '3')}</span>
         <h2 className="text-2xl font-bold text-slate-900 mt-1">{t.wizard_step3_title}</h2>
         <p className="text-sm text-slate-600 mt-1">{t.wizard_step3_desc}</p>
       </div>
@@ -137,7 +140,7 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
           impliquées"/"Témoins éventuels" plus bas — aucun
           champ, aucune logique n'est modifié. */}
       <div className="space-y-4">
-        <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">{t.sub_incident_context}</span>
+        <span className="text-xs font-bold text-slate-800 ">{t.sub_incident_context}</span>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="input-incident-dates" className={`block text-xs font-semibold mb-1 flex items-center gap-1 ${missingDates ? 'text-rose-700' : 'text-slate-700'}`}>
@@ -178,14 +181,14 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="input-concerned-entity" className="block text-xs font-semibold text-slate-700 mb-1 flex items-center gap-1">
-              <Building2 className="w-3.5 h-3.5 text-blue-700" />
+              <Building2 className="w-3.5 h-3.5 text-[#1449B0]" />
               {t.label_entity} *
             </label>
             <select
               id="input-concerned-entity"
               value={concernedEntity}
               onChange={(e) => setConcernedEntity(e.target.value)}
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white font-medium"
+              className="w-full px-3 py-2 text-xs border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none bg-white font-medium"
             >
               {entities.map((ent) => (
                 <option key={ent.id} value={ent.name}>
@@ -202,23 +205,23 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
               value={customEntityInput}
               onChange={(e) => setCustomEntityInput(e.target.value)}
               placeholder={t.sub_ph_other_entity}
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              className="w-full px-3 py-2 text-xs border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none"
             />
           </div>
         </div>
       </div>
 
       {/* Personnes impliquées — liste dynamique conservée (Phase 26 : relocalisée ici) */}
-      <div className="space-y-3 pt-2 border-t border-slate-100">
+      <div className="space-y-3 pt-2 border-slate-100">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">
+          <span className="text-xs font-bold text-slate-800 ">
             {t.label_involved_persons_optional}
           </span>
           <button
             type="button"
             id="btn-add-involved"
             onClick={addInvolvedPerson}
-            className="flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200 transition"
+            className="flex items-center gap-1 text-xs font-semibold text-[#1449B0] hover:text-[#0B2545] bg-[#EEF3FB] px-2.5 py-1 rounded transition"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>{t.btn_add_involved}</span>
@@ -226,12 +229,12 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
         </div>
 
         {involvedPersons.length === 0 ? (
-          <div className="p-4 rounded-xl border border-dashed border-slate-200 text-center text-xs text-slate-500">
+          <div className="p-4 rounded border border-dashed border-slate-200 text-center text-xs text-slate-500">
             {t.sub_no_persons}
           </div>
         ) : (
           involvedPersons.map((p, idx) => (
-            <div key={p.id} className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+            <div key={p.id} className="p-4 rounded bg-slate-50/50 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-700">{t.sub_person_n.replace('{n}', String(idx + 1))}</span>
                 <button
@@ -252,7 +255,7 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
                     value={p.name}
                     onChange={(e) => updateInvolvedPerson(p.id, 'name', e.target.value)}
                     placeholder={t.sub_ph_person_name}
-                    className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"
+                    className="w-full px-2.5 py-1.5 text-xs rounded bg-white"
                   />
                 </div>
                 <div>
@@ -263,7 +266,7 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
                     value={p.position}
                     onChange={(e) => updateInvolvedPerson(p.id, 'position', e.target.value)}
                     placeholder={t.sub_ph_position}
-                    className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"
+                    className="w-full px-2.5 py-1.5 text-xs rounded bg-white"
                   />
                 </div>
                 <div>
@@ -272,7 +275,7 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
                     id={`input-person-${p.id}-hierarchy`}
                     value={p.hierarchyRole}
                     onChange={(e: any) => updateInvolvedPerson(p.id, 'hierarchyRole', e.target.value)}
-                    className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"
+                    className="w-full px-2.5 py-1.5 text-xs rounded bg-white"
                   >
                     <option value="Employé">{t.sub_hier_employee}</option>
                     <option value="Cadre">{t.sub_hier_manager}</option>
@@ -287,14 +290,14 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
       </div>
 
       {/* Témoins éventuels — liste dynamique conservée */}
-      <div className="space-y-3 pt-2 border-t border-slate-100">
+      <div className="space-y-3 pt-2 border-slate-100">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">{t.sub_witnesses_optional}</span>
+          <span className="text-xs font-bold text-slate-800 ">{t.sub_witnesses_optional}</span>
           <button
             type="button"
             id="btn-add-witness"
             onClick={addWitness}
-            className="flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-900 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 transition"
+            className="flex items-center gap-1 text-xs font-semibold text-[#128C5E] hover:text-[#128C5E] bg-[#E8F8EF] px-2.5 py-1 rounded transition"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>{t.btn_add_witness}</span>
@@ -302,12 +305,12 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
         </div>
 
         {witnesses.length === 0 ? (
-          <div className="p-4 rounded-xl border border-dashed border-slate-200 text-center text-xs text-slate-500">
+          <div className="p-4 rounded border border-dashed border-slate-200 text-center text-xs text-slate-500">
             {t.sub_no_witnesses}
           </div>
         ) : (
           witnesses.map((w, idx) => (
-            <div key={w.id} className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+            <div key={w.id} className="p-4 rounded bg-slate-50/50 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-700">{t.sub_witness_n.replace('{n}', String(idx + 1))}</span>
                 <button
@@ -328,7 +331,7 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
                     value={w.name}
                     onChange={(e) => updateWitness(w.id, 'name', e.target.value)}
                     placeholder={t.sub_ph_witness_name}
-                    className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"
+                    className="w-full px-2.5 py-1.5 text-xs rounded bg-white"
                   />
                 </div>
                 <div>
@@ -339,7 +342,7 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
                     value={w.position}
                     onChange={(e) => updateWitness(w.id, 'position', e.target.value)}
                     placeholder={t.sub_ph_position}
-                    className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"
+                    className="w-full px-2.5 py-1.5 text-xs rounded bg-white"
                   />
                 </div>
                 <div>
@@ -348,7 +351,7 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
                     id={`input-witness-${w.id}-hierarchy`}
                     value={w.hierarchyRole}
                     onChange={(e: any) => updateWitness(w.id, 'hierarchyRole', e.target.value)}
-                    className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"
+                    className="w-full px-2.5 py-1.5 text-xs rounded bg-white"
                   >
                     <option value="Employé">{t.sub_hier_employee}</option>
                     <option value="Cadre">{t.sub_hier_manager}</option>
@@ -368,7 +371,7 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
           dessous — le libellé du champ reste suffisamment
           explicite pour ne pas dupliquer un intitulé de
           section ici. */}
-      <div className="pt-2 border-t border-slate-100">
+      <div className="pt-2 border-slate-100">
         <label htmlFor="input-detailed-description" className={`block text-xs font-semibold mb-1 ${missingDescription ? 'text-rose-700' : 'text-slate-700'}`}>{t.label_description} *</label>
         <textarea
           id="input-detailed-description"
@@ -389,8 +392,8 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
           financière/situation en cours regroupés sous un même
           intitulé "Qualification" — même convention que les
           sections ci-dessus. */}
-      <div className="space-y-4 pt-2 border-t border-slate-100">
-        <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">{t.sub_incident_qualification}</span>
+      <div className="space-y-4 pt-2 border-slate-100">
+        <span className="text-xs font-bold text-slate-800 ">{t.sub_incident_qualification}</span>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="input-subcategory" className="block text-xs font-semibold text-slate-700 mb-1">{t.label_incident_category} *</label>
@@ -398,7 +401,7 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
               id="input-subcategory"
               value={selectedSubCategory}
               onChange={(e) => setSelectedSubCategory(e.target.value)}
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white"
+              className="w-full px-3 py-2 text-xs border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none bg-white"
             >
               {currentCategoryDef?.subCategories.map((sub, idx) => (
                 <option key={idx} value={sub}>
@@ -413,7 +416,7 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
               id="input-impact-type"
               value={impactType}
               onChange={(e) => setImpactType(e.target.value)}
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white"
+              className="w-full px-3 py-2 text-xs rounded bg-white"
             >
               {IMPACT_TYPES.map((imp, idx) => (
                 <option key={idx} value={imp}>
@@ -433,7 +436,7 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
               value={customViolation}
               onChange={(e) => setCustomViolation(e.target.value)}
               placeholder={t.sub_ph_custom_violation}
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              className="w-full px-3 py-2 text-xs border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none"
             />
           </div>
         )}
@@ -448,12 +451,12 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
             value={estimatedImpactValue}
             onChange={(e) => setEstimatedImpactValue(e.target.value)}
             /* === AMÉLIORATION AJOUTÉE : exemple de saisie retiré (était placeholder={t.sub_ph_impact}) */
-            className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg"
+            className="w-full px-3 py-2 text-xs rounded"
           />
         </div>
 
         {/* Toggle « situation en cours » — nouveau champ additif (Phase 26) */}
-        <div className="flex items-center justify-between p-4 rounded-xl border border-slate-200 bg-slate-50">
+        <div className="flex items-center justify-between p-4 rounded bg-slate-50">
           <div>
             <div className="text-xs font-semibold text-slate-800">{t.label_situation_ongoing}</div>
             <div className="text-[11px] text-slate-500">{t.label_situation_ongoing_desc}</div>
@@ -464,12 +467,12 @@ export const Step3Incident: React.FC<Step3IncidentProps> = ({
             aria-checked={isOngoing}
             id="toggle-situation-ongoing"
             onClick={() => setIsOngoing(!isOngoing)}
-            className={`relative inline-flex h-6 w-11 items-center rounded-full transition shrink-0 ${
-              isOngoing ? 'bg-blue-600' : 'bg-slate-300'
+            className={`relative inline-flex h-6 w-11 items-center rounded transition shrink-0 ${
+              isOngoing ? 'bg-[#1449B0]' : 'bg-slate-300'
             }`}
           >
             <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${
+              className={`inline-block h-4 w-4 transform rounded bg-white transition ${
                 isOngoing ? 'translate-x-6' : 'translate-x-1'
               }`}
             />

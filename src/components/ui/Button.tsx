@@ -36,7 +36,8 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary: 'bg-brand hover:bg-brand-hover text-white focus-visible:ring-brand',
-  secondary: 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 focus-visible:ring-slate-400',
+  // === AMÉLIORATION AJOUTÉE (sobriété visuelle) === aplat gris clair au lieu d'un contour.
+  secondary: 'bg-slate-100 hover:bg-slate-200 text-slate-700 focus-visible:ring-slate-400',
   danger: 'bg-critical hover:bg-critical-hover text-white focus-visible:ring-critical',
   // === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — migration ConfirmDialog) ===
   // Reprend exactement la couleur du bouton "Demander des informations"
@@ -54,7 +55,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ variant = 'primary', size = 'md', icon, className = '', children, ...rest }, ref) => (
     <button
       ref={ref}
-      className={`inline-flex items-center justify-center rounded-xl font-semibold shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex items-center justify-center rounded font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...rest}
     >
       {icon}

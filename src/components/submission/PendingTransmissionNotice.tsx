@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (envoi garanti depuis tous les appareils) ===
  *
@@ -31,13 +34,13 @@ export function PendingTransmissionNotice({ t, alertId }: { t: Record<string, st
 
   if (delivered) {
     return (
-      <p role="status" className="mb-4 flex items-center gap-2 rounded-xl bg-emerald-50 ring-1 ring-emerald-200 px-4 py-3 text-xs font-semibold text-emerald-800">
+      <p role="status" className="mb-4 flex items-center gap-2 rounded bg-[#E8F8EF] px-4 py-3 text-xs font-semibold text-[#128C5E]">
         <CheckCircle2 className="w-4 h-4 shrink-0" /> {t.sub_pending_done}
       </p>
     );
   }
   return (
-    <div role="status" className="mb-4 flex items-start gap-3 rounded-xl bg-amber-50 ring-1 ring-amber-200 px-4 py-3">
+    <div role="status" className="mb-4 flex items-start gap-3 rounded bg-amber-50 ring-amber-200 px-4 py-3">
       <CloudUpload className="w-5 h-5 shrink-0 text-amber-700 animate-pulse" />
       <div>
         <p className="text-xs font-bold text-amber-900">{t.sub_pending_title}</p>

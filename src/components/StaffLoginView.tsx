@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Phase 12.4 — connexion interne dédiée, puis
  * reproduction fidèle de la maquette écran de connexion) ===
@@ -372,21 +375,21 @@ export const StaffLoginView: React.FC<StaffLoginViewProps> = ({ onLogin, onGoToC
       <div className="activa-form relative overflow-hidden min-h-[calc(100vh-8rem)] flex items-center justify-center px-4 py-16 sm:py-20">
         {/* === AMÉLIORATION AJOUTÉE (bleu ACTIVA sur toutes les fenêtres) === */}
         <BrandBlueBackdrop />
-        <div className="activa-modal-in relative overflow-hidden w-full max-w-sm bg-white rounded-[28px] border border-slate-200/90 shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)] p-6 sm:p-8">
-          <span aria-hidden="true" className="hidden absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0B2545] via-blue-600 to-sky-400" />
+        <div className="activa-modal-in relative overflow-hidden w-full max-w-sm bg-white rounded shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)] p-6 sm:p-8">
+          <span aria-hidden="true" className="hidden absolute inset-x-0 top-0 h-1 bg-[#0B2545] " />
           <div className="text-center">
-            <span className="activa-enter inline-flex w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 text-white items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-600/30" style={{ '--d': '120ms' } as React.CSSProperties}>
+            <span className="activa-enter inline-flex w-14 h-14 rounded bg-[#1449B0] text-white items-center justify-center mx-auto mb-4 shadow-lg shadow-[#1449B0]/30" style={{ '--d': '120ms' } as React.CSSProperties}>
               <KeyRound className="w-6 h-6" strokeWidth={1.75} />
             </span>
-            <p className="activa-enter text-sm font-extrabold tracking-tight text-slate-900" style={{ '--d': '200ms' } as React.CSSProperties}>{t.login_forgot_title}</p>
-            <div className="activa-draw-x w-10 h-1 rounded-full bg-gradient-to-r from-blue-600 to-sky-400 mx-auto mt-3" style={{ '--d': '320ms', transformOrigin: 'center' } as React.CSSProperties} />
+            <p className="activa-enter text-sm font-extrabold text-slate-900" style={{ '--d': '200ms' } as React.CSSProperties}>{t.login_forgot_title}</p>
+            <div hidden className="activa-draw-x w-10 h-1 rounded bg-[#1449B0] mx-auto mt-3" style={{ '--d': '320ms', transformOrigin: 'center' } as React.CSSProperties} />
             <p id="forgot-password-message" className="activa-enter text-sm text-slate-700 mt-5 leading-relaxed" style={{ '--d': '300ms' } as React.CSSProperties}>{t.login_forgot_message}</p>
           </div>
           <button
             type="button"
             id="btn-forgot-back"
             onClick={() => setShowForgot(false)}
-            className="activa-enter activa-shine group mt-6 w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#0B2545] to-[#134074] text-white text-xs font-bold tracking-wide shadow-lg shadow-[#0B2545]/25 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200"
+            className="activa-enter group mt-6 w-full flex items-center justify-center gap-2 px-4 py-3 rounded bg-[#0B2545] text-white text-xs font-bold shadow-lg shadow-[#0B2545]/25 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#EEF3FB]"
             style={{ '--d': '400ms' } as React.CSSProperties}
           >
             <ArrowLeft className="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-0.5" strokeWidth={2} />
@@ -402,22 +405,22 @@ export const StaffLoginView: React.FC<StaffLoginViewProps> = ({ onLogin, onGoToC
       <div className="activa-form relative overflow-hidden min-h-[calc(100vh-8rem)] flex items-center justify-center px-4 py-16 sm:py-20">
         {/* === AMÉLIORATION AJOUTÉE (bleu ACTIVA sur toutes les fenêtres) === */}
         <BrandBlueBackdrop />
-        <div className="activa-modal-in relative overflow-hidden w-full max-w-sm bg-white rounded-[28px] border border-slate-200/90 shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)] p-6 sm:p-8">
-          <span aria-hidden="true" className="hidden absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0B2545] via-blue-600 to-sky-400" />
+        <div className="activa-modal-in relative overflow-hidden w-full max-w-sm bg-white rounded shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)] p-6 sm:p-8">
+          <span aria-hidden="true" className="hidden absolute inset-x-0 top-0 h-1 bg-[#0B2545] " />
           <div className="text-center mb-6">
-            <span className="activa-enter inline-flex w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white items-center justify-center mx-auto mb-4 shadow-lg shadow-amber-500/30" style={{ '--d': '120ms' } as React.CSSProperties}>
+            <span className="activa-enter inline-flex w-14 h-14 rounded bg-amber-400 text-white items-center justify-center mx-auto mb-4 shadow-lg shadow-amber-500/30" style={{ '--d': '120ms' } as React.CSSProperties}>
               <ShieldAlert className="w-6 h-6" strokeWidth={1.75} />
             </span>
-            <p className="activa-enter text-sm font-extrabold tracking-tight text-slate-900" style={{ '--d': '200ms' } as React.CSSProperties}>{t.login_change_title}</p>
+            <p className="activa-enter text-sm font-extrabold text-slate-900" style={{ '--d': '200ms' } as React.CSSProperties}>{t.login_change_title}</p>
             <p className="text-[11px] text-slate-500 mt-1.5">
               {t.login_change_intro.replace('{name}', pendingUser.name)}
             </p>
-            <div className="activa-draw-x w-10 h-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 mx-auto mt-3" style={{ '--d': '320ms', transformOrigin: 'center' } as React.CSSProperties} />
+            <div hidden className="activa-draw-x w-10 h-1 rounded bg-amber-400 mx-auto mt-3" style={{ '--d': '320ms', transformOrigin: 'center' } as React.CSSProperties} />
           </div>
 
           <form onSubmit={handleChangePassword} className="activa-enter activa-caret-blink space-y-4" style={{ '--d': '300ms' } as React.CSSProperties}>
             <div>
-              <label className="block text-[10px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
+              <label className="block text-[10px] font-bold text-slate-600 mb-1.5">
                 {t.login_new_password}
               </label>
               <input
@@ -426,7 +429,7 @@ export const StaffLoginView: React.FC<StaffLoginViewProps> = ({ onLogin, onGoToC
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder={t.login_new_password_hint}
-                className="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white text-xs focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none"
+                className="w-full px-3.5 py-3 rounded border border-slate-300 bg-slate-50/60 focus:bg-white text-xs focus:ring-4 focus:ring-[#1449B0]/15 focus:border-[#1449B0] outline-none"
                 aria-describedby="password-rules"
               />
               {/* === AMÉLIORATION AJOUTÉE (règles du mot de passe visibles) ===
@@ -444,7 +447,7 @@ export const StaffLoginView: React.FC<StaffLoginViewProps> = ({ onLogin, onGoToC
                 ).map(([rule, label]) => {
                   const ok = !staffPasswordPolicyIssues(newPassword).includes(rule);
                   return (
-                    <li key={rule} className={`flex items-center gap-1.5 text-[11px] ${ok ? 'text-emerald-700' : 'text-slate-500'}`}>
+                    <li key={rule} className={`flex items-center gap-1.5 text-[11px] ${ok ? 'text-[#128C5E]' : 'text-slate-500'}`}>
                       {ok ? <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> : <Circle className="w-3 h-3 shrink-0" aria-hidden="true" />}
                       <span>{label}</span>
                     </li>
@@ -453,7 +456,7 @@ export const StaffLoginView: React.FC<StaffLoginViewProps> = ({ onLogin, onGoToC
               </ul>
             </div>
             <div>
-              <label className="block text-[10px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
+              <label className="block text-[10px] font-bold text-slate-600 mb-1.5">
                 {t.login_confirm_password}
               </label>
               <input
@@ -461,19 +464,19 @@ export const StaffLoginView: React.FC<StaffLoginViewProps> = ({ onLogin, onGoToC
                 id="input-confirm-password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white text-xs focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none"
+                className="w-full px-3.5 py-3 rounded border border-slate-300 bg-slate-50/60 focus:bg-white text-xs focus:ring-4 focus:ring-[#1449B0]/15 focus:border-[#1449B0] outline-none"
               />
             </div>
 
             {changeError && (
-              <p className="activa-enter text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">{changeError}</p>
+              <p className="activa-enter text-[11px] font-semibold text-rose-700 bg-rose-50 border-rose-200 rounded px-3 py-2">{changeError}</p>
             )}
 
             <button
               type="submit"
               id="btn-submit-change-password"
               disabled={isChangingPassword}
-              className="activa-shine w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#0B2545] to-[#134074] text-white text-xs font-bold shadow-lg shadow-[#0B2545]/25 enabled:hover:shadow-xl enabled:hover:-translate-y-0.5 disabled:opacity-50 transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200"
+              className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded bg-[#0B2545] text-white text-xs font-bold shadow-lg shadow-[#0B2545]/25 enabled:hover:shadow-xl enabled:hover:-translate-y-0.5 disabled:opacity-50 transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#EEF3FB]"
             >
               {isChangingPassword ? t.login_change_pending : t.login_change_submit}
             </button>
@@ -491,7 +494,7 @@ export const StaffLoginView: React.FC<StaffLoginViewProps> = ({ onLogin, onGoToC
     return (
       <div className="activa-form relative overflow-hidden min-h-[calc(100vh-8rem)] flex items-center justify-center px-4 py-16 sm:py-20">
         <BrandBlueBackdrop />
-        <div className="activa-modal-in relative overflow-hidden w-full max-w-sm bg-white rounded-[28px] border border-slate-200/90 shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)] p-6 sm:p-8">
+        <div className="activa-modal-in relative overflow-hidden w-full max-w-sm bg-white rounded shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)] p-6 sm:p-8">
           {/* === AMÉLIORATION AJOUTÉE (présentation plus stylée) === en-tête
               commun (pastille d'icône, titre, trait d'accent). Ancien titre simple :
               <p className="text-base font-bold text-slate-900 mb-4">{t.mfa_setup_title}</p> */}
@@ -515,14 +518,14 @@ export const StaffLoginView: React.FC<StaffLoginViewProps> = ({ onLogin, onGoToC
     return (
       <div className="activa-form relative overflow-hidden min-h-[calc(100vh-8rem)] flex items-center justify-center px-4 py-16 sm:py-20">
         <BrandBlueBackdrop />
-        <div className="activa-modal-in relative overflow-hidden w-full max-w-sm bg-white rounded-[28px] border border-slate-200/90 shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)] p-6 sm:p-8">
+        <div className="activa-modal-in relative overflow-hidden w-full max-w-sm bg-white rounded shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)] p-6 sm:p-8">
           {/* === AMÉLIORATION AJOUTÉE (version épurée) === titre simple + une consigne. */}
           {/* === AMÉLIORATION AJOUTÉE (présentation plus stylée) === en-tête commun. */}
           <MfaCardHeader icon={Smartphone} title={t.mfa_challenge_title} subtitle={t.mfa_challenge_body} />
           <form onSubmit={handleMfaSubmit} className="space-y-4">
             <TotpCodeInput id="input-mfa-login-code" value={mfaCode} onChange={setMfaCode} label={t.mfa_code_label} autoFocus />
             {mfaError && (
-              <p role="alert" className="activa-enter text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">{mfaError}</p>
+              <p role="alert" className="activa-enter text-[11px] font-semibold text-rose-700 bg-rose-50 border-rose-200 rounded px-3 py-2">{mfaError}</p>
             )}
             <button
               type="submit"
@@ -532,7 +535,7 @@ export const StaffLoginView: React.FC<StaffLoginViewProps> = ({ onLogin, onGoToC
             >
               {mfaVerifying ? t.mfa_verifying : t.mfa_challenge_submit}
             </button>
-            <button type="button" id="btn-mfa-back" onClick={cancelMfa} className="w-full flex items-center justify-center gap-1.5 text-[11px] font-semibold text-blue-700 hover:underline">
+            <button type="button" id="btn-mfa-back" onClick={cancelMfa} className="w-full flex items-center justify-center gap-1.5 text-[11px] font-semibold text-[#1449B0] hover:underline">
               <ArrowLeft className="w-3.5 h-3.5" /> {t.mfa_challenge_back}
             </button>
           </form>
@@ -545,28 +548,28 @@ export const StaffLoginView: React.FC<StaffLoginViewProps> = ({ onLogin, onGoToC
     <div className="activa-form relative overflow-hidden min-h-[calc(100vh-8rem)] flex items-center justify-center px-4 py-16 sm:py-20">
         {/* === AMÉLIORATION AJOUTÉE (bleu ACTIVA sur toutes les fenêtres) === */}
         <BrandBlueBackdrop />
-      <div className="activa-modal-in relative overflow-hidden w-full max-w-sm bg-white rounded-[28px] border border-slate-200/90 shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)] p-6 sm:p-8">
-          <span aria-hidden="true" className="hidden absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0B2545] via-blue-600 to-sky-400" />
+      <div className="activa-modal-in relative overflow-hidden w-full max-w-sm bg-white rounded shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)] p-6 sm:p-8">
+          <span aria-hidden="true" className="hidden absolute inset-x-0 top-0 h-1 bg-[#0B2545] " />
         <div className="text-center mb-6">
           {/* === AMÉLIORATION AJOUTÉE (connexion du personnel — design
               modernisé) === carte qui apparaît en douceur avec liseré de
               marque, tuile d'icône en dégradé, titre et champs en cascade,
               champs dont l'icône se colore au focus, bouton en dégradé de
               marque avec reflet. Même position, même comportement. */}
-          <span className="activa-enter inline-flex w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 text-white items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-600/30" style={{ '--d': '120ms' } as React.CSSProperties}>
+          <span className="activa-enter inline-flex w-14 h-14 rounded bg-[#1449B0] text-white items-center justify-center mx-auto mb-4 shadow-lg shadow-[#1449B0]/30" style={{ '--d': '120ms' } as React.CSSProperties}>
             <User className="w-6 h-6" strokeWidth={1.75} />
           </span>
-          <p className="activa-enter text-sm font-extrabold tracking-tight text-slate-900" style={{ '--d': '200ms' } as React.CSSProperties}>{t.login_heading}</p>
-          <div className="activa-draw-x w-10 h-1 rounded-full bg-gradient-to-r from-blue-600 to-sky-400 mx-auto mt-3" style={{ '--d': '320ms', transformOrigin: 'center' } as React.CSSProperties} />
+          <p className="activa-enter text-sm font-extrabold text-slate-900" style={{ '--d': '200ms' } as React.CSSProperties}>{t.login_heading}</p>
+          <div hidden className="activa-draw-x w-10 h-1 rounded bg-[#1449B0] mx-auto mt-3" style={{ '--d': '320ms', transformOrigin: 'center' } as React.CSSProperties} />
         </div>
 
         <form onSubmit={handleSubmit} className="activa-enter activa-caret-blink space-y-4" style={{ '--d': '300ms' } as React.CSSProperties}>
           <div>
-            <label className="block text-[10px] font-bold text-slate-600 uppercase tracking-wide mb-1.5">
+            <label className="block text-[10px] font-bold text-slate-600 mb-1.5">
               {t.login_username}
             </label>
             <div className="relative group">
-              <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 transition-colors group-focus-within:text-blue-600" strokeWidth={1.75} />
+              <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 transition-colors group-focus-within:text-[#1449B0]" strokeWidth={1.75} />
               <input
                 type="text"
                 id="input-login-username"
@@ -579,14 +582,14 @@ export const StaffLoginView: React.FC<StaffLoginViewProps> = ({ onLogin, onGoToC
                 autoCorrect="off"
                 spellCheck={false}
                 inputMode="email"
-                className="w-full pl-10 pr-3 py-3 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white text-xs focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none"
+                className="w-full pl-10 pr-3 py-3 rounded border border-slate-300 bg-slate-50/60 focus:bg-white text-xs focus:ring-4 focus:ring-[#1449B0]/15 focus:border-[#1449B0] outline-none"
               />
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-[10px] font-bold text-slate-600 uppercase tracking-wide">
+              <label className="block text-[10px] font-bold text-slate-600 ">
                 {t.login_password}
               </label>
               {onGoToContact && (
@@ -594,14 +597,14 @@ export const StaffLoginView: React.FC<StaffLoginViewProps> = ({ onLogin, onGoToC
                   type="button"
                   // === AMÉLIORATION AJOUTÉE : ouvre la page « Mot de passe oublié ? » ===
                   onClick={() => setShowForgot(true)}
-                  className="text-[10px] font-semibold text-blue-700 hover:underline"
+                  className="text-[10px] font-semibold text-[#1449B0] hover:underline"
                 >
                   {t.login_forgot}
                 </button>
               )}
             </div>
             <div className="relative group">
-              <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 transition-colors group-focus-within:text-blue-600" strokeWidth={1.75} />
+              <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 transition-colors group-focus-within:text-[#1449B0]" strokeWidth={1.75} />
               <input
                 type={showPassword ? 'text' : 'password'}
                 value={password}
@@ -612,12 +615,12 @@ export const StaffLoginView: React.FC<StaffLoginViewProps> = ({ onLogin, onGoToC
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
-                className="w-full pl-10 pr-11 py-3 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white text-xs focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 outline-none"
+                className="w-full pl-10 pr-11 py-3 rounded border border-slate-300 bg-slate-50/60 focus:bg-white text-xs focus:ring-4 focus:ring-[#1449B0]/15 focus:border-[#1449B0] outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
                 tabIndex={-1}
                 aria-label={showPassword ? t.login_hide_password : t.login_show_password}
               >
@@ -627,7 +630,7 @@ export const StaffLoginView: React.FC<StaffLoginViewProps> = ({ onLogin, onGoToC
           </div>
 
           {loginError && (
-            <p className="activa-enter text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">{loginError}</p>
+            <p className="activa-enter text-[11px] font-semibold text-rose-700 bg-rose-50 border-rose-200 rounded px-3 py-2">{loginError}</p>
           )}
 
           {/* === AMÉLIORATION AJOUTÉE (bouton "Se connecter" redessiné, plus
@@ -641,7 +644,7 @@ export const StaffLoginView: React.FC<StaffLoginViewProps> = ({ onLogin, onGoToC
             type="submit"
             id="btn-submit-staff-login"
             disabled={!username.trim() || !password || isVerifying}
-            className="activa-shine w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#0B2545] to-[#134074] text-white text-xs font-bold tracking-wide shadow-lg shadow-[#0B2545]/25 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] disabled:opacity-50 disabled:shadow-none disabled:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2545]/50 focus-visible:ring-offset-2 transition-all duration-300"
+            className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded bg-[#0B2545] text-white text-xs font-bold shadow-lg shadow-[#0B2545]/25 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] disabled:opacity-50 disabled:shadow-none disabled:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2545]/50 focus-visible:ring-offset-2 transition-all duration-300"
           >
             {isVerifying ? (
               <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
