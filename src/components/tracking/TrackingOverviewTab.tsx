@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor AlertTrackingView — extraction par
  * section) ===
@@ -53,42 +56,42 @@ export const TrackingOverviewTab: React.FC<TrackingOverviewTabProps> = ({
     switch (status) {
       case 'new':
         return (
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200 flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-blue-700" />
+          <span className="px-3 py-1 rounded text-xs font-bold bg-[#EEF3FB] text-[#1449B0] flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 text-[#1449B0]" />
             {t.status_new}
           </span>
         );
       case 'under_review':
         return (
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1.5">
+          <span className="px-3 py-1 rounded text-xs font-bold bg-amber-50 text-amber-800 border-amber-200 flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5 text-amber-700" />
             {t.status_under_review}
           </span>
         );
       case 'investigation':
         return (
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-purple-50 text-purple-800 border border-purple-200 flex items-center gap-1.5">
+          <span className="px-3 py-1 rounded text-xs font-bold bg-purple-50 text-purple-800 border-purple-200 flex items-center gap-1.5">
             <Search className="w-3.5 h-3.5 text-purple-700" />
             {t.status_investigation}
           </span>
         );
       case 'corrective_action':
         return (
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 flex items-center gap-1.5">
-            <FileCheck2 className="w-3.5 h-3.5 text-indigo-700" />
+          <span className="px-3 py-1 rounded text-xs font-bold bg-[#EEF3FB] text-[#1449B0] flex items-center gap-1.5">
+            <FileCheck2 className="w-3.5 h-3.5 text-[#1449B0]" />
             {t.status_corrective_action}
           </span>
         );
       case 'closed':
         return (
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
+          <span className="px-3 py-1 rounded text-xs font-bold bg-[#E8F8EF] text-[#128C5E] flex items-center gap-1.5">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#128C5E]" />
             {t.status_closed}
           </span>
         );
       case 'reopened':
         return (
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-800 border border-rose-200 flex items-center gap-1.5">
+          <span className="px-3 py-1 rounded text-xs font-bold bg-rose-50 text-rose-800 border-rose-200 flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5 text-rose-700" />
             {t.status_reopened}
           </span>
@@ -104,18 +107,18 @@ export const TrackingOverviewTab: React.FC<TrackingOverviewTabProps> = ({
           ombre douce, étapes avec halo pulsé sur l'étape en cours, coche
           animée pour les étapes franchies et traits de liaison qui se
           tracent ; cartes d'informations aux coins plus arrondis. */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgb(15_23_42/0.04),0_18px_40px_-20px_rgb(15_23_42/0.18)] p-6">
-        <div className="pb-6 border-b border-slate-100">
+      <div className="bg-white rounded shadow-[0_1px_2px_rgb(15_23_42/0.04),0_18px_40px_-20px_rgb(15_23_42/0.18)] p-6">
+        <div className="pb-6 border-slate-100">
           <div className="flex items-center gap-3 mb-1 flex-wrap">
-            <span className="font-mono text-xl font-extrabold tracking-tight text-[#0B2545]">
+            <span className="tabular-nums text-xl font-extrabold text-[#0B2545]">
               {activeAlert.trackingNumber}
             </span>
             {renderStatusBadge(activeAlert.status)}
             <span
-              className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border flex items-center gap-1 ${
+              className={`px-2.5 py-1 rounded text-[11px] font-semibold flex items-center gap-1 ${
                 activeAlert.whistleblower.isAnonymous
-                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                  : 'bg-blue-50 text-blue-800 border-blue-200'
+                  ? 'bg-[#E8F8EF] text-[#128C5E] border-[#E8F8EF]'
+                  : 'bg-[#EEF3FB] text-[#1449B0] border-[#EEF3FB]'
               }`}
             >
               {activeAlert.whistleblower.isAnonymous ? (
@@ -147,12 +150,12 @@ export const TrackingOverviewTab: React.FC<TrackingOverviewTabProps> = ({
                 <React.Fragment key={idx}>
                   <div className="flex flex-col items-center text-center w-20 sm:w-28">
                     <span
-                      className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-colors duration-500 ${
+                      className={`w-9 h-9 rounded flex items-center justify-center text-xs font-bold shrink-0 transition-colors duration-500 ${
                         done
-                          ? 'bg-gradient-to-br from-emerald-400 to-emerald-600 text-white shadow-md shadow-emerald-500/30'
+                          ? 'bg-[#128C5E] text-white shadow-md shadow-[#128C5E]/30'
                           : active
-                          ? 'activa-pulse-dot bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-md shadow-blue-600/30'
-                          : 'bg-white ring-2 ring-inset ring-slate-200 text-slate-400'
+                          ? 'activa-pulse-dot bg-[#1449B0] text-white shadow-md shadow-[#1449B0]/30'
+                          : 'bg-white text-slate-400'
                       }`}
                     >
                       {done ? <Check className="activa-pop w-4 h-4" strokeWidth={3} style={{ animationDelay: `${idx * 120}ms` }} /> : n}
@@ -166,10 +169,10 @@ export const TrackingOverviewTab: React.FC<TrackingOverviewTabProps> = ({
                     </span>
                   </div>
                   {idx < trackSteps.length - 1 && (
-                    <div className="flex-1 h-1 mt-4 rounded-full bg-slate-100 overflow-hidden">
+                    <div className="flex-1 h-1 mt-4 rounded bg-slate-100 overflow-hidden">
                       {n < currentStepNumber && (
                         <div
-                          className="activa-draw-x h-full rounded-full bg-gradient-to-r from-emerald-400 to-emerald-500"
+                          className="activa-draw-x h-full rounded bg-[#128C5E] "
                           style={{ '--d': `${200 + idx * 150}ms` } as React.CSSProperties}
                         />
                       )}
@@ -183,12 +186,12 @@ export const TrackingOverviewTab: React.FC<TrackingOverviewTabProps> = ({
 
         {/* Closure message to Whistleblower if closed */}
         {activeAlert.status === 'closed' && activeAlert.closureMessageToWhistleblower && (
-          <div className="mt-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200">
-            <h4 className="text-xs font-bold text-emerald-900 uppercase tracking-wider mb-1 flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+          <div className="mt-6 p-4 rounded bg-[#E8F8EF] border-[#E8F8EF]">
+            <h4 className="text-xs font-bold text-[#128C5E] mb-1 flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-[#128C5E]" />
               {t.track_final_conclusion}
             </h4>
-            <p className="text-xs text-emerald-800 whitespace-pre-wrap leading-relaxed">
+            <p className="text-xs text-[#128C5E] whitespace-pre-wrap leading-relaxed">
               {activeAlert.closureMessageToWhistleblower}
             </p>
           </div>
@@ -196,13 +199,13 @@ export const TrackingOverviewTab: React.FC<TrackingOverviewTabProps> = ({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div className="rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgb(15_23_42/0.04),0_14px_32px_-20px_rgb(15_23_42/0.18)] transition-shadow duration-300 hover:shadow-[0_2px_4px_rgb(15_23_42/0.04),0_20px_40px_-20px_rgb(15_23_42/0.25)] p-5 space-y-4">
+        <div className="rounded bg-white shadow-[0_1px_2px_rgb(15_23_42/0.04),0_14px_32px_-20px_rgb(15_23_42/0.18)] transition-shadow duration-300 hover:shadow-[0_2px_4px_rgb(15_23_42/0.04),0_20px_40px_-20px_rgb(15_23_42/0.25)] p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h4 className="text-sm font-bold text-slate-900">{t.track_general_info_title}</h4>
             <button
               type="button"
               onClick={() => setShowSupplementModal(true)}
-              className="flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline"
+              className="flex items-center gap-1 text-xs font-semibold text-[#1449B0] hover:underline"
               title={t.track_add_info_title}
             >
               <Pencil className="w-3 h-3" />
@@ -219,7 +222,7 @@ export const TrackingOverviewTab: React.FC<TrackingOverviewTabProps> = ({
             const Icon = f.icon;
             return (
               <div key={i} className="flex items-start gap-3">
-                <span className="w-8 h-8 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
+                <span className="w-8 h-8 rounded bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
                   <Icon className="w-4 h-4" />
                 </span>
                 <div className="min-w-0">
@@ -231,7 +234,7 @@ export const TrackingOverviewTab: React.FC<TrackingOverviewTabProps> = ({
             );
           })}
           <div className="flex items-start gap-3">
-            <span className="w-8 h-8 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
+            <span className="w-8 h-8 rounded bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
               <Clock className="w-4 h-4" />
             </span>
             <div className="min-w-0">
@@ -242,7 +245,7 @@ export const TrackingOverviewTab: React.FC<TrackingOverviewTabProps> = ({
 
           {/* Option to delete declaration if brand new and not yet reviewed */}
           {canDelete && activeAlert.status === 'new' && (
-            <div className="pt-3 border-t border-slate-100">
+            <div className="pt-3 border-slate-100">
               {!deleteConfirm ? (
                 <button
                   onClick={() => setDeleteConfirm(true)}
@@ -252,7 +255,7 @@ export const TrackingOverviewTab: React.FC<TrackingOverviewTabProps> = ({
                   <span>{t.track_delete_report}</span>
                 </button>
               ) : (
-                <div className="p-2 bg-rose-50 rounded border border-rose-200 text-center max-w-xs">
+                <div className="p-2 bg-rose-50 rounded border-rose-200 text-center max-w-xs">
                   <p className="text-[11px] text-rose-800 font-semibold mb-2">{t.track_delete_confirm}</p>
                   <div className="flex justify-center gap-2">
                     <button
@@ -275,19 +278,19 @@ export const TrackingOverviewTab: React.FC<TrackingOverviewTabProps> = ({
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgb(15_23_42/0.04),0_14px_32px_-20px_rgb(15_23_42/0.18)] transition-shadow duration-300 hover:shadow-[0_2px_4px_rgb(15_23_42/0.04),0_20px_40px_-20px_rgb(15_23_42/0.25)] p-5">
+          <div className="rounded bg-white shadow-[0_1px_2px_rgb(15_23_42/0.04),0_14px_32px_-20px_rgb(15_23_42/0.18)] transition-shadow duration-300 hover:shadow-[0_2px_4px_rgb(15_23_42/0.04),0_20px_40px_-20px_rgb(15_23_42/0.25)] p-5">
             <h4 className="text-sm font-bold text-slate-900 mb-2">{t.track_field_description}</h4>
             <p className="text-xs text-slate-700 whitespace-pre-wrap leading-relaxed max-h-56 overflow-y-auto">
               {activeAlert.detailedDescription}
             </p>
           </div>
-          <div className="rounded-xl bg-blue-50 border border-blue-200 p-4 flex items-start gap-3">
-            <span className="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+          <div className="rounded bg-[#EEF3FB] p-4 flex items-start gap-3">
+            <span className="w-8 h-8 rounded bg-[#EEF3FB] text-[#1449B0] flex items-center justify-center shrink-0">
               <ShieldCheck className="w-4 h-4" />
             </span>
             <div>
-              <div className="text-xs font-bold text-blue-900">{t.track_confidential_note_title}</div>
-              <p className="text-[11px] text-blue-800 leading-relaxed">{t.track_confidential_note_desc}</p>
+              <div className="text-xs font-bold text-[#0B2545]">{t.track_confidential_note_title}</div>
+              <p className="text-[11px] text-[#1449B0] leading-relaxed">{t.track_confidential_note_desc}</p>
             </div>
           </div>
 
@@ -307,7 +310,7 @@ export const TrackingOverviewTab: React.FC<TrackingOverviewTabProps> = ({
                 })
                 .catch(() => window.print());
             }}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold transition"
+            className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded text-slate-600 hover:bg-slate-50 text-xs font-semibold transition"
           >
             <Download className="w-3.5 h-3.5" />
             {t.track_download_receipt}

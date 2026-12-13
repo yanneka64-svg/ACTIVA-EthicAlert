@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor AlertSubmissionFlow — extraction par
  * étape) ===
@@ -70,7 +73,7 @@ export const Step2Declarant: React.FC<Step2DeclarantProps> = ({
   return (
     <div className="space-y-6 animate-fadeIn">
       <div>
-        <span className="text-xs font-bold text-blue-700 uppercase tracking-wide">{t.wizard_step_of.replace('{n}', '2')}</span>
+        <span className="text-xs font-bold text-[#1449B0] ">{t.wizard_step_of.replace('{n}', '2')}</span>
         <h2 className="text-2xl font-bold text-slate-900 mt-1">{t.wizard_step2_title_optional}</h2>
         <p className="text-sm text-slate-600 mt-1">{t.wizard_step2_hint}</p>
       </div>
@@ -86,7 +89,7 @@ export const Step2Declarant: React.FC<Step2DeclarantProps> = ({
           mot `wizard_step2_hint` déjà affiché juste sous le
           titre de l'étape. */}
       <div className="space-y-4">
-        <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">{t.sub_identity}</span>
+        <span className="text-xs font-bold text-slate-800 ">{t.sub_identity}</span>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="input-declarant-firstname" className="block text-xs font-semibold text-slate-700 mb-1">{t.label_first_name}</label>
@@ -96,7 +99,7 @@ export const Step2Declarant: React.FC<Step2DeclarantProps> = ({
               value={declarantFirstName}
               onChange={(e) => setDeclarantFirstName(e.target.value)}
               /* === AMÉLIORATION AJOUTÉE : exemple de saisie retiré (était placeholder={t.sub_ph_first_name}) */
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              className="w-full px-3 py-2 text-xs border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none"
             />
           </div>
           <div>
@@ -107,7 +110,7 @@ export const Step2Declarant: React.FC<Step2DeclarantProps> = ({
               value={declarantLastName}
               onChange={(e) => setDeclarantLastName(e.target.value)}
               /* === AMÉLIORATION AJOUTÉE : exemple de saisie retiré (était placeholder={t.sub_ph_last_name}) */
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              className="w-full px-3 py-2 text-xs border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none"
             />
           </div>
           <div>
@@ -118,7 +121,7 @@ export const Step2Declarant: React.FC<Step2DeclarantProps> = ({
               value={declarantJob}
               onChange={(e) => setDeclarantJob(e.target.value)}
               /* === AMÉLIORATION AJOUTÉE : exemple de saisie retiré (était placeholder={t.sub_ph_job}) */
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              className="w-full px-3 py-2 text-xs border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none"
             />
           </div>
           <div>
@@ -129,7 +132,7 @@ export const Step2Declarant: React.FC<Step2DeclarantProps> = ({
               value={declarantDept}
               onChange={(e) => setDeclarantDept(e.target.value)}
               /* === AMÉLIORATION AJOUTÉE : exemple de saisie retiré (était placeholder={t.sub_ph_dept}) */
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              className="w-full px-3 py-2 text-xs border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none"
             />
           </div>
           <div>
@@ -138,7 +141,7 @@ export const Step2Declarant: React.FC<Step2DeclarantProps> = ({
               id="input-declarant-type"
               value={declarantType}
               onChange={(e: any) => setDeclarantType(e.target.value)}
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white"
+              className="w-full px-3 py-2 text-xs border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none bg-white"
             >
               <option value="Employé">{t.sub_type_employee}</option>
               <option value="Consultant">{t.sub_type_consultant}</option>
@@ -150,8 +153,8 @@ export const Step2Declarant: React.FC<Step2DeclarantProps> = ({
         </div>
       </div>
 
-      <div className="space-y-4 pt-2 border-t border-slate-100">
-        <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">{t.sub_contact_context}</span>
+      <div className="space-y-4 pt-2 border-slate-100">
+        <span className="text-xs font-bold text-slate-800 ">{t.sub_contact_context}</span>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="input-declarant-entity" className="block text-xs font-semibold text-slate-700 mb-1">{t.label_entity}</label>
@@ -159,7 +162,7 @@ export const Step2Declarant: React.FC<Step2DeclarantProps> = ({
               id="input-declarant-entity"
               value={declarantEntity}
               onChange={(e) => setDeclarantEntity(e.target.value)}
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white"
+              className="w-full px-3 py-2 text-xs border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none bg-white"
             >
               {entities.map((ent) => (
                 <option key={ent.id} value={ent.name}>
@@ -174,7 +177,7 @@ export const Step2Declarant: React.FC<Step2DeclarantProps> = ({
               id="input-declarant-country"
               value={declarantCountry}
               onChange={(e) => setDeclarantCountry(e.target.value)}
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white"
+              className="w-full px-3 py-2 text-xs border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none bg-white"
             >
               <option value="">—</option>
               {ACTIVA_COUNTRIES.map((c) => (
@@ -192,13 +195,13 @@ export const Step2Declarant: React.FC<Step2DeclarantProps> = ({
               value={declarantEmail}
               onChange={(e) => setDeclarantEmail(e.target.value)}
               /* === AMÉLIORATION AJOUTÉE : exemple de saisie retiré (était placeholder={t.sub_ph_email}) */
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              className="w-full px-3 py-2 text-xs border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none"
             />
           </div>
           <div>
             <label htmlFor="input-declarant-phone" className="block text-xs font-semibold text-slate-700 mb-1">{t.label_phone}</label>
             <div className="flex gap-2">
-              <span className="flex items-center px-3 py-2 text-xs border border-slate-300 rounded-lg bg-slate-50 text-slate-600 shrink-0">
+              <span className="flex items-center px-3 py-2 text-xs rounded bg-slate-50 text-slate-600 shrink-0">
                 {ACTIVA_COUNTRIES.find((c) => c.name === declarantCountry)?.flag || '🌍'}
               </span>
               <input
@@ -207,7 +210,7 @@ export const Step2Declarant: React.FC<Step2DeclarantProps> = ({
                 value={declarantPhone}
                 onChange={(e) => setDeclarantPhone(e.target.value)}
                 /* === AMÉLIORATION AJOUTÉE : exemple de saisie retiré (était placeholder={t.sub_ph_phone}) */
-                className="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="flex-1 px-3 py-2 text-xs border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none"
               />
             </div>
           </div>

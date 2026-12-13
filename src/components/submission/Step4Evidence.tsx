@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor AlertSubmissionFlow — extraction par
  * étape) ===
@@ -32,12 +35,12 @@ export const Step4Evidence: React.FC<Step4EvidenceProps> = ({
   return (
     <div className="space-y-6 animate-fadeIn">
       <div>
-        <span className="text-xs font-bold text-blue-700 uppercase tracking-wide">{t.wizard_step_of.replace('{n}', '4')}</span>
+        <span className="text-xs font-bold text-[#1449B0] ">{t.wizard_step_of.replace('{n}', '4')}</span>
         <h2 className="text-2xl font-bold text-slate-900 mt-1">{t.wizard_step4_title_optional}</h2>
         <p className="text-sm text-slate-600 mt-1">{t.wizard_step4_hint}</p>
       </div>
 
-      <div className="border-2 border-dashed border-slate-300 hover:border-blue-500 rounded-xl p-8 text-center transition bg-slate-50/50">
+      <div className="border-2 border-dashed border-slate-300 hover:border-[#1449B0] rounded p-8 text-center transition bg-slate-50/50">
         <FileUp className="w-8 h-8 text-slate-400 mx-auto mb-2" />
         <p className="text-xs font-semibold text-slate-700">{t.drag_drop_evidence}</p>
         <p className="text-[11px] text-slate-500 mt-1">{t.max_file_note}</p>
@@ -46,7 +49,7 @@ export const Step4Evidence: React.FC<Step4EvidenceProps> = ({
           id="evidence-file-input"
           multiple
           onChange={handleFileUpload}
-          className="mt-3 block mx-auto text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer"
+          className="mt-3 block mx-auto text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-[#1449B0] file:text-white hover:file:bg-[#1449B0] cursor-pointer"
         />
       </div>
 
@@ -64,10 +67,10 @@ export const Step4Evidence: React.FC<Step4EvidenceProps> = ({
           {evidences.map((f) => (
             <div
               key={f.id}
-              className="flex items-center justify-between p-2.5 rounded-lg border border-slate-200 bg-white text-xs"
+              className="flex items-center justify-between p-2.5 rounded bg-white text-xs"
             >
               <div className="flex items-center gap-2 truncate">
-                <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-bold uppercase">
+                <span className="px-2 py-0.5 rounded bg-[#EEF3FB] text-[#1449B0] text-[10px] font-bold ">
                   {f.type.split('/')[1] || 'Doc'}
                 </span>
                 <span className="font-medium text-slate-800 truncate">{f.name}</span>
@@ -85,8 +88,8 @@ export const Step4Evidence: React.FC<Step4EvidenceProps> = ({
         </div>
       )}
 
-      <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 flex items-start gap-3">
-        <Info className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
+      <div className="p-4 rounded bg-[#EEF3FB] text-xs text-[#0B2545] flex items-start gap-3">
+        <Info className="w-4 h-4 text-[#1449B0] shrink-0 mt-0.5" />
         <span>{t.evidence_tips_optional_note}</span>
       </div>
 

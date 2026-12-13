@@ -1,3 +1,5 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
 import React, { useState } from 'react';
 import { MessageCircle, Mail, CheckCircle2, Copy, ExternalLink, Info, ShieldCheck, Check } from 'lucide-react';
 import { Language } from '../types';
@@ -44,7 +46,9 @@ export const ContactView: React.FC<ContactViewProps> = ({ lang, embedded = false
     t.contact_whatsapp_tip2,
     t.contact_whatsapp_tip3,
     t.contact_whatsapp_tip4,
-  ];
+  // === AMÉLIORATION AJOUTÉE (sobriété visuelle) === « Disponible 24/7 » est déjà
+  // affiché sous le titre du canal : la puce en double est retirée.
+  ].filter((tip) => tip !== t.contact_whatsapp_available);
 
   // === AMÉLIORATION AJOUTÉE (Contact — design modernisé) ===
   // En-tête animé, cartes de canal blanches à halo coloré qui apparaissent en
@@ -55,9 +59,9 @@ export const ContactView: React.FC<ContactViewProps> = ({ lang, embedded = false
   // même comportement de copie. Animations coupées si l'utilisateur limite
   // les animations (index.css).
   const cardBase =
-    'activa-enter relative overflow-hidden grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-6 sm:gap-8 p-6 sm:p-8 rounded-[24px] border bg-white transition-all duration-300 hover:-translate-y-0.5';
+    'activa-enter relative overflow-hidden grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-6 sm:gap-8 p-6 sm:p-8 rounded bg-white';
   const copyBtn =
-    'w-8 h-8 rounded-lg flex items-center justify-center ring-1 ring-inset transition-all duration-300';
+    'w-8 h-8 rounded flex items-center justify-center transition-colors duration-300';
 
   // === AMÉLIORATION AJOUTÉE (bleu ACTIVA sur toutes les fenêtres) === bandeau
   // bleu avec titre blanc ; cartes à contour neutre qui chevauchent le bas du
@@ -67,28 +71,28 @@ export const ContactView: React.FC<ContactViewProps> = ({ lang, embedded = false
     {!embedded && <BrandPageHero Icon={MessageCircle} title={t.contact_title} subtitle={t.contact_subtitle} />}
     <div className={embedded ? 'relative space-y-5' : 'relative z-10 -mt-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 space-y-5'}>
       <div className="hidden max-w-2xl space-y-3">
-        <h1 className="activa-enter text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight" style={{ '--d': '0ms' } as React.CSSProperties}>{t.contact_title}</h1>
-        <div className="activa-draw-x w-12 h-1 rounded-full bg-gradient-to-r from-blue-600 to-sky-400" style={{ '--d': '150ms' } as React.CSSProperties} />
+        <h1 className="activa-enter text-3xl sm:text-4xl font-extrabold text-slate-900 " style={{ '--d': '0ms' } as React.CSSProperties}>{t.contact_title}</h1>
+        <div className="activa-draw-x w-12 h-1 rounded bg-[#1449B0] " style={{ '--d': '150ms' } as React.CSSProperties} />
         <p className="activa-enter text-sm text-slate-600" style={{ '--d': '120ms' } as React.CSSProperties}>{t.contact_subtitle}</p>
       </div>
 
       {/* WhatsApp Business */}
       <div
-        className={`${cardBase} border-slate-200/90 shadow-[0_24px_48px_-34px_rgb(15_23_42/0.45)] hover:shadow-[0_30px_60px_-32px_rgb(15_23_42/0.5)]`}
+        className={cardBase}
         style={{ '--d': '200ms' } as React.CSSProperties}
       >
-        <span aria-hidden="true" className="pointer-events-none absolute -left-20 -top-24 w-72 h-72 rounded-full bg-emerald-300/20 blur-3xl" />
+        <span aria-hidden="true" hidden className="pointer-events-none absolute -left-20 -top-24 w-72 h-72 rounded bg-[#E8F8EF]/20 blur-3xl" />
         <div className="relative space-y-4">
           <div className="flex items-center gap-3.5">
-            <span className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-white flex items-center justify-center shrink-0 shadow-lg shadow-emerald-600/30">
+            <span className="w-14 h-14 rounded bg-[#128C5E] text-white flex items-center justify-center shrink-0">
               <MessageCircle className="w-7 h-7" strokeWidth={1.75} />
             </span>
             <div>
-              <div className="text-base font-bold text-slate-900 tracking-tight">{t.contact_whatsapp_title}</div>
-              <div className="flex items-center gap-2 text-sm font-semibold text-emerald-700">
+              <div className="text-base font-bold text-slate-900 ">{t.contact_whatsapp_title}</div>
+              <div className="flex items-center gap-2 text-sm font-semibold text-[#128C5E]">
                 <span aria-hidden="true" className="relative flex w-2 h-2">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping motion-reduce:animate-none" />
-                  <span className="relative inline-flex w-2 h-2 rounded-full bg-emerald-500" />
+                  <span className="absolute inline-flex h-full w-full rounded bg-[#128C5E] opacity-75 animate-ping motion-reduce:animate-none" />
+                  <span className="relative inline-flex w-2 h-2 rounded bg-[#128C5E]" />
                 </span>
                 {t.contact_whatsapp_available}
               </div>
@@ -96,17 +100,17 @@ export const ContactView: React.FC<ContactViewProps> = ({ lang, embedded = false
           </div>
 
           <div className="flex items-center gap-2.5">
-            <span className="text-2xl font-extrabold text-slate-900 tracking-tight tabular-nums">{WHATSAPP_DISPLAY}</span>
+            <span className="text-2xl font-extrabold text-slate-900 tabular-nums">{WHATSAPP_DISPLAY}</span>
             <button
               type="button"
               id="btn-copy-whatsapp"
               onClick={() => copy(WHATSAPP_DISPLAY.replace(/\s+/g, ''), 'phone')}
-              className={`${copyBtn} ${copiedField === 'phone' ? 'bg-emerald-500 text-white ring-emerald-500' : 'bg-white text-slate-500 ring-slate-200 hover:text-emerald-700 hover:ring-emerald-300'}`}
+              className={`${copyBtn} ${copiedField === 'phone' ? 'bg-[#128C5E] text-white ring-[#128C5E]' : 'bg-slate-100 text-slate-500 hover:text-[#128C5E]'}`}
               title={t.btn_copy}
             >
               {copiedField === 'phone' ? <Check key="ok" className="activa-pop w-4 h-4" strokeWidth={3} /> : <Copy className="w-4 h-4" strokeWidth={1.75} />}
             </button>
-            {copiedField === 'phone' && <span className="activa-fade-in text-xs text-emerald-700 font-semibold">{t.btn_copy} ✓</span>}
+            {copiedField === 'phone' && <span className="activa-fade-in text-xs text-[#128C5E] font-semibold">{t.btn_copy} ✓</span>}
           </div>
 
           <a
@@ -114,7 +118,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ lang, embedded = false
             target="_blank"
             rel="noopener noreferrer"
             id="btn-open-whatsapp"
-            className="activa-shine group inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 hover:shadow-xl hover:shadow-emerald-600/35 hover:-translate-y-0.5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200"
+            className="group inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded bg-[#128C5E] hover:bg-[#0B2545] text-white font-bold text-sm transition-colors duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#E8F8EF]"
           >
             <MessageCircle className="w-4 h-4" strokeWidth={1.75} />
             <span>{t.contact_whatsapp_btn}</span>
@@ -122,7 +126,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ lang, embedded = false
           </a>
         </div>
 
-        <div className="hidden sm:block w-px bg-gradient-to-b from-transparent via-emerald-200 to-transparent" />
+        <div className="hidden sm:block w-px bg-transparent " />
 
         <ul className="relative space-y-3 self-center">
           {whatsappTips.map((tip, idx) => (
@@ -131,7 +135,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ lang, embedded = false
               className="activa-enter flex items-start gap-3 text-sm text-slate-700"
               style={{ '--d': `${350 + idx * 80}ms` } as React.CSSProperties}
             >
-              <span className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 ring-1 ring-inset ring-emerald-200 flex items-center justify-center shrink-0 mt-0.5">
+              <span className="w-5 h-5 rounded bg-[#E8F8EF] text-[#128C5E] flex items-center justify-center shrink-0 mt-0.5">
                 <Check className="w-3 h-3" strokeWidth={3} />
               </span>
               <span>{tip}</span>
@@ -142,18 +146,18 @@ export const ContactView: React.FC<ContactViewProps> = ({ lang, embedded = false
 
       {/* Dedicated email */}
       <div
-        className={`${cardBase} border-slate-200/90 shadow-[0_24px_48px_-34px_rgb(15_23_42/0.45)] hover:shadow-[0_30px_60px_-32px_rgb(15_23_42/0.5)]`}
+        className={cardBase}
         style={{ '--d': '320ms' } as React.CSSProperties}
       >
-        <span aria-hidden="true" className="pointer-events-none absolute -left-20 -top-24 w-72 h-72 rounded-full bg-sky-300/20 blur-3xl" />
+        <span aria-hidden="true" hidden className="pointer-events-none absolute -left-20 -top-24 w-72 h-72 rounded bg-[#EEF3FB]/20 blur-3xl" />
         <div className="relative space-y-4">
           <div className="flex items-center gap-3.5">
-            <span className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white flex items-center justify-center shrink-0 shadow-lg shadow-blue-600/20">
+            <span className="w-14 h-14 rounded bg-[#1449B0] text-white flex items-center justify-center shrink-0">
               <Mail className="w-7 h-7" strokeWidth={1.75} />
             </span>
             <div>
-              <div className="text-base font-bold text-slate-900 tracking-tight">{t.contact_email_title}</div>
-              <div className="inline-flex items-center gap-1.5 mt-0.5 px-2 py-0.5 rounded-full bg-blue-50 ring-1 ring-inset ring-blue-200 text-xs font-semibold text-blue-700">
+              <div className="text-base font-bold text-slate-900 ">{t.contact_email_title}</div>
+              <div className="mt-0.5 text-sm text-slate-600">
                 {t.contact_email_recommended}
               </div>
             </div>
@@ -162,25 +166,25 @@ export const ContactView: React.FC<ContactViewProps> = ({ lang, embedded = false
           <div className="flex items-center gap-2.5 flex-wrap">
             {/* Retour à la ligne autorisé juste après « @ » (au lieu de couper
                 n'importe où, ex. « .c / om » sur mobile). */}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-base sm:text-xl font-bold text-blue-700 hover:text-blue-800 underline-offset-4 hover:underline break-words">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-base sm:text-xl font-bold text-[#1449B0] hover:text-[#1449B0] underline-offset-4 hover:underline break-words">
               {CONTACT_EMAIL.split('@')[0]}@<wbr />{CONTACT_EMAIL.split('@')[1]}
             </a>
             <button
               type="button"
               id="btn-copy-email"
               onClick={() => copy(CONTACT_EMAIL, 'email')}
-              className={`${copyBtn} ${copiedField === 'email' ? 'bg-blue-600 text-white ring-blue-600' : 'bg-white text-slate-500 ring-slate-200 hover:text-blue-700 hover:ring-blue-300'}`}
+              className={`${copyBtn} ${copiedField === 'email' ? 'bg-[#1449B0] text-white ring-[#1449B0]' : 'bg-slate-100 text-slate-500 hover:text-[#1449B0]'}`}
               title={t.btn_copy}
             >
               {copiedField === 'email' ? <Check key="ok" className="activa-pop w-4 h-4" strokeWidth={3} /> : <Copy className="w-4 h-4" strokeWidth={1.75} />}
             </button>
-            {copiedField === 'email' && <span className="activa-fade-in text-xs text-blue-700 font-semibold">{t.btn_copy} ✓</span>}
+            {copiedField === 'email' && <span className="activa-fade-in text-xs text-[#1449B0] font-semibold">{t.btn_copy} ✓</span>}
           </div>
 
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             id="btn-send-email"
-            className="group inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-xl bg-white hover:bg-blue-50 border border-blue-300 hover:border-blue-400 text-blue-700 font-bold text-sm shadow-sm hover:shadow-md hover:shadow-blue-600/10 hover:-translate-y-0.5 transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200"
+            className="group inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded bg-[#EEF3FB] hover:bg-[#1449B0] text-[#1449B0] hover:text-white font-bold text-sm transition-colors duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#EEF3FB]"
           >
             <Mail className="w-4 h-4" strokeWidth={1.75} />
             <span>{t.contact_email_btn}</span>
@@ -188,10 +192,10 @@ export const ContactView: React.FC<ContactViewProps> = ({ lang, embedded = false
           </a>
         </div>
 
-        <div className="hidden sm:block w-px bg-gradient-to-b from-transparent via-blue-200 to-transparent" />
+        <div className="hidden sm:block w-px bg-transparent " />
 
         <div className="relative flex items-start gap-3 self-center text-sm text-slate-700">
-          <span className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 ring-1 ring-inset ring-blue-200 flex items-center justify-center shrink-0">
+          <span className="w-8 h-8 rounded bg-[#EEF3FB] text-[#1449B0] flex items-center justify-center shrink-0">
             <Info className="w-4 h-4" strokeWidth={1.75} />
           </span>
           <div className="space-y-2.5">
@@ -204,14 +208,14 @@ export const ContactView: React.FC<ContactViewProps> = ({ lang, embedded = false
 
       {/* Confidentiality note — même motif que le formulaire de signalement */}
       <div
-        className="activa-enter flex items-center gap-4 p-5 rounded-[24px] border border-slate-200/90 bg-white shadow-[0_24px_48px_-34px_rgb(15_23_42/0.45)]"
+        className="activa-enter flex items-center gap-4 p-5 rounded bg-white"
         style={{ '--d': '440ms' } as React.CSSProperties}
       >
-        <span className="w-11 h-11 rounded-xl bg-white text-blue-700 ring-1 ring-inset ring-blue-200/70 shadow-sm flex items-center justify-center shrink-0">
+        <span className="w-11 h-11 rounded bg-[#EEF3FB] text-[#1449B0] flex items-center justify-center shrink-0">
           <ShieldCheck className="w-5 h-5" strokeWidth={1.75} />
         </span>
         <div>
-          <div className="font-bold text-base text-blue-900 tracking-tight">{t.sidebar_confidentiality_title}</div>
+          <div className="font-bold text-base text-[#0B2545] ">{t.sidebar_confidentiality_title}</div>
           <p className="text-sm text-slate-600">{t.contact_confidentiality_desc}</p>
         </div>
       </div>

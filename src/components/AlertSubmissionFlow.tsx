@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 import React, { useState, useEffect, useRef } from 'react';
 // === AMÉLIORATION AJOUTÉE (Refactor AlertSubmissionFlow — extraction par
 // étape) === les icônes de chaque étape sont désormais importées par leur
@@ -748,7 +751,7 @@ export const AlertSubmissionFlow: React.FC<AlertSubmissionFlowProps> = ({
         {/* Main content */}
         <div className="activa-enter" style={{ '--d': '120ms' } as React.CSSProperties}>
           {errorMsg && (
-            <div className="activa-enter mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center gap-2">
+            <div className="activa-enter mb-6 p-4 rounded bg-rose-50 border-rose-200 text-rose-800 text-xs font-semibold flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
               <span>{errorMsg}</span>
             </div>
@@ -757,10 +760,10 @@ export const AlertSubmissionFlow: React.FC<AlertSubmissionFlowProps> = ({
           {/* === AMÉLIORATION AJOUTÉE (formulaire — design modernisé) ===
               carte à ombre douce et fine barre de progression en haut,
               qui avance à chaque étape (6 étapes au total). */}
-          <div className="relative overflow-hidden bg-white rounded-[24px] border border-slate-200/90 shadow-[0_30px_60px_-34px_rgb(3_16_48/0.6)] p-6 sm:p-8">
+          <div className="relative overflow-hidden bg-white rounded shadow-[0_30px_60px_-34px_rgb(3_16_48/0.6)] p-6 sm:p-8">
             <div className="absolute inset-x-0 top-0 h-1 bg-slate-100" aria-hidden="true">
               <div
-                className="h-full rounded-r-full bg-gradient-to-r from-blue-600 to-sky-400 transition-[width] duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)]"
+                className="h-full rounded-r bg-[#1449B0] transition-[width] duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)]"
                 style={{ width: `${((submittedAlert ? 6 : currentStep) / 6) * 100}%` }}
               />
             </div>

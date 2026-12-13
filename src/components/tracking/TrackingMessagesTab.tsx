@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor AlertTrackingView — extraction par
  * section) ===
@@ -82,20 +85,20 @@ export const TrackingMessagesTab: React.FC<TrackingMessagesTabProps> = ({
     handleSendMessage(e);
   };
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+    <div className="bg-white rounded shadow-sm p-6">
       <h3 className="text-lg font-bold text-slate-900 mb-4">{t.track_tab_messages}</h3>
 
       <div className="flex flex-col h-[440px]">
-        <div className="mb-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-3 shrink-0">
-          <Lock className="w-4 h-4 text-emerald-700 shrink-0" />
+        <div className="mb-4 p-3.5 rounded bg-[#E8F8EF] flex items-center gap-3 shrink-0">
+          <Lock className="w-4 h-4 text-[#128C5E] shrink-0" />
           <div>
-            <div className="text-xs font-bold text-emerald-900">{t.msg_box_title}</div>
-            <div className="text-[11px] text-emerald-700">{t.msg_box_subtitle}</div>
+            <div className="text-xs font-bold text-[#128C5E]">{t.msg_box_title}</div>
+            <div className="text-[11px] text-[#128C5E]">{t.msg_box_subtitle}</div>
           </div>
           {/* === AMÉLIORATION AJOUTÉE (échanges instantanés) === */}
           {isLive && (
-            <span className="ml-auto inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-800 bg-white/70 border border-emerald-200 rounded-full px-2 py-0.5 shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 motion-safe:animate-pulse" />
+            <span className="ml-auto inline-flex items-center gap-1 text-[10px] font-semibold text-[#128C5E] bg-white/70 rounded px-2 py-0.5 shrink-0">
+              <span className="w-1.5 h-1.5 rounded bg-[#128C5E] motion-safe:animate-pulse" />
               {t.chat_live}
             </span>
           )}
@@ -117,8 +120,8 @@ export const TrackingMessagesTab: React.FC<TrackingMessagesTabProps> = ({
               return (
                 <div key={m.id} className={`flex items-end gap-2 ${isMe ? 'flex-row-reverse' : ''}`}>
                   <span
-                    className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold text-white shrink-0 ${
-                      isMe ? 'bg-blue-600' : 'bg-[#0B2545]'
+                    className={`w-7 h-7 rounded flex items-center justify-center text-[10px] font-bold text-white shrink-0 ${
+                      isMe ? 'bg-[#1449B0]' : 'bg-[#0B2545]'
                     }`}
                   >
                     {isMe ? initials : <ShieldCheck className="w-3.5 h-3.5" />}
@@ -131,10 +134,10 @@ export const TrackingMessagesTab: React.FC<TrackingMessagesTabProps> = ({
                     </div>
 
                     <div
-                      className={`p-3.5 rounded-2xl text-xs whitespace-pre-wrap leading-relaxed border ${
+                      className={`p-3.5 rounded text-xs whitespace-pre-wrap leading-relaxed ${
                         isMe
-                          ? 'bg-blue-50 border-blue-100 text-slate-800 rounded-br-none'
-                          : 'bg-slate-50 border-slate-100 text-slate-800 rounded-bl-none'
+                          ? 'bg-[#EEF3FB] text-slate-800 rounded-br-none'
+                          : 'bg-slate-50 text-slate-800 rounded-bl-none'
                       }`}
                     >
                       {m.content}
@@ -151,11 +154,11 @@ export const TrackingMessagesTab: React.FC<TrackingMessagesTabProps> = ({
         </div>
 
         {/* Message form */}
-        <form onSubmit={onSubmit} className="pt-3 border-t border-slate-100 shrink-0 space-y-1.5">
+        <form onSubmit={onSubmit} className="pt-3 shrink-0 space-y-1.5">
           {/* === AMÉLIORATION AJOUTÉE (documents du déclarant) === document choisi, prêt à envoyer. */}
           {pendingFile && (
-            <div className="flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2">
-              <FileText className="w-4 h-4 text-blue-700 shrink-0" />
+            <div className="flex items-center gap-2 rounded bg-[#EEF3FB] px-3 py-2">
+              <FileText className="w-4 h-4 text-[#1449B0] shrink-0" />
               <span className="min-w-0 flex-1">
                 <span className="block text-xs font-semibold text-slate-800 truncate">{pendingFile.name}</span>
                 <span className="block text-[10px] text-slate-500">{formatSize(pendingFile.size)}</span>
@@ -164,7 +167,7 @@ export const TrackingMessagesTab: React.FC<TrackingMessagesTabProps> = ({
                 type="button"
                 onClick={() => setPendingFile(null)}
                 disabled={sendingFile}
-                className="p-1 rounded-lg text-slate-500 hover:bg-white disabled:opacity-40"
+                className="p-1 rounded text-slate-500 hover:bg-white disabled:opacity-40"
                 aria-label={t.chat_remove_file}
                 title={t.chat_remove_file}
               >
@@ -195,7 +198,7 @@ export const TrackingMessagesTab: React.FC<TrackingMessagesTabProps> = ({
                 onTyping?.(e.target.value);
               }}
               placeholder={t.msg_placeholder}
-              className="flex-1 px-3 py-2.5 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              className="flex-1 px-3 py-2.5 text-xs border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none"
             />
             <button
               type="button"
@@ -205,7 +208,7 @@ export const TrackingMessagesTab: React.FC<TrackingMessagesTabProps> = ({
               // sinon, onglet « Pièces jointes » comme avant.
               onClick={() => (onSendFile ? fileInputRef.current?.click() : setActiveTrackTab('documents'))}
               disabled={sendingFile}
-              className="p-2.5 rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50 transition shrink-0 disabled:opacity-40"
+              className="p-2.5 rounded text-slate-500 hover:bg-slate-50 transition shrink-0 disabled:opacity-40"
               title={onSendFile ? t.chat_attach : t.track_message_input_helper}
               aria-label={onSendFile ? t.chat_attach : t.track_message_input_helper}
             >
@@ -215,7 +218,7 @@ export const TrackingMessagesTab: React.FC<TrackingMessagesTabProps> = ({
               type="submit"
               id="btn-tracking-send"
               disabled={sendingFile || (!replyContent.trim() && !pendingFile)}
-              className="w-10 h-10 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white flex items-center justify-center shrink-0 transition"
+              className="w-10 h-10 rounded bg-[#1449B0] hover:bg-[#1449B0] disabled:opacity-40 text-white flex items-center justify-center shrink-0 transition"
               title={t.btn_send_msg}
             >
               {sendingFile ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}

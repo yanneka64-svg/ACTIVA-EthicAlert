@@ -31,10 +31,10 @@ export const PublicNavLinks: React.FC<PublicNavLinksProps> = ({
       <button
         id="nav-btn-home"
         onClick={() => setCurrentTab('home')}
-        className={`order-1 px-3 py-2 text-xs xl:text-sm whitespace-nowrap font-semibold transition border-b-2 ${
+        className={`order-1 px-3 py-2 text-xs xl:text-sm whitespace-nowrap font-semibold transition ${
           currentTab === 'home' || currentTab === 'new_alert' || currentTab === 'track'
-            ? 'border-[#1449B0] text-[#1449B0]'
-            : 'border-transparent text-slate-600 hover:text-[#1449B0]'
+            ? ' text-[#1449B0]'
+            : ' text-slate-600 hover:text-[#1449B0]'
         }`}
       >
         {t.nav_public_home}
@@ -52,10 +52,10 @@ export const PublicNavLinks: React.FC<PublicNavLinksProps> = ({
       <button
         id="nav-btn-faq"
         onClick={() => setCurrentTab('faq')}
-        className={`order-4 px-3 py-2 text-xs xl:text-sm whitespace-nowrap font-semibold transition border-b-2 ${
+        className={`order-4 px-3 py-2 text-xs xl:text-sm whitespace-nowrap font-semibold transition ${
           currentTab === 'faq'
-            ? 'border-[#1449B0] text-[#1449B0]'
-            : 'border-transparent text-slate-600 hover:text-[#1449B0]'
+            ? ' text-[#1449B0]'
+            : ' text-slate-600 hover:text-[#1449B0]'
         }`}
       >
         {t.nav_public_faq}
@@ -68,10 +68,10 @@ export const PublicNavLinks: React.FC<PublicNavLinksProps> = ({
         hidden
         id="nav-btn-helpline"
         onClick={() => setCurrentTab('helpline')}
-        className={`order-2 px-3 py-2 text-xs xl:text-sm whitespace-nowrap font-semibold transition border-b-2 ${
+        className={`order-2 px-3 py-2 text-xs xl:text-sm whitespace-nowrap font-semibold transition ${
           currentTab === 'helpline'
-            ? 'border-[#1449B0] text-[#1449B0]'
-            : 'border-transparent text-slate-600 hover:text-[#1449B0]'
+            ? ' text-[#1449B0]'
+            : ' text-slate-600 hover:text-[#1449B0]'
         }`}
       >
         {t.helpline_nav}
@@ -84,10 +84,10 @@ export const PublicNavLinks: React.FC<PublicNavLinksProps> = ({
       <button
         id="nav-btn-contact"
         onClick={() => setCurrentTab('contact')}
-        className={`order-3 px-3 py-2 text-xs xl:text-sm whitespace-nowrap font-semibold transition border-b-2 ${
+        className={`order-3 px-3 py-2 text-xs xl:text-sm whitespace-nowrap font-semibold transition ${
           currentTab === 'contact' || currentTab === 'helpline'
-            ? 'border-[#1449B0] text-[#1449B0]'
-            : 'border-transparent text-slate-600 hover:text-[#1449B0]'
+            ? ' text-[#1449B0]'
+            : ' text-slate-600 hover:text-[#1449B0]'
         }`}
       >
         {t.nav_public_contact}

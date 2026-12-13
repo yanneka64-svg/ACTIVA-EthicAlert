@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor AlertTrackingView — extraction par
  * section) ===
@@ -42,7 +45,7 @@ export const TrackingSidebar: React.FC<TrackingSidebarProps> = ({
     // en dégradé avec repère latéral, icônes au trait fin dans une tuile,
     // léger décalage au survol ; encart d'aide avec lien animé.
     <aside className="space-y-4">
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgb(15_23_42/0.04),0_18px_40px_-20px_rgb(15_23_42/0.18)] p-2.5">
+      <div className="bg-white rounded shadow-[0_1px_2px_rgb(15_23_42/0.04),0_18px_40px_-20px_rgb(15_23_42/0.18)] p-2.5">
         <nav className="space-y-1">
           {sidebarItems.map((item) => {
             const Icon = item.icon;
@@ -51,21 +54,21 @@ export const TrackingSidebar: React.FC<TrackingSidebarProps> = ({
               <button
                 key={item.key}
                 onClick={() => setActiveTrackTab(item.key)}
-                className={`group relative w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 ${
+                className={`group relative w-full flex items-center gap-2.5 px-2.5 py-2 rounded text-xs font-semibold transition-all duration-300 ${
                   active
-                    ? 'bg-gradient-to-r from-blue-50 to-blue-50/30 text-blue-700 ring-1 ring-blue-100'
+                    ? 'bg-[#EEF3FB] text-[#1449B0] ring-[#EEF3FB]'
                     : 'text-slate-600 hover:bg-slate-50 hover:translate-x-0.5'
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className={`absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-gradient-to-b from-blue-500 to-sky-400 transition-opacity duration-300 ${active ? 'opacity-100' : 'opacity-0'}`}
+                  className={`absolute left-0 top-2 bottom-2 w-[3px] rounded-r bg-[#1449B0] transition-opacity duration-300 ${active ? 'opacity-100' : 'opacity-0'}`}
                 />
                 <span
-                  className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300 ${
+                  className={`w-8 h-8 rounded flex items-center justify-center shrink-0 transition-all duration-300 ${
                     active
-                      ? 'bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-md shadow-blue-600/30'
-                      : 'bg-slate-50 text-slate-500 ring-1 ring-inset ring-slate-200 group-hover:text-blue-600 group-hover:ring-blue-200'
+                      ? 'bg-[#1449B0] text-white shadow-md shadow-[#1449B0]/30'
+                      : 'bg-slate-50 text-slate-500 group-hover:text-[#1449B0] group-hover:ring-[#EEF3FB]'
                   }`}
                 >
                   <Icon className="w-4 h-4" strokeWidth={1.75} />
@@ -73,8 +76,8 @@ export const TrackingSidebar: React.FC<TrackingSidebarProps> = ({
                 <span className="flex-1 text-left">{item.label}</span>
                 {item.count > 0 && (
                   <span
-                    className={`min-w-[20px] h-5 px-1.5 rounded-full text-[10px] font-bold flex items-center justify-center tabular-nums ${
-                      active ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'
+                    className={`min-w-[20px] h-5 px-1.5 rounded text-[10px] font-bold flex items-center justify-center tabular-nums ${
+                      active ? 'bg-[#1449B0] text-white' : 'bg-slate-100 text-slate-600'
                     }`}
                   >
                     {item.count}
@@ -87,12 +90,12 @@ export const TrackingSidebar: React.FC<TrackingSidebarProps> = ({
       </div>
 
       {onGoToContact && (
-        <div className="bg-gradient-to-br from-blue-50 to-sky-50/60 rounded-2xl border border-blue-100 p-4">
+        <div className="bg-[#EEF3FB] rounded p-4">
           <div className="text-xs font-bold text-slate-800">{t.sidebar_help_title}</div>
           <button
             type="button"
             onClick={onGoToContact}
-            className="group inline-flex items-center gap-1 text-xs text-blue-700 font-semibold mt-1.5 hover:text-blue-800"
+            className="group inline-flex items-center gap-1 text-xs text-[#1449B0] font-semibold mt-1.5 hover:text-[#1449B0]"
           >
             {t.footer_contact}
             <ChevronRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2} />

@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor Navbar — extraction par section) ===
  *
@@ -69,8 +72,8 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
         onClick={() => (isStaffContext ? setShowUserDropdown(!showUserDropdown) : setCurrentTab('login'))}
         className={
           isStaffContext
-            ? 'flex items-center gap-2 pl-1 pr-2 py-1 rounded-full hover:bg-slate-100 border border-transparent hover:border-slate-200 transition'
-            : 'flex items-center gap-1.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-slate-100 transition'
+            ? 'flex items-center gap-2 pl-1 pr-2 py-1 rounded hover:bg-slate-100 transition'
+            : 'flex items-center gap-1.5 px-3 py-2 rounded text-slate-700 hover:bg-slate-100 transition'
         }
       >
         {isStaffContext ? (
@@ -80,7 +83,7 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
                 axe-core : texte blanc en gras sur bg-amber-500 ne
                 passe pas le seuil WCAG AA (2.13:1, minimum 4.5:1) —
                 bg-amber-700 y remédie. */}
-            <span className="w-8 h-8 rounded-full bg-amber-700 flex items-center justify-center text-white font-bold text-[11px] shrink-0">
+            <span className="w-8 h-8 rounded bg-amber-700 flex items-center justify-center text-white font-bold text-[11px] shrink-0">
               {initials}
             </span>
             <span className="hidden sm:block text-left leading-tight">
@@ -89,7 +92,7 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
             </span>
           </>
         ) : (
-          <span className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 shrink-0">
+          <span className="w-8 h-8 rounded bg-slate-100 flex items-center justify-center text-slate-500 shrink-0">
             <User className="w-4 h-4" />
           </span>
         )}
@@ -106,7 +109,7 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
 
       {showUserDropdown && (
         <div
-          className="absolute right-0 mt-1 w-72 bg-white text-slate-800 rounded-xl shadow-2xl border border-slate-200 py-1.5 z-50 text-xs"
+          className="absolute right-0 mt-1 w-72 bg-white text-slate-800 rounded shadow-2xl py-1.5 z-50 text-xs"
           onClick={() => setShowUserDropdown(false)}
         >
           {/* === AMÉLIORATION AJOUTÉE (Repère visuel — Menu Profil) ===
@@ -124,7 +127,7 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
               même écran déjà accessible depuis la barre latérale
               (StaffPortalLayout.tsx), aucune fonctionnalité perdue. */}
           {isStaffUser && (
-            <div className="px-3 py-2.5 border-b border-slate-100">
+            <div className="px-3 py-2.5 border-slate-100">
               <p className="font-bold text-slate-900">{activeUser.name}</p>
               <p className="text-[11px] text-slate-500">{activeUser.roleTitle}</p>
               <p className="text-[11px] text-slate-400 truncate">{activeUser.email}</p>
@@ -132,7 +135,7 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
           )}
           <button
             onClick={() => setCurrentTab('faq')}
-            className="w-full flex items-center gap-2 text-left px-3 py-2 hover:bg-slate-50 text-slate-700 font-medium border-b border-slate-100"
+            className="w-full flex items-center gap-2 text-left px-3 py-2 hover:bg-slate-50 text-slate-700 font-medium border-slate-100"
           >
             <HelpCircle className="w-3.5 h-3.5 text-slate-400" /> {t.profile_menu_help}
           </button>
@@ -147,7 +150,7 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
           {isStaffUser && computeAvailableSpaces(activeUser).length >= 2 && (
             <button
               onClick={() => setCurrentTab('space_home')}
-              className="w-full flex items-center gap-2 text-left px-3 py-2 hover:bg-slate-50 text-slate-700 font-medium border-b border-slate-100"
+              className="w-full flex items-center gap-2 text-left px-3 py-2 hover:bg-slate-50 text-slate-700 font-medium border-slate-100"
             >
               <ArrowLeftRight className="w-3.5 h-3.5 text-slate-400" /> {t.profile_menu_change_space}
             </button>
@@ -158,7 +161,7 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
             <button
               id="btn-open-mfa"
               onClick={() => setShowMfa(true)}
-              className="w-full flex items-center gap-2 text-left px-3 py-2 hover:bg-slate-50 text-slate-700 font-medium border-b border-slate-100"
+              className="w-full flex items-center gap-2 text-left px-3 py-2 hover:bg-slate-50 text-slate-700 font-medium border-slate-100"
             >
               <KeyRound className="w-3.5 h-3.5 text-slate-400" /> {t.mfa_title}
             </button>
@@ -179,7 +182,7 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
           {isStaffUser && isStaffSessionActive && (
             <button
               onClick={onLogout}
-              className="w-full flex items-center gap-2 text-left px-3 py-2 hover:bg-rose-50 text-rose-700 font-medium border-t border-slate-100"
+              className="w-full flex items-center gap-2 text-left px-3 py-2 hover:bg-rose-50 text-rose-700 font-medium border-slate-100"
             >
               <LogOut className="w-3.5 h-3.5" /> {t.nav_logout}
             </button>

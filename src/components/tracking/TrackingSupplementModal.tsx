@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor AlertTrackingView — extraction par
  * section) ===
@@ -70,20 +73,20 @@ export const TrackingSupplementModal: React.FC<TrackingSupplementModalProps> = (
         aria-labelledby="tracking-supplement-title"
         aria-describedby="tracking-supplement-desc"
         onKeyDown={handleKeyDown}
-        className="relative bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-lg w-full p-6 space-y-4"
+        className="relative bg-white rounded shadow-2xl max-w-lg w-full p-6 space-y-4"
       >
         <button
           type="button"
           onClick={() => setShowSupplementModal(false)}
           aria-label={t.btn_cancel}
           title={t.btn_cancel}
-          className="absolute right-4 top-4 p-1 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700"
+          className="absolute right-4 top-4 p-1 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-700"
         >
           <X className="w-4 h-4" />
         </button>
 
-        <div className="text-center pb-3 border-b border-slate-100 space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center mx-auto">
+        <div className="text-center pb-3 space-y-2">
+          <div className="w-12 h-12 rounded bg-[#EEF3FB] text-[#1449B0] flex items-center justify-center mx-auto">
             <FileText className="w-6 h-6" />
           </div>
           <h3 id="tracking-supplement-title" className="text-base font-bold text-slate-900">{t.track_supplement_title}</h3>
@@ -102,21 +105,21 @@ export const TrackingSupplementModal: React.FC<TrackingSupplementModalProps> = (
             value={supplementText}
             onChange={(e) => setSupplementText(e.target.value)}
             placeholder={t.track_supplement_placeholder}
-            className="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            className="w-full px-3 py-2 text-xs border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none"
           />
           <div className="text-right text-[10px] text-slate-400 mt-0.5">{supplementText.length} / 2000</div>
         </div>
 
-        <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 text-[11px] text-blue-900 flex items-start gap-2.5">
-          <Info className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+        <div className="p-3 rounded bg-[#EEF3FB] text-[11px] text-[#0B2545] flex items-start gap-2.5">
+          <Info className="w-4 h-4 text-[#1449B0] shrink-0 mt-0.5" />
           <p>{t.track_supplement_warning}</p>
         </div>
 
-        <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+        <div className="flex justify-end gap-2 pt-3 border-slate-100">
           <button
             type="button"
             onClick={() => setShowSupplementModal(false)}
-            className="px-3 py-1.5 text-xs text-slate-600 rounded-lg hover:bg-slate-100"
+            className="px-3 py-1.5 text-xs text-slate-600 rounded hover:bg-slate-100"
           >
             {t.btn_cancel}
           </button>
@@ -124,7 +127,7 @@ export const TrackingSupplementModal: React.FC<TrackingSupplementModalProps> = (
             type="button"
             onClick={handleAddSupplement}
             disabled={!supplementText.trim()}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#0B2545] hover:bg-[#134074] disabled:opacity-40 text-white text-xs font-bold"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded bg-[#0B2545] hover:bg-[#0B2545] disabled:opacity-40 text-white text-xs font-bold"
           >
             <Send className="w-3.5 h-3.5" />
             {t.track_supplement_submit}

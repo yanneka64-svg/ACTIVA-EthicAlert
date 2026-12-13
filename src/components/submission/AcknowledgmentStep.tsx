@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor AlertSubmissionFlow — extraction par
  * étape) ===
@@ -38,41 +41,41 @@ export const AcknowledgmentStep: React.FC<AcknowledgmentStepProps> = ({
   return (
     <div className="space-y-8 text-center animate-fadeIn">
       <div>
-        <div className="w-16 h-16 bg-emerald-50 border-2 border-emerald-200 rounded-full flex items-center justify-center mx-auto mb-4">
-          <CheckCircle2 className="w-9 h-9 text-emerald-600" />
+        <div className="w-16 h-16 bg-[#E8F8EF] rounded flex items-center justify-center mx-auto mb-4">
+          <CheckCircle2 className="w-9 h-9 text-[#128C5E]" />
         </div>
-        <h2 className="text-2xl font-bold text-slate-900 tracking-tight">{t.ack_success_title}</h2>
+        <h2 className="text-2xl font-bold text-slate-900 ">{t.ack_success_title}</h2>
         <p className="text-sm text-slate-600 mt-2 max-w-xl mx-auto">{t.ack_success_desc}</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto text-left">
-        <div className="p-4 rounded-xl border border-slate-200 bg-slate-50">
-          <div className="text-[11px] uppercase font-bold text-slate-500 mb-1">{t.ack_tracking_num}</div>
+        <div className="p-4 rounded bg-slate-50">
+          <div className="text-[11px] font-bold text-slate-500 mb-1">{t.ack_tracking_num}</div>
           <div className="flex items-center justify-between gap-2">
-            <span className="text-lg font-mono font-extrabold text-[#0B2545] select-all truncate">
+            <span className="text-lg tabular-nums font-extrabold text-[#0B2545] select-all truncate">
               {submittedAlert.trackingNumber}
             </span>
             <button
               type="button"
               id="btn-copy-tracking"
               onClick={() => copyToClipboard(submittedAlert.trackingNumber)}
-              className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-500 shrink-0"
+              className="p-1.5 rounded hover:bg-slate-200 text-slate-500 shrink-0"
             >
               <Copy className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
-        <div className="p-4 rounded-xl border border-slate-200 bg-slate-50">
-          <div className="text-[11px] uppercase font-bold text-slate-500 mb-1">{t.ack_password_label}</div>
+        <div className="p-4 rounded bg-slate-50">
+          <div className="text-[11px] font-bold text-slate-500 mb-1">{t.ack_password_label}</div>
           <div className="flex items-center justify-between gap-2">
-            <span className="text-lg font-mono font-extrabold text-[#0B2545] select-all truncate">
+            <span className="text-lg tabular-nums font-extrabold text-[#0B2545] select-all truncate">
               {password}
             </span>
             <button
               type="button"
               id="btn-copy-password"
               onClick={() => copyToClipboard(password)}
-              className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-500 shrink-0"
+              className="p-1.5 rounded hover:bg-slate-200 text-slate-500 shrink-0"
             >
               <Copy className="w-3.5 h-3.5" />
             </button>
@@ -80,11 +83,11 @@ export const AcknowledgmentStep: React.FC<AcknowledgmentStepProps> = ({
         </div>
       </div>
       {copiedTracking && (
-        <p className="text-xs text-emerald-600 font-semibold -mt-4">{t.btn_copy_password} ✓</p>
+        <p className="text-xs text-[#128C5E] font-semibold -mt-4">{t.btn_copy_password} ✓</p>
       )}
 
-      <div className="max-w-xl mx-auto p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 flex items-start gap-3 text-left">
-        <Lock className="w-5 h-5 text-blue-700 shrink-0 mt-0.5" />
+      <div className="max-w-xl mx-auto p-4 rounded bg-[#EEF3FB] text-xs text-[#0B2545] flex items-start gap-3 text-left">
+        <Lock className="w-5 h-5 text-[#1449B0] shrink-0 mt-0.5" />
         <p>{t.ack_credentials_note}</p>
       </div>
 
@@ -92,7 +95,7 @@ export const AcknowledgmentStep: React.FC<AcknowledgmentStepProps> = ({
         <h3 className="text-sm font-bold text-slate-900 mb-3">{t.ack_next_heading}</h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="flex items-start gap-3">
-            <span className="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <span className="w-9 h-9 rounded bg-[#EEF3FB] text-[#1449B0] flex items-center justify-center shrink-0">
               <Search className="w-4 h-4" />
             </span>
             <div>
@@ -101,7 +104,7 @@ export const AcknowledgmentStep: React.FC<AcknowledgmentStepProps> = ({
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <span className="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <span className="w-9 h-9 rounded bg-[#EEF3FB] text-[#1449B0] flex items-center justify-center shrink-0">
               <Lock className="w-4 h-4" />
             </span>
             <div>
@@ -110,7 +113,7 @@ export const AcknowledgmentStep: React.FC<AcknowledgmentStepProps> = ({
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <span className="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <span className="w-9 h-9 rounded bg-[#EEF3FB] text-[#1449B0] flex items-center justify-center shrink-0">
               <Clock className="w-4 h-4" />
             </span>
             <div>
@@ -121,7 +124,7 @@ export const AcknowledgmentStep: React.FC<AcknowledgmentStepProps> = ({
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-100">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-slate-100">
         <button
           type="button"
           id="btn-print-receipt"

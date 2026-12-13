@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor Navbar — extraction par section) ===
  *
@@ -53,7 +56,7 @@ export const NavbarBrand: React.FC<NavbarBrandProps> = ({
           <>
             <div className="hidden" />
             <div className="sr-only">
-              <h1 className="text-[15px] font-extrabold tracking-tight text-[#0B2545] group-hover:text-[#1449B0] transition">
+              <h1 className="text-[15px] font-extrabold text-[#0B2545] group-hover:text-[#1449B0] transition">
                 {t.app_title}
               </h1>
               <p className="text-[11px] text-slate-500 max-w-[260px] truncate">
@@ -70,7 +73,7 @@ export const NavbarBrand: React.FC<NavbarBrandProps> = ({
               e.stopPropagation();
               setShowMobileNavMenu(!showMobileNavMenu);
             }}
-            className="lg:hidden p-1.5 -ml-1.5 rounded-lg text-slate-500 hover:bg-slate-100"
+            className="lg:hidden p-1.5 -ml-1.5 rounded text-slate-500 hover:bg-slate-100"
           >
             <ChevronDown className={`w-4 h-4 transition-transform ${showMobileNavMenu ? 'rotate-180' : ''}`} />
           </button>
@@ -78,7 +81,7 @@ export const NavbarBrand: React.FC<NavbarBrandProps> = ({
       </div>
 
       {!isStaffContext && showMobileNavMenu && (
-        <div className="lg:hidden absolute left-0 top-full mt-1 w-48 bg-white text-slate-900 rounded-lg shadow-xl border border-slate-200 py-1 z-50 text-xs flex flex-col">
+        <div className="lg:hidden absolute left-0 top-full mt-1 w-48 bg-white text-slate-900 rounded shadow-xl py-1 z-50 text-xs flex flex-col">
           <button
             onClick={() => { setCurrentTab('home'); setShowMobileNavMenu(false); }}
             className={`order-1 w-full text-left px-3 py-2 hover:bg-slate-50 font-semibold ${currentTab === 'home' || currentTab === 'new_alert' || currentTab === 'track' ? 'text-[#1449B0]' : 'text-slate-700'}`}

@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor AlertTrackingView — extraction par
  * section) ===
@@ -47,7 +50,7 @@ export const TrackingDocumentsTab: React.FC<TrackingDocumentsTabProps> = ({
   uploadDisabledNote,
 }) => {
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+    <div className="bg-white rounded shadow-sm p-6">
       <h3 className="text-lg font-bold text-slate-900">{t.track_tab_documents}</h3>
       <p className="text-xs text-slate-500 mb-4">{t.track_docs_subtitle}</p>
 
@@ -56,7 +59,7 @@ export const TrackingDocumentsTab: React.FC<TrackingDocumentsTabProps> = ({
           son espace de suivi (glisser-déposer ou sélection), pas
           seulement au moment du dépôt initial. */}
       {uploadDisabledNote ? (
-        <div className="rounded-xl border border-blue-100 bg-blue-50/60 p-4 text-xs text-blue-900">{uploadDisabledNote}</div>
+        <div className="rounded bg-[#EEF3FB]/60 p-4 text-xs text-[#0B2545]">{uploadDisabledNote}</div>
       ) : (
       <div
         onDragOver={(e) => {
@@ -65,8 +68,8 @@ export const TrackingDocumentsTab: React.FC<TrackingDocumentsTabProps> = ({
         }}
         onDragLeave={() => setIsDocDragging(false)}
         onDrop={handleDocDrop}
-        className={`border-2 border-dashed rounded-xl p-6 text-center transition ${
-          isDocDragging ? 'border-blue-500 bg-blue-50/40' : 'border-slate-300 bg-slate-50/50 hover:border-blue-400'
+        className={`border-2 border-dashed rounded p-6 text-center transition ${
+          isDocDragging ? 'border-[#1449B0] bg-[#EEF3FB]/40' : 'border-slate-300 bg-slate-50/50 hover:border-[#1449B0]'
         }`}
       >
         <Upload className="w-7 h-7 text-slate-400 mx-auto mb-2" />
@@ -78,19 +81,19 @@ export const TrackingDocumentsTab: React.FC<TrackingDocumentsTabProps> = ({
           id="track-doc-file-input"
           multiple
           onChange={handleDocFileChange}
-          className="mt-3 block mx-auto text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer"
+          className="mt-3 block mx-auto text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-[#1449B0] file:text-white hover:file:bg-[#1449B0] cursor-pointer"
         />
       </div>
       )}
 
       <div className="space-y-1.5 mt-4">
         {activeAlert.evidences.length === 0 ? (
-          <span className="text-slate-400 italic text-[11px]">{t.track_no_evidence}</span>
+          <span className="text-slate-400 text-[11px]">{t.track_no_evidence}</span>
         ) : (
           activeAlert.evidences.map((ev) => (
-            <div key={ev.id} className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-[11px]">
+            <div key={ev.id} className="p-3 rounded bg-slate-50 flex items-center justify-between gap-2 text-[11px]">
               <span className="font-medium text-slate-700 truncate flex items-center gap-2 min-w-0">
-                <FileText className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                <FileText className="w-3.5 h-3.5 text-[#1449B0] shrink-0" />
                 <span className="truncate">{ev.name}</span>
               </span>
               <span className="text-slate-400 shrink-0 hidden sm:inline">
@@ -108,7 +111,7 @@ export const TrackingDocumentsTab: React.FC<TrackingDocumentsTabProps> = ({
                 </button>
                 {openFileMenuId === ev.id && (
                   <div
-                    className="absolute right-0 mt-1 w-36 bg-white rounded-lg shadow-lg border border-slate-200 py-1 z-20 text-xs"
+                    className="absolute right-0 mt-1 w-36 bg-white rounded shadow-lg py-1 z-20 text-xs"
                     onMouseLeave={() => setOpenFileMenuId(null)}
                   >
                     <button
@@ -134,7 +137,7 @@ export const TrackingDocumentsTab: React.FC<TrackingDocumentsTabProps> = ({
         )}
       </div>
 
-      <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 flex items-start gap-2.5 mt-4">
+      <div className="p-3 rounded bg-amber-50 border-amber-200 text-[11px] text-amber-900 flex items-start gap-2.5 mt-4">
         <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
         <p>{t.track_docs_metadata_warning}</p>
       </div>

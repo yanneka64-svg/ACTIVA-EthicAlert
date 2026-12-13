@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor AlertSubmissionFlow — extraction par
  * étape) ===
@@ -68,27 +71,27 @@ export const Step5Review: React.FC<Step5ReviewProps> = ({
   isSubmitting,
   setCurrentStep,
 }) => {
-  const notProvided = <span className="text-slate-400 italic">{t.review_not_provided}</span>;
+  const notProvided = <span className="text-slate-400 ">{t.review_not_provided}</span>;
 
   return (
     <div className="space-y-6 animate-fadeIn">
       <div>
-        <span className="text-xs font-bold text-blue-700 uppercase tracking-wide">{t.wizard_step_of.replace('{n}', '5')}</span>
+        <span className="text-xs font-bold text-[#1449B0] ">{t.wizard_step_of.replace('{n}', '5')}</span>
         <h2 className="text-2xl font-bold text-slate-900 mt-1">{t.wizard_step5_title}</h2>
         <p className="text-sm text-slate-600 mt-1">{t.wizard_step5_hint}</p>
       </div>
 
       {/* Type de signalement */}
-      <div className="rounded-xl border border-slate-200 overflow-hidden">
-        <div className="flex items-center justify-between px-4 py-3 bg-slate-50 border-b border-slate-200">
+      <div className="rounded overflow-hidden">
+        <div className="flex items-center justify-between px-4 py-3 bg-slate-50 border-slate-200">
           <span className="flex items-center gap-2 text-xs font-bold text-slate-800">
-            <Briefcase className="w-4 h-4 text-blue-600" />
+            <Briefcase className="w-4 h-4 text-[#1449B0]" />
             {t.wizard_step1_title}
           </span>
           <button
             type="button"
             onClick={() => setCurrentStep(1)}
-            className="flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline"
+            className="flex items-center gap-1 text-xs font-semibold text-[#1449B0] hover:underline"
           >
             <Pencil className="w-3 h-3" />
             {t.btn_modify}
@@ -101,16 +104,16 @@ export const Step5Review: React.FC<Step5ReviewProps> = ({
       </div>
 
       {/* Informations sur le lanceur d'alerte */}
-      <div className="rounded-xl border border-slate-200 overflow-hidden">
-        <div className="flex items-center justify-between px-4 py-3 bg-slate-50 border-b border-slate-200">
+      <div className="rounded overflow-hidden">
+        <div className="flex items-center justify-between px-4 py-3 bg-slate-50 border-slate-200">
           <span className="flex items-center gap-2 text-xs font-bold text-slate-800">
-            <User className="w-4 h-4 text-blue-600" />
+            <User className="w-4 h-4 text-[#1449B0]" />
             {t.wizard_step2_title}
           </span>
           <button
             type="button"
             onClick={() => setCurrentStep(2)}
-            className="flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline"
+            className="flex items-center gap-1 text-xs font-semibold text-[#1449B0] hover:underline"
           >
             <Pencil className="w-3 h-3" />
             {t.btn_modify}
@@ -155,16 +158,16 @@ export const Step5Review: React.FC<Step5ReviewProps> = ({
       </div>
 
       {/* Informations sur l'incident */}
-      <div className="rounded-xl border border-slate-200 overflow-hidden">
-        <div className="flex items-center justify-between px-4 py-3 bg-slate-50 border-b border-slate-200">
+      <div className="rounded overflow-hidden">
+        <div className="flex items-center justify-between px-4 py-3 bg-slate-50 border-slate-200">
           <span className="flex items-center gap-2 text-xs font-bold text-slate-800">
-            <AlertTriangle className="w-4 h-4 text-blue-600" />
+            <AlertTriangle className="w-4 h-4 text-[#1449B0]" />
             {t.wizard_step3_title}
           </span>
           <button
             type="button"
             onClick={() => setCurrentStep(3)}
-            className="flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline"
+            className="flex items-center gap-1 text-xs font-semibold text-[#1449B0] hover:underline"
           >
             <Pencil className="w-3 h-3" />
             {t.btn_modify}
@@ -205,17 +208,17 @@ export const Step5Review: React.FC<Step5ReviewProps> = ({
               {detailedDescription || notProvided}
             </div>
           </div>
-          <div className="sm:col-span-2 pt-2 border-t border-slate-100 flex items-center justify-between">
+          <div className="sm:col-span-2 pt-2 flex items-center justify-between">
             <span className="text-slate-500">{t.sub_auto_classification}</span>
             <span
-              className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${
+              className={`inline-block px-2.5 py-0.5 rounded text-[11px] font-extrabold ${
                 liveRisk.nocaThreshold === 'NOCA 4'
-                  ? 'bg-rose-100 text-rose-800 border border-rose-300'
+                  ? 'bg-rose-100 text-rose-800 border-rose-300'
                   : liveRisk.nocaThreshold === 'NOCA 3'
-                  ? 'bg-orange-100 text-orange-800 border border-orange-300'
+                  ? 'bg-orange-100 text-orange-800 border-orange-300'
                   : liveRisk.nocaThreshold === 'NOCA 2'
-                  ? 'bg-amber-100 text-amber-800 border border-amber-300'
-                  : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                  ? 'bg-amber-100 text-amber-800 border-amber-300'
+                  : 'bg-[#E8F8EF] text-[#128C5E] border-[#E8F8EF]'
               }`}
             >
               {liveRisk.nocaThreshold} - {liveRisk.priority.toUpperCase()}
@@ -225,16 +228,16 @@ export const Step5Review: React.FC<Step5ReviewProps> = ({
       </div>
 
       {/* Pièces jointes */}
-      <div className="rounded-xl border border-slate-200 overflow-hidden">
-        <div className="flex items-center justify-between px-4 py-3 bg-slate-50 border-b border-slate-200">
+      <div className="rounded overflow-hidden">
+        <div className="flex items-center justify-between px-4 py-3 bg-slate-50 border-slate-200">
           <span className="flex items-center gap-2 text-xs font-bold text-slate-800">
-            <Paperclip className="w-4 h-4 text-blue-600" />
+            <Paperclip className="w-4 h-4 text-[#1449B0]" />
             {t.wizard_step4_title_optional}
           </span>
           <button
             type="button"
             onClick={() => setCurrentStep(4)}
-            className="flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline"
+            className="flex items-center gap-1 text-xs font-semibold text-[#1449B0] hover:underline"
           >
             <Pencil className="w-3 h-3" />
             {t.btn_modify}
@@ -242,11 +245,11 @@ export const Step5Review: React.FC<Step5ReviewProps> = ({
         </div>
         <div className="p-4 text-xs">
           {evidences.length === 0 ? (
-            <span className="text-slate-400 italic">{t.evidence_no_files}</span>
+            <span className="text-slate-400 ">{t.evidence_no_files}</span>
           ) : (
             <div className="flex flex-wrap gap-2">
               {evidences.map((f) => (
-                <span key={f.id} className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">
+                <span key={f.id} className="px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-medium">
                   {f.name} ({Math.round(f.size / 1024)} Ko)
                 </span>
               ))}
@@ -255,8 +258,8 @@ export const Step5Review: React.FC<Step5ReviewProps> = ({
         </div>
       </div>
 
-      <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 flex items-start gap-3">
-        <Info className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
+      <div className="p-4 rounded bg-[#EEF3FB] text-xs text-[#0B2545] flex items-start gap-3">
+        <Info className="w-4 h-4 text-[#1449B0] shrink-0 mt-0.5" />
         <span>{t.review_submit_note}</span>
       </div>
 
@@ -276,7 +279,7 @@ export const Step5Review: React.FC<Step5ReviewProps> = ({
           type="submit"
           id="btn-submit-final"
           disabled={isSubmitting}
-          className="flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs font-bold shadow-lg shadow-emerald-600/20 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+          className="flex items-center gap-2 px-6 py-3 rounded bg-[#128C5E] hover:bg-[#128C5E] disabled:opacity-60 text-white text-xs font-bold shadow-lg shadow-[#128C5E]/20 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#128C5E] focus-visible:ring-offset-2"
         >
           <CheckCircle2 className="w-4 h-4" />
           <span>{isSubmitting ? t.sub_submitting : t.btn_send_report}</span>

@@ -1,3 +1,7 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === surtitres masqués (attribut `hidden`).
 import React from 'react';
 import {
   ShieldCheck,
@@ -92,7 +96,7 @@ interface HowItWorksCardProps {
   textLang?: string;
 }
 
-function HowItWorksCard({ idx, Icon, title, desc, toneClass, category, backTitle, backDesc, backButtonLabel, stepLabel = `Étape ${idx + 1} · ${category}`, toneSolidClass = 'bg-gradient-to-br from-blue-500 to-blue-700', flipHint, toneTextClass = 'text-blue-600', toneChipClass = 'bg-blue-50 text-blue-700', textLang }: HowItWorksCardProps) {
+function HowItWorksCard({ idx, Icon, title, desc, toneClass, category, backTitle, backDesc, backButtonLabel, stepLabel = `Étape ${idx + 1} · ${category}`, toneSolidClass = 'bg-[#1449B0] ', flipHint, toneTextClass = 'text-[#1449B0]', toneChipClass = 'bg-[#EEF3FB] text-[#1449B0]', textLang }: HowItWorksCardProps) {
   const [flipped, setFlipped] = React.useState(false);
 
   return (
@@ -120,18 +124,23 @@ function HowItWorksCard({ idx, Icon, title, desc, toneClass, category, backTitle
             filigrane et le pictogramme sur tuile blanche, puis l'étiquette
             « Étape n · catégorie », le titre, le texte et « En savoir plus »
             aligné en bas. Retournement au clic inchangé. */}
-        <div className="[grid-area:1/1] h-full [backface-visibility:hidden] bg-white rounded-2xl overflow-hidden border border-slate-200/70 shadow-[0_1px_2px_rgb(15_23_42/0.04),0_14px_34px_-22px_rgb(15_23_42/0.4)] flex flex-col transition-all duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] hover:-translate-y-1.5 hover:shadow-[0_2px_4px_rgb(15_23_42/0.04),0_26px_50px_-18px_rgb(15_23_42/0.35)]">
-          <div className={`relative h-[104px] p-5 ${toneSolidClass}`}>
-            <span aria-hidden="true" className="absolute right-4 -top-2 text-[96px] font-extrabold leading-none tracking-[-0.05em] text-white/20 tabular-nums select-none transition-transform duration-500 group-hover:-translate-y-1">
+        {/* === AMÉLIORATION AJOUTÉE (sobriété visuelle) === carte blanche sans bordure :
+            le bandeau de couleur et le grand chiffre en filigrane sont masqués,
+            l'étape devient un simple texte (plus de pastille). */}
+        <div className="[grid-area:1/1] h-full [backface-visibility:hidden] bg-white rounded overflow-hidden flex flex-col transition-colors duration-300 hover:bg-[#EEF3FB]">
+          <div hidden className={`relative h-[104px] p-5 ${toneSolidClass}`}>
+            <span aria-hidden="true" className="absolute right-4 -top-2 text-[96px] font-extrabold leading-none text-white/20 tabular-nums select-none transition-transform duration-500 group-hover:-translate-y-1">
               {idx + 1}
             </span>
-            <span className={`relative w-12 h-12 rounded-2xl bg-white flex items-center justify-center shadow-[0_10px_20px_-12px_rgb(15_23_42/0.6)] transition-transform duration-500 ease-out group-hover:-rotate-3 group-hover:scale-105 ${toneTextClass}`}>
+            <span className={`relative w-12 h-12 rounded bg-white flex items-center justify-center shadow-[0_10px_20px_-12px_rgb(15_23_42/0.6)] transition-transform duration-500 ease-out group-hover:-rotate-3 group-hover:scale-105 ${toneTextClass}`}>
               <Icon className="w-[22px] h-[22px]" strokeWidth={1.75} />
             </span>
           </div>
-          <div className="flex-1 flex flex-col gap-2 p-5 pt-4">
-            <span className={`self-start px-2.5 py-1 rounded-full text-[11px] font-bold ${toneChipClass}`}>{stepLabel}</span>
-            <h4 className="font-bold text-[#12305F] text-base tracking-tight">{title}</h4>
+          <div className="flex-1 flex flex-col gap-2 p-5">
+            <Icon className={`w-6 h-6 mb-2 ${toneTextClass}`} strokeWidth={1.75} />
+            <span className={`text-[13px] font-semibold ${toneTextClass}`}>{stepLabel}</span>
+            <span hidden className={`self-start px-2.5 py-1 rounded text-[11px] font-bold ${toneChipClass}`}>{stepLabel}</span>
+            <h4 className="font-bold text-[#0B2545] text-base ">{title}</h4>
             {/* === AMÉLIORATION AJOUTÉE (texte justifié) === sur demande explicite. */}
             {/* Entre 1024 et 1279 px les 4 cartes sont trop étroites (≈ 190 px) :
                 texte aligné à gauche à ces largeurs pour éviter les grands blancs. */}
@@ -147,10 +156,10 @@ function HowItWorksCard({ idx, Icon, title, desc, toneClass, category, backTitle
 
         {/* Face arrière */}
         <div
-          className="[grid-area:1/1] h-full [backface-visibility:hidden] bg-gradient-to-br from-white to-blue-50/60 p-6 rounded-2xl border border-blue-100 shadow-[0_10px_28px_-14px_rgb(37_99_235/0.25)] flex flex-col gap-2"
+          className="[grid-area:1/1] h-full [backface-visibility:hidden] bg-[#EEF3FB] p-6 rounded flex flex-col gap-2"
           style={{ transform: 'rotateY(180deg)' }}
         >
-          <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600">
+          <span className="text-[13px] font-semibold text-[#1449B0]">
             {stepLabel}
           </span>
           <h4 className="font-bold text-slate-900 text-sm">{backTitle}</h4>
@@ -161,7 +170,7 @@ function HowItWorksCard({ idx, Icon, title, desc, toneClass, category, backTitle
               e.stopPropagation();
               setFlipped(false);
             }}
-            className="self-start px-3 py-1.5 rounded-full bg-white text-blue-700 text-xs font-semibold ring-1 ring-blue-200 hover:bg-blue-600 hover:text-white hover:ring-blue-600 transition-all duration-300"
+            className="self-start px-3 py-1.5 rounded bg-white text-[#1449B0] text-xs font-semibold hover:bg-[#1449B0] hover:text-white transition-colors duration-300"
           >
             {backButtonLabel}
           </button>
@@ -259,8 +268,8 @@ function HeroTrustShowcase({ items, liveLabel }: { items: TrustItem[]; liveLabel
     return (
       <ul className="space-y-3">
         {items.map(({ Icon, title, desc }) => (
-          <li key={title} className="flex items-start gap-3 rounded-2xl bg-white/95 p-4 shadow-lg">
-            <span className="w-10 h-10 rounded-xl bg-[#1449B0] text-white flex items-center justify-center shrink-0"><Icon className="w-5 h-5" strokeWidth={1.9} /></span>
+          <li key={title} className="flex items-start gap-3 rounded bg-white/95 p-4 shadow-lg">
+            <span className="w-10 h-10 rounded bg-[#1449B0] text-white flex items-center justify-center shrink-0"><Icon className="w-5 h-5" strokeWidth={1.9} /></span>
             <div><div className="text-sm font-bold text-[#0B2545]">{title}</div><div className="text-xs text-slate-600 mt-0.5">{desc}</div></div>
           </li>
         ))}
@@ -280,15 +289,15 @@ function HeroTrustShowcase({ items, liveLabel }: { items: TrustItem[]; liveLabel
     >
       {/* Emblème : ondes lumineuses + orbite + icône de la garantie en cours */}
       <div className="relative w-36 h-36 flex items-center justify-center" aria-hidden="true">
-        <span className="activa-ripple absolute inset-5 rounded-full border-2 border-white/40" />
-        <span className="activa-ripple absolute inset-5 rounded-full border-2 border-white/40" style={{ animationDelay: '1.2s' }} />
-        <span className="activa-ripple absolute inset-5 rounded-full border-2 border-white/40" style={{ animationDelay: '2.4s' }} />
-        <span className="activa-orbit absolute inset-0 rounded-full border border-white/15">
-          <span className="absolute -top-1.5 left-1/2 -ml-1.5 w-3 h-3 rounded-full bg-[#7FBC0A] shadow-[0_0_14px_4px_rgb(127_188_10/0.6)]" />
-          <span className="absolute top-1/2 -right-1 -mt-1 w-2 h-2 rounded-full bg-white/80" />
+        <span className="activa-ripple absolute inset-5 rounded border-white/40" />
+        <span className="activa-ripple absolute inset-5 rounded border-white/40" style={{ animationDelay: '1.2s' }} />
+        <span className="activa-ripple absolute inset-5 rounded border-white/40" style={{ animationDelay: '2.4s' }} />
+        <span className="activa-orbit absolute inset-0 rounded border-white/15">
+          <span className="absolute -top-1.5 left-1/2 -ml-1.5 w-3 h-3 rounded bg-[#7FBC0A] shadow-[0_0_14px_4px_rgb(127_188_10/0.6)]" />
+          <span className="absolute top-1/2 -right-1 -mt-1 w-2 h-2 rounded bg-white/80" />
         </span>
-        <span className="relative w-20 h-20 rounded-[1.5rem] bg-gradient-to-br from-white/25 to-white/5 backdrop-blur-md ring-1 ring-inset ring-white/40 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)] flex items-center justify-center">
-          <span key={index} className="activa-trust-pop w-14 h-14 rounded-2xl bg-white text-[#1449B0] flex items-center justify-center shadow-[0_14px_30px_-10px_rgb(0_0_0/0.45)]">
+        <span className="relative w-20 h-20 rounded bg-white/25 backdrop-blur-md shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)] flex items-center justify-center">
+          <span key={index} className="activa-trust-pop w-14 h-14 rounded bg-white text-[#1449B0] flex items-center justify-center shadow-[0_14px_30px_-10px_rgb(0_0_0/0.45)]">
             <CurrentIcon className="w-8 h-8" strokeWidth={1.8} />
           </span>
         </span>
@@ -321,52 +330,52 @@ function HeroTrustShowcase({ items, liveLabel }: { items: TrustItem[]; liveLabel
                     queue. La bulle active est blanche ; les voisines sont en
                     verre dépoli, texte blanc. */}
                 <div
-                  className={`activa-bubble relative overflow-hidden rounded-[30px] px-5 py-6 min-h-[236px] flex flex-col backdrop-blur-xl transition-all duration-700 ${
+                  className={`activa-bubble relative overflow-hidden rounded px-5 py-6 min-h-[236px] flex flex-col backdrop-blur-xl transition-all duration-700 ${
                     active
-                      ? 'bg-white ring-1 ring-slate-200/90 opacity-100 scale-100 shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)]'
-                      : 'bg-white/10 ring-1 ring-white/25 opacity-70 scale-[0.88] shadow-none'
+                      ? 'bg-white opacity-100 scale-100 shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)]'
+                      : 'bg-white/10 opacity-70 scale-[0.88] shadow-none'
                   }`}
                 >
                   {/* === AMÉLIORATION AJOUTÉE (canaux cliquables) === la bulle
                       active ouvre le canal (formulaire, WhatsApp, e-mail). */}
                   {active && it.href && (
-                    <a href={it.href} target={it.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" aria-label={it.title} className="absolute inset-0 z-10 rounded-[30px] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60" />
+                    <a href={it.href} target={it.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" aria-label={it.title} className="absolute inset-0 z-10 rounded focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60" />
                   )}
                   {active && !it.href && it.onClick && (
-                    <button type="button" onClick={it.onClick} aria-label={it.title} className="absolute inset-0 z-10 rounded-[30px] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60" />
+                    <button type="button" onClick={it.onClick} aria-label={it.title} className="absolute inset-0 z-10 rounded focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60" />
                   )}
                   {/* reflet doux en haut de la bulle */}
-                  <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-24 bg-gradient-to-b ${active ? 'from-[#EEF3FC]' : 'from-white/10'} to-transparent`} />
+                  <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-24 ${active ? 'bg-[#EEF3FB]' : 'bg-white/10'}`} />
                   <span
-                    className={`relative w-14 h-14 rounded-[18px] flex items-center justify-center transition-colors duration-700 ${
+                    className={`relative w-14 h-14 rounded flex items-center justify-center transition-colors duration-700 ${
                       active
-                        ? 'bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white shadow-[0_14px_28px_-12px_rgb(20_73_176/0.45)]'
+                        ? 'bg-[#1449B0] text-white shadow-[0_14px_28px_-12px_rgb(20_73_176/0.45)]'
                         : 'bg-white/15 text-white'
                     }`}
                   >
                     <ItemIcon className="w-7 h-7" strokeWidth={1.7} />
                   </span>
                   <div className="relative mt-5 flex items-center gap-2 flex-wrap">
-                    <span className={`text-[19px] leading-tight font-extrabold tracking-tight ${active ? 'text-[#0B2545]' : 'text-white'}`}>{it.title}</span>
+                    <span className={`text-[19px] leading-tight font-extrabold ${active ? 'text-[#0B2545]' : 'text-white'}`}>{it.title}</span>
                     {it.live && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
-                        <span className="activa-live-dot w-2 h-2 rounded-full bg-emerald-500" />
+                      <span className="inline-flex items-center gap-1.5 rounded bg-[#E8F8EF] px-2 py-0.5 text-[11px] font-bold text-[#128C5E]">
+                        <span className="activa-live-dot w-2 h-2 rounded bg-[#128C5E]" />
                         {liveLabel}
                       </span>
                     )}
                   </div>
                   {/* === AMÉLIORATION AJOUTÉE (coordonnées sur une ligne) === le numéro
                       et l'adresse e-mail ne sont jamais coupés (voir renderContactText). */}
-                  <p className={`relative mt-2 leading-relaxed ${isEmailOnly(it.desc) ? 'text-[13px] tracking-[-0.01em]' : 'text-[14px] break-words'} ${active ? 'text-slate-600' : 'text-white/80'}`}>{renderContactText(it.desc)}</p>
+                  <p className={`relative mt-2 leading-relaxed ${isEmailOnly(it.desc) ? 'text-[13px] ' : 'text-[14px] break-words'} ${active ? 'text-slate-600' : 'text-white/80'}`}>{renderContactText(it.desc)}</p>
                   <div className="relative mt-auto pt-5 flex items-center gap-3">
                     <span className={`text-[12px] font-bold tabular-nums ${active ? 'text-[#1449B0]' : 'text-white/70'}`}>
                       {String((i % n) + 1).padStart(2, '0')}
                       <span className={active ? 'text-slate-400' : 'text-white/50'}> / {String(n).padStart(2, '0')}</span>
                     </span>
-                    <div className={`flex-1 h-[3px] rounded-full overflow-hidden ${active ? 'bg-slate-100' : 'bg-white/15'}`}>
+                    <div className={`flex-1 h-[3px] rounded overflow-hidden ${active ? 'bg-slate-100' : 'bg-white/15'}`}>
                       {active && (
                         <span
-                          className="activa-trust-progress block h-full rounded-full bg-gradient-to-r from-[#1449B0] to-[#5A86DD]"
+                          className="activa-trust-progress block h-full rounded bg-[#1449B0] "
                           style={{ animationDuration: `${STEP_MS}ms`, animationPlayState: paused ? 'paused' : 'running' }}
                         />
                       )}
@@ -376,13 +385,13 @@ function HeroTrustShowcase({ items, liveLabel }: { items: TrustItem[]; liveLabel
                 {/* Version précédente des bulles, conservée et masquée. */}
                 <div
                   hidden
-                  className={`activa-bubble relative overflow-hidden rounded-[22px] bg-white p-5 transition-all duration-700 ${
+                  className={`activa-bubble relative overflow-hidden rounded bg-white p-5 transition-all duration-700 ${
                     active ? 'opacity-100 scale-100 shadow-[0_30px_60px_-28px_rgb(0_0_0/0.65)]' : 'opacity-55 scale-[0.9] shadow-none'
                   }`}
                 >
                   <span aria-hidden="true" className="absolute -right-4 -top-4 w-28 h-28 opacity-60 [background-image:radial-gradient(rgb(20_73_176/0.18)_1.2px,transparent_1.3px)] [background-size:10px_10px] [mask-image:radial-gradient(circle_at_top_right,#000,transparent_70%)]" />
                   <div className="relative flex items-center justify-between">
-                    <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white flex items-center justify-center">
+                    <span className="w-12 h-12 rounded bg-[#1449B0] text-white flex items-center justify-center">
                       <ItemIcon className="w-6 h-6" strokeWidth={1.8} />
                     </span>
                   </div>
@@ -391,7 +400,7 @@ function HeroTrustShowcase({ items, liveLabel }: { items: TrustItem[]; liveLabel
                 {/* queue de bulle (prise de parole) — masquée */}
                 <span
                   aria-hidden="true"
-                  className={`hidden absolute left-9 -bottom-2 w-5 h-5 rotate-45 rounded-[4px] bg-white transition-all duration-700 ${active ? 'opacity-100' : 'opacity-0'}`}
+                  className={`hidden absolute left-9 -bottom-2 w-5 h-5 rotate-45 rounded bg-white transition-all duration-700 ${active ? 'opacity-100' : 'opacity-0'}`}
                 />
               </div>
             );
@@ -411,7 +420,7 @@ function HeroTrustShowcase({ items, liveLabel }: { items: TrustItem[]; liveLabel
             }}
             aria-label={it.title}
             aria-current={i === index}
-            className={`h-2 rounded-full transition-all duration-500 ${i === index ? 'w-8 bg-white' : 'w-2 bg-white/40 hover:bg-white/70'}`}
+            className={`h-2 rounded transition-all duration-500 ${i === index ? 'w-8 bg-white' : 'w-2 bg-white/40 hover:bg-white/70'}`}
           />
         ))}
       </div>
@@ -461,11 +470,11 @@ function HeroChannelDeck({
   const CurrentIcon = current.Icon;
   const external = !!current.href && current.href.startsWith('http');
   const ctaClass =
-    'group/cta mt-auto flex items-center justify-between gap-3 rounded-2xl bg-[#EEF3FC] hover:bg-[#1449B0] px-4 py-3 text-[14px] font-bold text-[#1449B0] hover:text-white transition-colors duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1449B0]/30';
+    'group/cta mt-auto flex items-center justify-between gap-3 rounded bg-[#EEF3FB] hover:bg-[#1449B0] px-4 py-3 text-[14px] font-bold text-[#1449B0] hover:text-white transition-colors duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1449B0]/30';
   const ctaInner = (
     <>
       <span className="truncate">{current.cta ?? current.title}</span>
-      <span className="w-8 h-8 shrink-0 rounded-xl bg-white/80 group-hover/cta:bg-white/15 flex items-center justify-center transition-colors duration-300">
+      <span className="w-8 h-8 shrink-0 rounded bg-white/80 group-hover/cta:bg-white/15 flex items-center justify-center transition-colors duration-300">
         {external ? (
           <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" strokeWidth={2.2} />
         ) : (
@@ -477,7 +486,7 @@ function HeroChannelDeck({
 
   return (
     <div
-      className="relative w-full max-w-[460px] mx-auto lg:mr-0 rounded-[32px] p-4 sm:p-5 bg-[linear-gradient(160deg,rgb(255_255_255/0.16),rgb(255_255_255/0.05))] backdrop-blur-xl ring-1 ring-inset ring-white/25 shadow-[0_40px_90px_-40px_rgb(2_12_40/0.9)]"
+      className="relative w-full max-w-[460px] mx-auto lg:mr-0 rounded p-4 sm:p-5 bg-[linear-gradient(160deg,rgb(255_255_255/0.16),rgb(255_255_255/0.05))] backdrop-blur-xl shadow-[0_40px_90px_-40px_rgb(2_12_40/0.9)]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -496,11 +505,11 @@ function HeroChannelDeck({
       {/* En-tête du panneau */}
       <div className="px-1.5 pt-1 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C9DAF8]">{label}</p>
-          <p className="mt-1 text-[19px] sm:text-[21px] font-extrabold tracking-tight leading-tight text-white">{heading}</p>
+          <p className="text-[11px] font-bold text-[#EEF3FB]">{label}</p>
+          <p className="mt-1 text-[19px] sm:text-[21px] font-extrabold leading-tight text-white">{heading}</p>
         </div>
-        <span className="shrink-0 mt-0.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-400/15 ring-1 ring-inset ring-emerald-300/40 px-2.5 py-1 text-[11px] font-bold text-emerald-100 whitespace-nowrap">
-          <span className="activa-live-dot w-1.5 h-1.5 rounded-full bg-emerald-400" />
+        <span className="shrink-0 mt-0.5 inline-flex items-center gap-1.5 rounded bg-[#128C5E]/15 ring-[#E8F8EF]/40 px-2.5 py-1 text-[11px] font-bold text-[#E8F8EF] whitespace-nowrap">
+          <span className="activa-live-dot w-1.5 h-1.5 rounded bg-[#128C5E]" />
           <span className="sr-only">{availability}</span>
           <span aria-hidden="true">24/7</span>
         </span>
@@ -508,23 +517,23 @@ function HeroChannelDeck({
 
       {/* Pile de cartes : la carte active devant, deux cartes en retrait derrière */}
       <div className="relative mt-4 mb-4">
-        <span aria-hidden="true" className="absolute inset-x-7 -bottom-[18px] h-12 rounded-[22px] bg-white/20 ring-1 ring-inset ring-white/20" />
-        <span aria-hidden="true" className="absolute inset-x-3.5 -bottom-[9px] h-12 rounded-[24px] bg-white/45 ring-1 ring-inset ring-white/30" />
+        <span aria-hidden="true" className="absolute inset-x-7 -bottom-[18px] h-12 rounded bg-white/20 ring-white/20" />
+        <span aria-hidden="true" className="absolute inset-x-3.5 -bottom-[9px] h-12 rounded bg-white/45 ring-white/30" />
         <div
           key={index}
           id="hero-channel-panel"
           role="tabpanel"
           aria-label={current.title}
-          className={`${reduced ? '' : 'activa-deck-in'} relative z-10 min-h-[208px] flex flex-col rounded-[26px] bg-white p-5 sm:p-6 shadow-[0_30px_60px_-30px_rgb(3_16_48/0.85)]`}
+          className={`${reduced ? '' : 'activa-deck-in'} relative z-10 min-h-[208px] flex flex-col rounded bg-white p-5 sm:p-6 shadow-[0_30px_60px_-30px_rgb(3_16_48/0.85)]`}
         >
-          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-24 rounded-t-[26px] bg-gradient-to-b from-[#EEF3FC] to-transparent" />
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-24 rounded-t bg-[#EEF3FB] " />
           <div className="relative flex items-center gap-4">
-            <span className="w-14 h-14 shrink-0 rounded-[18px] bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white flex items-center justify-center shadow-[0_14px_28px_-12px_rgb(20_73_176/0.45)]">
+            <span className="w-14 h-14 shrink-0 rounded bg-[#1449B0] text-white flex items-center justify-center shadow-[0_14px_28px_-12px_rgb(20_73_176/0.45)]">
               <CurrentIcon className="w-7 h-7" strokeWidth={1.7} />
             </span>
-            <p className="min-w-0 text-[21px] leading-tight font-extrabold tracking-tight text-[#0B2545]">{current.title}</p>
+            <p className="min-w-0 text-[21px] leading-tight font-extrabold text-[#0B2545]">{current.title}</p>
           </div>
-          <p className={`relative mt-4 mb-5 leading-relaxed text-slate-600 ${isEmailOnly(current.desc) ? 'text-[13.5px] tracking-[-0.01em]' : 'text-[15px] break-words'}`}>
+          <p className={`relative mt-4 mb-5 leading-relaxed text-slate-600 ${isEmailOnly(current.desc) ? 'text-[13.5px] ' : 'text-[15px] break-words'}`}>
             {renderContactText(current.desc)}
           </p>
           {current.href ? (
@@ -540,7 +549,7 @@ function HeroChannelDeck({
       </div>
 
       {/* Onglets : un par canal, barre de progression sous l'onglet actif */}
-      <div role="tablist" aria-label={label} className="mt-7 grid gap-1.5 rounded-2xl bg-[#0B2E73]/35 p-1.5 ring-1 ring-inset ring-white/15" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
+      <div role="tablist" aria-label={label} className="mt-7 grid gap-1.5 rounded bg-[#0B2545]/35 p-1.5 ring-white/15" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
         {items.map((it, i) => {
           const TabIcon = it.Icon;
           const active = i === index;
@@ -552,17 +561,17 @@ function HeroChannelDeck({
               aria-selected={active}
               aria-controls="hero-channel-panel"
               onClick={() => go(i)}
-              className={`relative overflow-hidden flex items-center justify-center gap-1 sm:gap-1.5 rounded-xl px-1 sm:px-2 py-2.5 text-[12px] sm:text-[13px] font-bold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
-                active ? 'bg-white text-[#0F3C93] shadow-[0_8px_18px_-10px_rgb(0_0_0/0.6)]' : 'text-white/80 hover:text-white hover:bg-white/10'
+              className={`relative overflow-hidden flex items-center justify-center gap-1 sm:gap-1.5 rounded px-1 sm:px-2 py-2.5 text-[12px] sm:text-[13px] font-bold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+                active ? 'bg-white text-[#1449B0] shadow-[0_8px_18px_-10px_rgb(0_0_0/0.6)]' : 'text-white/80 hover:text-white hover:bg-white/10'
               }`}
             >
               <TabIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" strokeWidth={2} />
               <span className="truncate">{it.short ?? it.title}</span>
               {active && !reduced && (
-                <span aria-hidden="true" className="absolute left-3 right-3 bottom-1 h-[2px] rounded-full bg-[#1449B0]/12 overflow-hidden">
+                <span aria-hidden="true" className="absolute left-3 right-3 bottom-1 h-[2px] rounded bg-[#1449B0]/12 overflow-hidden">
                   <span
                     key={index}
-                    className="activa-trust-progress block h-full rounded-full bg-gradient-to-r from-[#1449B0] to-[#5A86DD]"
+                    className="activa-trust-progress block h-full rounded bg-[#1449B0] "
                     style={{ animationDuration: `${STEP_MS}ms`, animationPlayState: paused ? 'paused' : 'running' }}
                   />
                 </span>
@@ -671,7 +680,9 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
           gauche, et à droite la vitrine de confiance animée (garanties en
           boucle). La photo du siège n'est plus affichée ici ; les images
           restent dans public/brand. Boutons, `id` et actions inchangés. */}
-      <div className="relative overflow-hidden bg-[radial-gradient(1200px_700px_at_85%_10%,#5A86D4_0%,#3463B6_48%,#2A5299_100%)]">
+      {/* === AMÉLIORATION AJOUTÉE (sobriété visuelle) === aplat bleu uni ; halos, nuage de mots
+          et courbes masqués (« fond dégradé », « effets tramage »). */}
+      <div className="relative overflow-hidden bg-[#1449B0]">
         {/* === AMÉLIORATION AJOUTÉE (« Résonance abritée ») === ondes issues de la
             planche docs/design/resonance-abritee : elles partent de l'emblème
             de la vitrine (tremblantes puis apaisées) et respirent lentement.
@@ -683,8 +694,8 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
             courbe fine. Les ondes « Résonance abritée » restent ci-dessous,
             masquées. */}
         <div aria-hidden="true" className="hidden pointer-events-none absolute inset-0 [background-image:radial-gradient(rgb(255_255_255/0.22)_1px,transparent_1.2px)] [background-size:22px_22px] [mask-image:linear-gradient(100deg,transparent_25%,rgb(0_0_0/0.5)_55%,#000_85%)]" />
-        <div aria-hidden="true" className="activa-aurora pointer-events-none absolute -right-40 -top-40 w-[720px] h-[720px] rounded-full bg-[radial-gradient(closest-side,rgb(90_134_221/0.55),transparent)] blur-2xl" />
-        <div aria-hidden="true" className="activa-aurora-2 pointer-events-none absolute right-[18%] bottom-[-220px] w-[520px] h-[520px] rounded-full bg-[radial-gradient(closest-side,rgb(127_188_10/0.16),transparent)] blur-2xl" />
+        <div aria-hidden="true" className="hidden activa-aurora pointer-events-none absolute -right-40 -top-40 w-[720px] h-[720px] rounded bg-[radial-gradient(closest-side,rgb(90_134_221/0.55),transparent)] blur-2xl" />
+        <div aria-hidden="true" className="hidden activa-aurora-2 pointer-events-none absolute right-[18%] bottom-[-220px] w-[520px] h-[520px] rounded bg-[radial-gradient(closest-side,rgb(127_188_10/0.16),transparent)] blur-2xl" />
         {/* === AMÉLIORATION AJOUTÉE (nuage « Business Ethics ») === image de
             couverture des Lignes directrices du Programme de lutte contre la
             fraude du Groupe (public/brand/ethique-nuage.webp), en filigrane deux
@@ -699,14 +710,14 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
             flou lumineux, mots nets, et un reflet de lumière qui balaie
             lentement le nuage. La première version reste ci-dessous, masquée
             (`loading="lazy"` : jamais téléchargée tant qu'elle est masquée). */}
-        <div aria-hidden="true" className="activa-nuage pointer-events-none absolute inset-0 overflow-hidden">
+        <div aria-hidden="true" className="hidden activa-nuage pointer-events-none absolute inset-0 overflow-hidden">
           <div
             className="activa-nuage-stage absolute aspect-[2000/1375]
-              left-1/2 -translate-x-1/2 top-[56%] w-[170%]
-              [mask-image:radial-gradient(closest-side,#000_45%,transparent_100%)]
-              sm:top-[46%] sm:w-[118%]
-              lg:left-auto lg:translate-x-0 lg:right-[-7%] lg:top-1/2 lg:-translate-y-1/2 lg:w-[min(1180px,80vw)]
-              lg:[mask-image:radial-gradient(closest-side_at_58%_52%,#000_58%,rgb(0_0_0/0.5)_80%,transparent_100%)]"
+ left-1/2 -translate-x-1/2 top-[56%] w-[170%]
+ [mask-image:radial-gradient(closest-side,#000_45%,transparent_100%)]
+ sm:top-[46%] sm:w-[118%]
+ lg:left-auto lg:translate-x-0 lg:right-[-7%] lg:top-1/2 lg:-translate-y-1/2 lg:w-[min(1180px,80vw)]
+ lg:[mask-image:radial-gradient(closest-side_at_58%_52%,#000_58%,rgb(0_0_0/0.5)_80%,transparent_100%)]"
           >
             <img src="/brand/ethique-nuage-v2.webp" alt="" decoding="async" className="activa-nuage-glow absolute inset-0 w-full h-full select-none" />
             <img src="/brand/ethique-nuage-v2.webp" alt="" decoding="async" className="absolute inset-0 w-full h-full select-none opacity-[0.17] sm:opacity-[0.2] lg:opacity-[0.27]" />
@@ -719,14 +730,14 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
             loading="lazy"
             hidden
             className="absolute max-w-none select-none
-              left-1/2 -translate-x-1/2 top-[58%] w-[165%] opacity-[0.2]
-              [mask-image:radial-gradient(closest-side,#000_50%,transparent_100%)]
-              sm:top-[50%] sm:w-[115%] sm:opacity-[0.22]
-              lg:left-auto lg:translate-x-0 lg:right-[-6%] lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:w-[min(1150px,78vw)] lg:opacity-[0.30]
-              lg:[mask-image:radial-gradient(closest-side_at_58%_52%,#000_55%,rgb(0_0_0/0.55)_78%,transparent_100%)]"
+ left-1/2 -translate-x-1/2 top-[58%] w-[165%] opacity-[0.2]
+ [mask-image:radial-gradient(closest-side,#000_50%,transparent_100%)]
+ sm:top-[50%] sm:w-[115%] sm:opacity-[0.22]
+ lg:left-auto lg:translate-x-0 lg:right-[-6%] lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:w-[min(1150px,78vw)] lg:opacity-[0.30]
+ lg:[mask-image:radial-gradient(closest-side_at_58%_52%,#000_55%,rgb(0_0_0/0.55)_78%,transparent_100%)]"
           />
         </div>
-        <svg aria-hidden="true" className="pointer-events-none absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 640">
+        <svg aria-hidden="true" className="hidden pointer-events-none absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 640">
           <path d="M -40 560 C 380 470, 760 640, 1480 300" fill="none" stroke="rgb(255 255 255 / 0.10)" strokeWidth="1.5" />
           <path d="M -40 600 C 420 520, 820 680, 1480 360" fill="none" stroke="rgb(255 255 255 / 0.06)" strokeWidth="1" />
         </svg>
@@ -739,7 +750,7 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
           {[0, 1, 2, 3].map((i) => (
             <span
               key={i}
-              className="absolute rounded-full border-2"
+              className="absolute rounded border-2"
               style={{ right: `${-260 + i * 85}px`, top: `${-120 + i * 85}px`, width: `${900 - i * 170}px`, height: `${900 - i * 170}px`, borderColor: `rgb(255 255 255 / ${0.08 + i * 0.03})` }}
             />
           ))}
@@ -747,17 +758,18 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
 
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-10 lg:px-14 pt-14 pb-36 sm:pt-20 sm:pb-40 lg:pt-20 lg:pb-44 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 items-center">
           <div className="activa-parallax-text max-w-2xl">
-            <p className="activa-enter text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] leading-relaxed text-[#C9DAF8]" style={{ '--d': '100ms' } as React.CSSProperties}>
-              <span aria-hidden="true" className="activa-pulse-dot inline-block align-middle w-2 h-2 rounded-full bg-white mr-2.5 -mt-0.5" />
+            {/* === AMÉLIORATION AJOUTÉE (sobriété visuelle) === surtitre masqué. */}
+            <p hidden className="activa-enter text-[11px] sm:text-xs font-bold leading-relaxed text-[#EEF3FB]" style={{ '--d': '100ms' } as React.CSSProperties}>
+              <span aria-hidden="true" className="activa-pulse-dot inline-block align-middle w-2 h-2 rounded bg-white mr-2.5 -mt-0.5" />
               {t.hero_eyebrow}
             </p>
 
-            <h1 className="mt-5 text-[40px] sm:text-6xl lg:text-[64px] xl:text-[72px] font-extrabold tracking-[-0.035em] leading-[1.04] text-white">
+            <h1 className="text-[40px] sm:text-6xl lg:text-[64px] xl:text-[72px] font-extrabold leading-[1.04] text-white">
               <span className="activa-enter block" style={{ '--d': '200ms' } as React.CSSProperties}>{t.hero_headline_line1}</span>
               <span className="activa-enter block pb-1" style={{ '--d': '300ms' } as React.CSSProperties}>{t.hero_headline_line2}</span>
             </h1>
 
-            <p className="activa-enter mt-5 text-lg sm:text-xl text-[#DCE7FA] leading-relaxed max-w-xl" style={{ '--d': '520ms' } as React.CSSProperties}>
+            <p className="activa-enter mt-5 text-lg sm:text-xl text-[#EEF3FB] leading-relaxed max-w-xl" style={{ '--d': '520ms' } as React.CSSProperties}>
               {t.hero_desc_line1}{' '}{t.hero_desc_line2}{' '}
               <span className="font-bold text-white">{t.hero_desc_cta}</span>
             </p>
@@ -768,7 +780,7 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
               <button
                 id="hero-btn-new-alert"
                 onClick={onStartNewAlert}
-                className="activa-shine group flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-[#0F3C93] hover:bg-[#0C3176] text-white font-bold text-[15px] sm:text-base shadow-[0_14px_28px_-14px_rgb(0_0_0/0.7)] hover:-translate-y-0.5 transition-all duration-300 ease-out whitespace-nowrap focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
+                className="group flex items-center justify-center gap-2.5 px-8 py-4 rounded bg-white hover:bg-[#EEF3FB] text-[#1449B0] font-bold text-[15px] sm:text-base transition-colors duration-300 whitespace-nowrap focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
               >
                 <Send className="w-4 h-4" strokeWidth={1.75} />
                 <span>{t.btn_new_alert}</span>
@@ -778,7 +790,7 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
               <button
                 id="hero-btn-track"
                 onClick={onGoToTrack}
-                className="flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-white hover:bg-[#F1F5FD] text-[#1449B0] font-bold text-[15px] sm:text-base shadow-[0_14px_28px_-16px_rgb(0_0_0/0.55)] hover:-translate-y-0.5 transition-all duration-300 ease-out whitespace-nowrap focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
+                className="flex items-center justify-center gap-2.5 px-8 py-4 rounded bg-white/10 hover:bg-white/20 text-white font-bold text-[15px] sm:text-base transition-colors duration-300 whitespace-nowrap focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
               >
                 <Search className="w-4 h-4" strokeWidth={1.75} />
                 <span>{t.btn_track_existing}</span>
@@ -886,33 +898,33 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
           du bandeau bleu, trois garanties en cartes translucides qui passent
           en blanc plein (avec ombre) au survol. Mêmes textes, mêmes icônes. */}
       <div
-        className="activa-enter relative z-20 -mt-[4.5rem] grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-2.5 rounded-[32px] bg-white/70 backdrop-blur-xl ring-1 ring-inset ring-white/70 shadow-[0_40px_80px_-40px_rgb(2_10_36/0.55),inset_0_1px_0_rgb(255_255_255/0.9)] p-2.5 sm:p-3"
+        className="activa-enter relative z-20 -mt-[4.5rem] grid grid-cols-1 sm:grid-cols-3 gap-3"
         style={{ '--d': '820ms' } as React.CSSProperties}
       >
         {[
-          { Icon: ShieldCheck, title: t.hero_feature_confidentiality_title, desc: t.hero_feature_confidentiality_desc, tile: 'bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white ring-white/20 shadow-[0_10px_22px_-10px_rgb(20_73_176/0.45)]', solid: 'from-[#5B84D6] to-[#3463B6]', bar: 'bg-[#1449B0]' },
-          { Icon: EyeOff, title: t.hero_feature_anonymity_title, desc: t.hero_feature_anonymity_desc, tile: 'bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white ring-white/20 shadow-[0_10px_22px_-10px_rgb(20_73_176/0.45)]', solid: 'from-[#5B84D6] to-[#3463B6]', bar: 'bg-[#1449B0]' },
-          { Icon: HeartHandshake, title: t.hero_feature_no_retaliation_title, desc: t.hero_feature_no_retaliation_desc, tile: 'bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white ring-white/20 shadow-[0_10px_22px_-10px_rgb(20_73_176/0.45)]', solid: 'from-[#5B84D6] to-[#3463B6]', bar: 'bg-[#1449B0]' },
+          { Icon: ShieldCheck, title: t.hero_feature_confidentiality_title, desc: t.hero_feature_confidentiality_desc, tile: 'bg-[#EEF3FB] text-[#1449B0]', solid: 'bg-[#1449B0]', bar: 'bg-[#1449B0]' },
+          { Icon: EyeOff, title: t.hero_feature_anonymity_title, desc: t.hero_feature_anonymity_desc, tile: 'bg-[#EEF3FB] text-[#1449B0]', solid: 'bg-[#1449B0]', bar: 'bg-[#1449B0]' },
+          { Icon: HeartHandshake, title: t.hero_feature_no_retaliation_title, desc: t.hero_feature_no_retaliation_desc, tile: 'bg-[#EEF3FB] text-[#1449B0]', solid: 'bg-[#1449B0]', bar: 'bg-[#1449B0]' },
         ].map(({ Icon, title, desc, tile, solid, bar }, i) => (
           <div
             key={title}
             data-reveal
             style={{ '--rd': `${i * 110}ms` } as React.CSSProperties}
-            className="group relative overflow-hidden p-5 sm:p-6 flex items-start gap-4 rounded-[24px] bg-white/[0.86] ring-1 ring-inset ring-white transition-all duration-500 ease-out hover:bg-white hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-24px_rgb(2_12_40/0.45)]"
+            className="group relative overflow-hidden p-5 sm:p-6 flex items-start gap-4 rounded bg-white shadow-[0_1px_2px_rgb(11_37_69/0.06)]"
           >
             {/* === AMÉLIORATION AJOUTÉE (bulles revues) === bulles séparées,
                 trame de points dans l'angle, filet dégradé en tête. */}
             <span aria-hidden="true" className="hidden absolute -right-4 -top-4 w-28 h-28 opacity-70 [background-image:radial-gradient(rgb(20_73_176/0.16)_1.2px,transparent_1.3px)] [background-size:10px_10px] [mask-image:radial-gradient(circle_at_top_right,#000,transparent_70%)]" />
-            <span aria-hidden="true" className="hidden absolute inset-x-6 top-0 h-[3px] rounded-b-full bg-gradient-to-r from-[#1449B0] to-[#5A86DD]" />
-            <span className={`relative overflow-hidden w-11 h-11 rounded-xl ring-1 ring-inset flex items-center justify-center shrink-0 transition-all duration-500 ease-out group-hover:text-white group-hover:scale-105 group-hover:shadow-lg ${tile}`}>
-              <span aria-hidden="true" className={`absolute inset-0 bg-gradient-to-br opacity-0 transition-opacity duration-500 group-hover:opacity-100 ${solid}`} />
+            <span aria-hidden="true" className="hidden absolute inset-x-6 top-0 h-[3px] rounded-b bg-[#1449B0] " />
+            <span className={`relative overflow-hidden w-11 h-11 rounded flex items-center justify-center shrink-0 ${tile}`}>
+              <span aria-hidden="true" hidden className={`absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 ${solid}`} />
               <Icon className="relative w-5 h-5" strokeWidth={1.75} />
             </span>
             <div className="relative">
-              <div className="font-bold text-[#12305F] text-sm sm:text-[15px] tracking-tight">{title}</div>
+              <div className="font-bold text-[#0B2545] text-sm sm:text-[15px] ">{title}</div>
               <div className="mt-0.5 text-xs sm:text-[13px] text-slate-500 leading-relaxed">{desc}</div>
             </div>
-            <span aria-hidden="true" className={`hidden absolute left-6 right-6 bottom-0 h-[3px] rounded-t-full ${bar}`} />
+            <span aria-hidden="true" className={`hidden absolute left-6 right-6 bottom-0 h-[3px] rounded-t ${bar}`} />
           </div>
         ))}
       </div>
@@ -922,8 +934,8 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
           survol, la bulle se soulève et l'icône s'anime. */}
       <div id="home-channels" className="hidden space-y-5 pt-4">
         <div data-reveal className="space-y-1">
-          <span className="text-xs uppercase font-bold tracking-[0.16em] text-[#1449B0]">{t.helpline_home_label}</span>
-          <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">{t.helpline_home_heading}</h3>
+          <span hidden className="text-xs font-bold text-[#1449B0]">{t.helpline_home_label}</span>
+          <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">{t.helpline_home_heading}</h3>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {[
@@ -933,21 +945,21 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
           ].map(({ id, Icon, title, desc, onClick, href, anim, isNew }, i) => {
             const body = (
               <>
-                <span className="relative w-14 h-14 rounded-[18px] bg-gradient-to-br from-[#5B84D6] to-[#3463B6] text-white flex items-center justify-center shrink-0 shadow-[0_12px_26px_-12px_rgb(20_73_176/0.45)]">
-                  {id === 'phone' && <span aria-hidden="true" className="activa-ripple absolute inset-0 rounded-[18px] border-2 border-[#1449B0]/35" />}
+                <span className="relative w-14 h-14 rounded bg-[#1449B0] text-white flex items-center justify-center shrink-0 shadow-[0_12px_26px_-12px_rgb(20_73_176/0.45)]">
+                  {id === 'phone' && <span aria-hidden="true" className="activa-ripple absolute inset-0 rounded border-[#1449B0]/35" />}
                   <Icon className={`relative w-6 h-6 transition-transform duration-300 ${anim}`} strokeWidth={1.8} />
                 </span>
                 <span className="flex-1 min-w-0">
                   <span className="flex items-center gap-2">
-                    <span className="font-bold text-[#0B2545] text-[16px] tracking-tight">{title}</span>
-                    {isNew && <span className="px-2 py-0.5 rounded-full bg-[#EEF7E0] text-[#4E7A00] text-[10.5px] font-bold uppercase tracking-wide">{t.helpline_home_new}</span>}
+                    <span className="font-bold text-[#0B2545] text-[16px] ">{title}</span>
+                    {isNew && <span className="px-2 py-0.5 rounded bg-[#E8F8EF] text-[#4E7A00] text-[10.5px] font-bold ">{t.helpline_home_new}</span>}
                   </span>
                   <span className="block mt-1 text-[13px] text-slate-500 leading-relaxed break-words">{desc}</span>
                 </span>
                 <ArrowRight className="w-4 h-4 mt-1 shrink-0 text-[#1449B0] transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />
               </>
             );
-            const cls = 'group text-left w-full flex items-start gap-4 p-5 sm:p-6 rounded-[28px] bg-white ring-1 ring-slate-200/90 shadow-[0_24px_50px_-30px_rgb(15_23_42/0.5)] hover:-translate-y-1 hover:shadow-[0_30px_60px_-28px_rgb(15_23_42/0.55)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1449B0]/25';
+            const cls = 'group text-left w-full flex items-start gap-4 p-5 sm:p-6 rounded bg-white ring-1 ring-slate-200/90 shadow-[0_24px_50px_-30px_rgb(15_23_42/0.5)] hover:-translate-y-1 hover:shadow-[0_30px_60px_-28px_rgb(15_23_42/0.55)] transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1449B0]/25';
             return href ? (
               <a key={id} id={`home-channel-${id}`} data-reveal style={{ '--rd': `${i * 110}ms` } as React.CSSProperties} href={href} className={cls}>{body}</a>
             ) : (
@@ -963,16 +975,16 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
         {/* === AMÉLIORATION AJOUTÉE (design modernisé) === apparition au
             défilement (navigateurs compatibles, sinon simplement visible). */}
         <div data-reveal className="space-y-1">
-          <span className="text-xs uppercase font-bold tracking-[0.16em] text-[#1449B0]">
+          <span hidden className="text-xs font-bold text-[#1449B0]">
             {t.process_label}
           </span>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
               {t.process_heading}
             </h3>
             <button
               onClick={onGoToFaq}
-              className="group flex items-center gap-1.5 px-3.5 py-2 -mx-1 rounded-full text-sm font-semibold text-[#1449B0] hover:bg-[#EAF0FA] transition-colors shrink-0"
+              className="group flex items-center gap-1.5 px-3.5 py-2 -mx-1 rounded text-sm font-semibold text-[#1449B0] hover:bg-[#EEF3FB] transition-colors shrink-0"
             >
               {t.process_view_faq}
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />
@@ -1012,28 +1024,28 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
             // === AMÉLIORATION AJOUTÉE (design modernisé) === tuile claire
             // au repos ; la teinte pleine (`toneSolid`) se fond au survol.
             const toneClasses: Record<string, string> = {
-              blue: 'bg-gradient-to-br from-blue-50 to-blue-100 text-blue-600 ring-1 ring-inset ring-blue-200/70 group-hover:shadow-lg group-hover:shadow-blue-500/30',
-              amber: 'bg-gradient-to-br from-amber-50 to-amber-100 text-amber-600 ring-1 ring-inset ring-amber-200/70 group-hover:shadow-lg group-hover:shadow-amber-500/30',
-              purple: 'bg-gradient-to-br from-violet-50 to-violet-100 text-violet-600 ring-1 ring-inset ring-violet-200/70 group-hover:shadow-lg group-hover:shadow-violet-500/30',
-              emerald: 'bg-gradient-to-br from-emerald-50 to-emerald-100 text-emerald-600 ring-1 ring-inset ring-emerald-200/70 group-hover:shadow-lg group-hover:shadow-emerald-500/30',
+              blue: 'bg-[#EEF3FB] text-[#1449B0] ring-[#EEF3FB]/70 group-hover:shadow-lg group-hover:shadow-[#1449B0]/30',
+              amber: 'bg-amber-50 text-amber-600 ring-amber-200/70 group-hover:shadow-lg group-hover:shadow-amber-500/30',
+              purple: 'bg-[#EEF3FB] text-[#1449B0] ring-[#EEF3FB]/70 group-hover:shadow-lg group-hover:shadow-[#1449B0]/30',
+              emerald: 'bg-[#E8F8EF] text-[#128C5E] ring-[#E8F8EF]/70 group-hover:shadow-lg group-hover:shadow-[#128C5E]/30',
             };
             const toneSolid: Record<string, string> = {
-              blue: 'bg-gradient-to-br from-blue-500 to-blue-700',
-              amber: 'bg-gradient-to-br from-amber-400 to-orange-500',
-              purple: 'bg-gradient-to-br from-violet-500 to-purple-700',
-              emerald: 'bg-gradient-to-br from-emerald-400 to-emerald-600',
+              blue: 'bg-[#1449B0] ',
+              amber: 'bg-amber-400 ',
+              purple: 'bg-[#1449B0] ',
+              emerald: 'bg-[#128C5E] ',
             };
             // === AMÉLIORATION AJOUTÉE (cartes colorées — proposition 2) ===
             // === AMÉLIORATION AJOUTÉE (couleurs ACTIVA — variante « tout bleu »
             // retenue) === nuances du bleu du logo ACTIVA (#1449B0), de la plus
             // claire (étape 1) à la plus profonde (étape 4).
             const toneText: Record<string, string> = { blue: 'text-[#1449B0]', amber: 'text-[#1449B0]', purple: 'text-[#1449B0]', emerald: 'text-[#1449B0]' };
-            const toneChip: Record<string, string> = { blue: 'bg-[#EAF0FA] text-[#1449B0]', amber: 'bg-[#EAF0FA] text-[#1449B0]', purple: 'bg-[#EAF0FA] text-[#1449B0]', emerald: 'bg-[#EAF0FA] text-[#1449B0]' };
+            const toneChip: Record<string, string> = { blue: 'bg-[#EEF3FB] text-[#1449B0]', amber: 'bg-[#EEF3FB] text-[#1449B0]', purple: 'bg-[#EEF3FB] text-[#1449B0]', emerald: 'bg-[#EEF3FB] text-[#1449B0]' };
             const activaBand: Record<string, string> = {
-              blue: 'bg-gradient-to-br from-[#7096DD] to-[#4A75C6]',
-              amber: 'bg-gradient-to-br from-[#6690DA] to-[#406DC0]',
-              purple: 'bg-gradient-to-br from-[#5B84D6] to-[#3866B8]',
-              emerald: 'bg-gradient-to-br from-[#507ACF] to-[#2F5DAE]',
+              blue: 'bg-[#1449B0]',
+              amber: 'bg-[#1449B0]',
+              purple: 'bg-[#1449B0]',
+              emerald: 'bg-[#1449B0]',
             };
             return (
               <div key={idx} data-reveal className="h-full" style={{ '--rd': `${idx * 120}ms` } as React.CSSProperties}>
@@ -1066,7 +1078,9 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
           puis un bandeau de clôture — voir home/HomeSections.tsx. */}
       <HomeTopicsSection t={t} />
       <HomeFaqPreview t={t} onGoToFaq={onGoToFaq} />
-      <div className="pt-6">
+      {/* === AMÉLIORATION AJOUTÉE (sobriété visuelle) === bandeau de clôture masqué :
+          il répétait le titre du haut de page et ses deux boutons (« texte qui se répète »). */}
+      <div hidden className="pt-6">
         <HomeClosingBand t={t} onStartNewAlert={onStartNewAlert} onGoToTrack={onGoToTrack} />
       </div>
 

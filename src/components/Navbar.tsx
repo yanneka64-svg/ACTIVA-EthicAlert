@@ -36,11 +36,11 @@ export const getRoleBadge = (role: UserRole, lang: Language = 'fr') => {
     case 'functional_admin':
       return { label: tr.role_badge_functional_admin, color: 'bg-amber-50 text-amber-800 border-amber-200' };
     case 'investigator':
-      return { label: tr.role_badge_investigator, color: 'bg-blue-50 text-blue-800 border-blue-200' };
+      return { label: tr.role_badge_investigator, color: 'bg-[#EEF3FB] text-[#1449B0] border-[#EEF3FB]' };
     case 'senior_investigator':
-      return { label: tr.role_badge_senior_investigator, color: 'bg-indigo-50 text-indigo-800 border-indigo-200' };
+      return { label: tr.role_badge_senior_investigator, color: 'bg-[#EEF3FB] text-[#1449B0] border-[#EEF3FB]' };
     case 'darc_compliance':
-      return { label: tr.role_badge_darc_compliance, color: 'bg-teal-50 text-teal-800 border-teal-200' };
+      return { label: tr.role_badge_darc_compliance, color: 'bg-[#E8F8EF] text-[#128C5E] border-[#E8F8EF]' };
     case 'system_admin':
       return { label: tr.role_badge_system_admin, color: 'bg-purple-50 text-purple-800 border-purple-200' };
     case 'security_admin':
@@ -48,11 +48,11 @@ export const getRoleBadge = (role: UserRole, lang: Language = 'fr') => {
     case 'consultation':
       return { label: tr.role_badge_consultation, color: 'bg-slate-100 text-slate-700 border-slate-200' };
     case 'audit_committee':
-      return { label: tr.role_badge_audit_committee, color: 'bg-cyan-50 text-cyan-800 border-cyan-200' };
+      return { label: tr.role_badge_audit_committee, color: 'bg-[#EEF3FB] text-[#1449B0] border-[#EEF3FB]' };
     case 'executive':
       return { label: tr.role_badge_executive, color: 'bg-slate-800 text-white border-slate-700' };
     case 'reporter':
-      return { label: tr.role_badge_reporter, color: 'bg-emerald-50 text-emerald-800 border-emerald-200' };
+      return { label: tr.role_badge_reporter, color: 'bg-[#E8F8EF] text-[#128C5E] border-[#E8F8EF]' };
   }
 };
 

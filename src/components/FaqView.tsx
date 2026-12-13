@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 import React, { useState } from 'react';
 import { HelpCircle, ChevronDown, Send, ChevronRight } from 'lucide-react';
 // === AMÉLIORATION AJOUTÉE (FAQ en une colonne + encadré d'aide) ===
@@ -55,15 +58,15 @@ export const FaqView: React.FC<FaqViewProps> = ({ lang, onStartNewAlert, onGoToT
         {/* === AMÉLIORATION AJOUTÉE === point d'interrogation noir sur fond
             blanc (variante « B » choisie par l'utilisateur) */}
         <div
-          className="activa-enter w-12 h-12 rounded-2xl bg-white ring-1 ring-slate-200 shadow-[0_10px_24px_-14px_rgb(15_23_42/0.35)] flex items-center justify-center text-black"
+          className="activa-enter w-12 h-12 rounded bg-white shadow-[0_10px_24px_-14px_rgb(15_23_42/0.35)] flex items-center justify-center text-black"
           style={{ '--d': '0ms' } as React.CSSProperties}
         >
           <HelpCircle className="w-6 h-6" strokeWidth={1.75} />
         </div>
-        <h1 className="activa-enter text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight" style={{ '--d': '100ms' } as React.CSSProperties}>
+        <h1 className="activa-enter text-3xl sm:text-4xl font-extrabold text-slate-900 " style={{ '--d': '100ms' } as React.CSSProperties}>
           {t.faq_title}
         </h1>
-        <div className="activa-draw-x w-12 h-1 rounded-full bg-gradient-to-r from-blue-600 to-sky-400" style={{ '--d': '250ms' } as React.CSSProperties} />
+        <div className="activa-draw-x w-12 h-1 rounded bg-[#1449B0] " style={{ '--d': '250ms' } as React.CSSProperties} />
         <p className="activa-enter text-sm text-slate-600" style={{ '--d': '200ms' } as React.CSSProperties}>{t.faq_subtitle}</p>
       </div>
 
@@ -81,32 +84,31 @@ export const FaqView: React.FC<FaqViewProps> = ({ lang, onStartNewAlert, onGoToT
           return (
             <div
               key={idx}
-              className={`activa-enter group rounded-[22px] border bg-white transition-all duration-300 ${
-                open
-                  ? 'border-slate-200/90 shadow-[0_24px_48px_-28px_rgb(15_23_42/0.5)]'
-                  : 'border-slate-200/90 shadow-[0_18px_36px_-30px_rgb(15_23_42/0.45)] hover:border-slate-300 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-20px_rgb(15_23_42/0.3)]'
-              }`}
+              // === AMÉLIORATION AJOUTÉE (sobriété visuelle) === sans cadre ni ombre.
+              className={`activa-enter group rounded bg-white transition-colors duration-300 ${open ? '' : 'hover:bg-[#EEF3FB]'}`}
               style={{ '--d': `${250 + idx * 70}ms` } as React.CSSProperties}
             >
               <button
                 onClick={() => setOpenFaqIndex(open ? null : idx)}
                 aria-expanded={open}
                 aria-controls={panelId}
-                className="w-full flex items-center gap-4 px-5 py-4 text-left rounded-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200"
+                className="w-full flex items-center gap-4 px-5 py-4 text-left rounded focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#EEF3FB]"
               >
+                {/* === AMÉLIORATION AJOUTÉE (sobriété visuelle) === numéros « 01, 02… » masqués. */}
                 <span
-                  className={`text-[11px] font-semibold tabular-nums tracking-[0.12em] shrink-0 transition-colors duration-300 ${
-                    open ? 'text-blue-600' : 'text-slate-300 group-hover:text-slate-400'
+                  hidden
+                  className={`text-[11px] font-semibold tabular-nums shrink-0 transition-colors duration-300 ${
+                    open ? 'text-[#1449B0]' : 'text-slate-300 group-hover:text-slate-400'
                   }`}
                 >
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <span className={`flex-1 text-[15px] font-semibold transition-colors duration-300 ${open ? 'text-slate-900' : 'text-slate-800'}`}>{item.q}</span>
                 <span
-                  className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
+                  className={`w-8 h-8 rounded flex items-center justify-center shrink-0 transition-all duration-300 ${
                     open
-                      ? 'bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-md shadow-blue-600/30 rotate-180'
-                      : 'bg-slate-50 text-slate-400 ring-1 ring-inset ring-slate-200 group-hover:text-blue-600 group-hover:ring-blue-200'
+                      ? 'bg-[#1449B0] text-white shadow-md shadow-[#1449B0]/30 rotate-180'
+                      : 'bg-slate-50 text-slate-400 group-hover:text-[#1449B0] group-hover:ring-[#EEF3FB]'
                   }`}
                 >
                   <ChevronDown className="w-4 h-4" strokeWidth={2} />
@@ -121,7 +123,7 @@ export const FaqView: React.FC<FaqViewProps> = ({ lang, onStartNewAlert, onGoToT
                 }`}
               >
                 <div className="overflow-hidden">
-                  <div className="mx-5 mb-5 pt-3 border-t border-slate-100 pl-[calc(1.5rem+0.25rem)] text-sm text-slate-600 leading-relaxed">
+                  <div className="mx-5 mb-5 text-sm text-slate-600 leading-relaxed">
                     {item.a}
                   </div>
                 </div>
@@ -130,22 +132,24 @@ export const FaqView: React.FC<FaqViewProps> = ({ lang, onStartNewAlert, onGoToT
           );
         })}
       </div>
-      <aside className="activa-enter lg:sticky lg:top-6 rounded-[24px] bg-white ring-1 ring-slate-200/90 shadow-[0_24px_48px_-30px_rgb(15_23_42/0.5)] p-6" style={{ '--d': '450ms' } as React.CSSProperties}>
-        <p className="text-[17px] font-extrabold tracking-tight text-[#12305F]">{t.faq_aside_title}</p>
+      <aside className="activa-enter lg:sticky lg:top-6 rounded bg-white p-6" style={{ '--d': '450ms' } as React.CSSProperties}>
+        <p className="text-[17px] font-extrabold text-[#0B2545]">{t.faq_aside_title}</p>
         <p className="mt-1.5 text-[13px] text-slate-600 leading-relaxed">{t.faq_aside_desc}</p>
         <div className="mt-5 space-y-2.5">
-          <a href="https://wa.me/237687454545" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 rounded-2xl bg-[#E8F8EF] px-4 py-3 text-[13.5px] font-bold text-[#0E7A57] transition-colors hover:bg-[#D6F2E2] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200">
+          <a href="https://wa.me/237687454545" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 rounded bg-[#E8F8EF] px-4 py-3 text-[13.5px] font-bold text-[#128C5E] transition-colors hover:bg-[#E8F8EF] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#E8F8EF]">
             <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={2} />
             <span className="flex-1">{t.helpline_whatsapp_btn}</span>
             <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2} />
           </a>
-          <a href="mailto:activa.whistleblowing@group-activa.com" className="group flex items-center gap-3 rounded-2xl bg-[#EEF0FF] px-4 py-3 text-[13.5px] font-bold text-[#3341C4] transition-colors hover:bg-[#E2E6FF] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200">
+          <a href="mailto:activa.whistleblowing@group-activa.com" className="group flex items-center gap-3 rounded bg-[#EEF3FB] px-4 py-3 text-[13.5px] font-bold text-[#1449B0] transition-colors hover:bg-[#EEF3FB] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#EEF3FB]">
             <Mail className="w-4 h-4 shrink-0" strokeWidth={2} />
             <span className="flex-1">{t.helpline_email_btn}</span>
             <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2} />
           </a>
-          {onGoToTrack && (
-            <button type="button" onClick={onGoToTrack} className="group w-full flex items-center gap-3 rounded-2xl bg-[#EAF0FA] px-4 py-3 text-left text-[13.5px] font-bold text-[#1449B0] transition-colors hover:bg-[#DCE7FA] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1449B0]/20">
+          {/* === AMÉLIORATION AJOUTÉE (sobriété visuelle) === masqué : « Suivre mon signalement »
+              figure déjà dans l'en-tête (« texte qui se répète »). */}
+          {false && onGoToTrack && (
+            <button type="button" onClick={onGoToTrack} className="group w-full flex items-center gap-3 rounded bg-[#EEF3FB] px-4 py-3 text-left text-[13.5px] font-bold text-[#1449B0] transition-colors hover:bg-[#EEF3FB] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1449B0]/20">
               <Search className="w-4 h-4 shrink-0" strokeWidth={2} />
               <span className="flex-1">{t.btn_track_existing}</span>
               <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2} />
@@ -156,15 +160,18 @@ export const FaqView: React.FC<FaqViewProps> = ({ lang, onStartNewAlert, onGoToT
       </div>
 
       {/* Même appel à l'action qu'ailleurs sur le site — jamais un cul-de-sac. */}
+      {/* === AMÉLIORATION AJOUTÉE (sobriété visuelle) === bandeau masqué : dégradé, et
+          texte répété de l'accueil ; « Signaler une préoccupation » reste dans l'en-tête. */}
       <div
-        className="activa-enter relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[24px] bg-[radial-gradient(900px_400px_at_85%_0%,#5A86D4_0%,#3463B6_48%,#2A5299_100%)] p-6 sm:p-7 shadow-[0_24px_50px_-26px_rgb(11_37_69/0.7)]"
+        hidden
+        className="activa-enter relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded bg-[radial-gradient(900px_400px_at_85%_0%,#5A86D4_0%,#3463B6_48%,#2A5299_100%)] p-6 sm:p-7 shadow-[0_24px_50px_-26px_rgb(11_37_69/0.7)]"
         style={{ '--d': '700ms' } as React.CSSProperties}
       >
-        <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 w-64 h-64 rounded-full bg-sky-400/20 blur-3xl" />
-        <p className="relative text-base sm:text-lg text-white font-semibold tracking-tight">{t.cta_band_desc}</p>
+        <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 w-64 h-64 rounded bg-[#1449B0]/20 blur-3xl" />
+        <p className="relative text-base sm:text-lg text-white font-semibold ">{t.cta_band_desc}</p>
         <button
           onClick={onStartNewAlert}
-          className="group relative flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-blue-700 hover:text-blue-800 font-bold text-xs sm:text-sm shadow-lg shadow-black/20 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-300 shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
+          className="group relative flex items-center justify-center gap-2 px-5 py-3 rounded bg-white text-[#1449B0] hover:text-[#1449B0] font-bold text-xs sm:text-sm shadow-lg shadow-black/20 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-300 shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#EEF3FB]"
         >
           <Send className="w-4 h-4" strokeWidth={1.75} />
           {/* === AMÉLIORATION AJOUTÉE (moins de répétitions) === même action, libellé différent de l'en-tête. */}

@@ -1,3 +1,5 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
 /**
  * === AMÉLIORATION AJOUTÉE (ligne d'assistance ouverte à tout le Groupe) ===
  *
@@ -76,13 +78,13 @@ function AngolaEmblem() {
 
 export function FlagMark({ code, className = 'w-7 h-5' }: { code: string; className?: string }) {
   const f = FLAG_STRIPES[code];
-  if (!f) return <span className={`${className} rounded-[4px] bg-slate-200`} aria-hidden="true" />;
+  if (!f) return <span className={`${className} rounded bg-slate-200`} aria-hidden="true" />;
   const step = 100 / f.colors.length;
   const stops = f.colors.map((c, i) => `${c} ${i * step}% ${(i + 1) * step}%`).join(', ');
   return (
     <span
       aria-hidden="true"
-      className={`${className} relative inline-block shrink-0 overflow-hidden rounded-[4px] ring-1 ring-black/10 shadow-sm`}
+      className={`${className} relative inline-block shrink-0 overflow-hidden rounded ring-1 ring-black/10 shadow-sm`}
       style={{ background: f.bg ?? `linear-gradient(${f.dir === 'v' ? '90deg' : '180deg'}, ${stops})` }}
     >
       <FlagStar code={code} />
@@ -113,7 +115,7 @@ export function GroupCountriesTicker({ label, lang }: { label: string; lang?: La
   const row = [...countries, ...countries];
   return (
     <div className="mt-6">
-      <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#C9DAF8]">
+      <p className="flex items-center gap-2 text-[11px] font-bold text-[#C9DAF8]">
         <Globe2 className="w-3.5 h-3.5" strokeWidth={2} />
         {label}
       </p>
@@ -144,25 +146,25 @@ export function GroupReachCard({ title, subtitle }: { title: string; subtitle: s
   const countries = groupCountries();
   const entityCount = ACTIVA_ENTITIES.length;
   return (
-    <div className="h-full bg-white rounded-[28px] border border-slate-200/90 shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)] p-7 sm:p-9 flex flex-col">
+    <div className="h-full bg-white rounded border border-slate-200/90 shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)] p-7 sm:p-9 flex flex-col">
       {/* === AMÉLIORATION AJOUTÉE (texte simplifié) === sur demande explicite :
           sans titre, l'en-tête se réduit à l'icône et la phrase principale ;
           la pastille « pays · filiales » et le pied « WhatsApp · E-mail »
           restent dans le code, masqués. */}
       <div className={`${title ? 'flex' : 'hidden'} items-center justify-between gap-3 flex-wrap`}>
         <span className="inline-flex items-center gap-2.5">
-          <span className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#2B5FC8] to-[#0F3C93] text-white flex items-center justify-center shadow-[0_10px_22px_-10px_rgb(20_73_176/0.95)]">
+          <span className="w-10 h-10 rounded bg-[#2B5FC8] text-white flex items-center justify-center shadow-[0_10px_22px_-10px_rgb(20_73_176/0.95)]">
             <Globe2 className="w-5 h-5" strokeWidth={1.8} />
           </span>
           <span className="text-[15px] font-extrabold text-[#0B2545]">{title}</span>
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF3FC] px-2.5 py-1 text-[11px] font-bold text-[#1449B0]">
+        <span className="inline-flex items-center gap-1.5 rounded bg-[#EEF3FC] px-2.5 py-1 text-[11px] font-bold text-[#1449B0]">
           {countries.length} pays · {entityCount} filiales
         </span>
       </div>
-      <p className={`${title ? 'mt-6' : 'flex items-center gap-3'} text-[22px] sm:text-[26px] font-extrabold tracking-tight leading-tight text-[#0B2545]`}>
+      <p className={`${title ? 'mt-6' : 'flex items-center gap-3'} text-[22px] sm:text-[26px] font-extrabold leading-tight text-[#0B2545]`}>
         {!title && (
-          <span className="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-[#2B5FC8] to-[#0F3C93] text-white flex items-center justify-center shadow-[0_10px_22px_-10px_rgb(20_73_176/0.95)]">
+          <span className="w-10 h-10 shrink-0 rounded bg-[#2B5FC8] text-white flex items-center justify-center shadow-[0_10px_22px_-10px_rgb(20_73_176/0.95)]">
             <Globe2 className="w-5 h-5" strokeWidth={1.8} />
           </span>
         )}
@@ -190,14 +192,14 @@ export function GroupReachCard({ title, subtitle }: { title: string; subtitle: s
 /* ------------------------------------------------------------------ */
 export function CountrySlide({ country, openLabel, onWhatsApp, onEmail }: { country: GroupCountry; openLabel: string; onWhatsApp: string; onEmail: string }) {
   return (
-    <div className="h-full bg-white rounded-[28px] border border-slate-200/90 shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)] p-7 sm:p-9 flex flex-col">
+    <div className="h-full bg-white rounded border border-slate-200/90 shadow-[0_40px_80px_-36px_rgb(3_16_48/0.85)] p-7 sm:p-9 flex flex-col">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <span className="inline-flex items-center gap-3">
-          <FlagMark code={country.code} className="w-11 h-8 rounded-md" />
-          <span className="text-[24px] font-extrabold tracking-tight text-[#0B2545]">{country.name}</span>
+          <FlagMark code={country.code} className="w-11 h-8 rounded" />
+          <span className="text-[24px] font-extrabold text-[#0B2545]">{country.name}</span>
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
-          <span className="activa-live-dot w-2 h-2 rounded-full bg-emerald-500" />
+        <span className="inline-flex items-center gap-1.5 rounded bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
+          <span className="activa-live-dot w-2 h-2 rounded bg-emerald-500" />
           {openLabel}
         </span>
       </div>
@@ -210,11 +212,11 @@ export function CountrySlide({ country, openLabel, onWhatsApp, onEmail }: { coun
         ))}
       </ul>
       <div className="mt-auto pt-7 grid grid-cols-2 gap-2.5">
-        <a href={onWhatsApp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-[#2B5FC8] to-[#1449B0] text-white text-sm font-bold shadow-lg shadow-[#1449B0]/30">
+        <a href={onWhatsApp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-[#2B5FC8] text-white text-sm font-bold shadow-lg shadow-[#1449B0]/30">
           <MessageCircle className="w-4 h-4" strokeWidth={2} />
           WhatsApp
         </a>
-        <a href={onEmail} className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold">
+        <a href={onEmail} className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-white border border-slate-200 text-slate-700 text-sm font-semibold">
           <Mail className="w-4 h-4" strokeWidth={1.9} />
           E-mail
         </a>
