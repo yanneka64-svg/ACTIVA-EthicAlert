@@ -13,6 +13,19 @@
 import React, { useState, useRef } from 'react';
 import { storage } from '../../../services/storage';
 import { AlertRecord, UserProfile, EvidenceFile } from '../../../types';
+// === AMÉLIORATION AJOUTÉE (rapport d'investigation structuré) ===
+import { reportToPlainText, serializeReport, type ReportSectionLabels, type StructuredInvestigationReport } from '../../../domain/investigationReport';
+
+/** Libellés des sections du rapport, tirés des traductions de l'interface. */
+export function reportLabelsFrom(t: Record<string, string>): ReportSectionLabels {
+  const k = (key: string) => t[`irpt_${key}`] ?? key;
+  return {
+    title_preliminary: k('title_preliminary'), title_final: k('title_final'), reference: k('reference'), subject: k('subject'),
+    to: k('to'), from: k('from'), status: k('status'), date: k('date'), s1: k('s1'), s2: k('s2'),
+    s2_objectives: k('s2_objectives'), s2_work: k('s2_work'), s3: k('s3'), s4: k('s4'), s5: k('s5'), s6: k('s6'),
+    s7: k('s7'), s7_owner: k('s7_owner'), s7_deadline: k('s7_deadline'), s8: k('s8'), annexes: k('annexes'), annex: k('annex'),
+  };
+}
 
 export function useInvestigationReportForm(selectedAlert: AlertRecord | null, activeUser: UserProfile) {
   // === AMÉLIORATION AJOUTÉE (Rapport d'investigation obligatoire avant
@@ -66,6 +79,41 @@ export function useInvestigationReportForm(selectedAlert: AlertRecord | null, ac
     setReportFile(undefined);
   };
 
+  // === AMÉLIORATION AJOUTÉE (rapport d'investigation structuré) === même
+  // enregistrement que ci-dessus (fichier compris), avec en plus le rapport
+  // au format DARC (JSON) ; sa version texte remplit `investigationReport`.
+  const handleSaveStructuredReport = (report: StructuredInvestigationReport, t: Record<string, string>) => {
+    if (!selectedAlert) return;
+    const text = reportToPlainText(report, reportLabelsFrom(t));
+    storage.saveAlert({
+      ...selectedAlert,
+      investigationReportData: serializeReport(report),
+      investigationReport: text || undefined,
+      investigationReportFile: reportFile,
+      investigationReportFileId: reportFile?.id,
+      investigationReportBy: activeUser.name,
+      investigationReportAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    });
+    storage.logAudit(
+      'INVESTIGATION_REPORT_SAVED',
+      `Rapport d'investigation (${report.status === 'final' ? 'final' : 'préliminaire'}) rédigé pour le dossier ${selectedAlert.trackingNumber} par ${activeUser.name}.`,
+      { id: selectedAlert.id, trackingNumber: selectedAlert.trackingNumber },
+      activeUser
+    );
+    const caseId = selectedAlert.mirroredCaseId;
+    const alertId = selectedAlert.id;
+    const file = reportFile;
+    if (caseId && file?.dataUrl && !file.cloudCaseId) {
+      void import('../../../services/evidenceUpload')
+        .then(({ uploadStaffEvidence }) => uploadStaffEvidence(caseId, file, 'Rapport d’investigation'))
+        .then((ok) => ok && storage.markEvidenceStoredOnServer(alertId, file.id, caseId));
+    }
+    setShowReportModal(false);
+    setReportDraft('');
+    setReportFile(undefined);
+  };
+
   // === AMÉLIORATION AJOUTÉE (Import d'un rapport d'investigation en
   // fichier) === Même mécanique de lecture que handleAddEvidenceFile
   // ci-dessus (FileReader → dataUrl) mais reste local à la modale
@@ -100,5 +148,7 @@ export function useInvestigationReportForm(selectedAlert: AlertRecord | null, ac
     reportFileInputRef,
     handleSaveInvestigationReport,
     handleImportReportFile,
+    // === AMÉLIORATION AJOUTÉE (rapport d'investigation structuré) ===
+    handleSaveStructuredReport,
   };
 }

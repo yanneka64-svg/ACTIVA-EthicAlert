@@ -45,6 +45,8 @@ interface ReportSectionProps {
   setConflictOutcome: (v: 'no_conflict' | 'conflict_identified') => void;
   setConflictDetails: (v: string) => void;
   setShowConflictModal: (v: boolean) => void;
+  // === AMÉLIORATION AJOUTÉE (rapport d'investigation structuré) ===
+  onPrintInvestigationReport?: () => void;
 }
 
 export const ReportSection: React.FC<ReportSectionProps> = ({
@@ -58,6 +60,7 @@ export const ReportSection: React.FC<ReportSectionProps> = ({
   setConflictOutcome,
   setConflictDetails,
   setShowConflictModal,
+  onPrintInvestigationReport,
 }) => {
   return (
     <>
@@ -91,6 +94,17 @@ export const ReportSection: React.FC<ReportSectionProps> = ({
           <Printer className="w-3.5 h-3.5" />
           {t.case_btn_generate_report}
         </button>
+        {/* === AMÉLIORATION AJOUTÉE (rapport d'investigation structuré) === rapport complet au format DARC. */}
+        {selectedAlert.investigationReportData && onPrintInvestigationReport && (
+          <button
+            type="button"
+            onClick={onPrintInvestigationReport}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#EEF3FB] hover:bg-[#1449B0] text-[#1449B0] hover:text-white font-bold transition-colors"
+          >
+            <Printer className="w-3.5 h-3.5" />
+            {t.irpt_print_btn}
+          </button>
+        )}
       </div>
 
       <div className="p-3 bg-amber-50 rounded border-amber-200 text-amber-900 flex items-center gap-2">

@@ -51,6 +51,10 @@ import { CaseDetailSidebar } from './investigation/CaseDetailSidebar';
 import { AddInterviewModal } from './investigation/AddInterviewModal';
 import { CloseModal } from './investigation/CloseModal';
 import { ReportModal } from './investigation/ReportModal';
+// === AMÉLIORATION AJOUTÉE (rapport d'investigation structuré) ===
+import { StructuredReportEditor } from './investigation/StructuredReportEditor';
+import { InvestigationReportPrintView } from './investigation/InvestigationReportPrintView';
+import { createDefaultReport, parseReport, type StructuredInvestigationReport } from '../domain/investigationReport';
 import { ConflictModal } from './investigation/ConflictModal';
 import { CreateCaseModal } from './investigation/CreateCaseModal';
 import { ConfirmDialog } from './ui';
@@ -605,7 +609,19 @@ export const InvestigationDesk: React.FC<InvestigationDeskProps> = ({
     reportFileInputRef,
     handleSaveInvestigationReport,
     handleImportReportFile,
+    handleSaveStructuredReport,
   } = useInvestigationReportForm(selectedAlert, activeUser);
+  // === AMÉLIORATION AJOUTÉE (rapport d'investigation structuré) === rapport à
+  // imprimer (depuis l'éditeur, même non enregistré, ou depuis l'onglet Rapport).
+  const [printStructuredReport, setPrintStructuredReport] = useState<StructuredInvestigationReport | null>(null);
+  useEffect(() => {
+    if (!printStructuredReport) return;
+    const timer = window.setTimeout(() => {
+      window.print();
+      setPrintStructuredReport(null);
+    }, 50);
+    return () => window.clearTimeout(timer);
+  }, [printStructuredReport]);
   const {
     showEscalateModal,
     setShowEscalateModal,
@@ -1021,6 +1037,11 @@ export const InvestigationDesk: React.FC<InvestigationDeskProps> = ({
                 setConflictOutcome={setConflictOutcome}
                 setConflictDetails={setConflictDetails}
                 setShowConflictModal={setShowConflictModal}
+                // === AMÉLIORATION AJOUTÉE (rapport d'investigation structuré) ===
+                onPrintInvestigationReport={() => {
+                  const report = parseReport(selectedAlert.investigationReportData);
+                  if (report) setPrintStructuredReport(report);
+                }}
               />
             )}
 
@@ -1341,7 +1362,33 @@ export const InvestigationDesk: React.FC<InvestigationDeskProps> = ({
           ci-dessus, couleur distincte (teal). Texte et fichier importé sont
           tous deux facultatifs pris isolément, mais au moins l'un des deux
           est requis (voir handleSaveInvestigationReport). */}
+      {/* === AMÉLIORATION AJOUTÉE (rapport d'investigation structuré) === éditeur au
+          format DARC ; l'ancienne modale (texte libre) reste ci-dessous, non affichée. */}
       {showReportModal && selectedAlert && (
+        <StructuredReportEditor
+          t={t}
+          selectedAlert={selectedAlert}
+          initial={
+            parseReport(selectedAlert.investigationReportData) ??
+            createDefaultReport(selectedAlert, { name: activeUser.name, title: activeUser.roleTitle }, lang === 'en' ? 'en' : lang === 'pt' ? 'pt' : 'fr')
+          }
+          reportFile={reportFile}
+          setReportFile={setReportFile}
+          reportFileInputRef={reportFileInputRef}
+          handleImportReportFile={handleImportReportFile}
+          onCancel={() => setShowReportModal(false)}
+          onSave={(report) => handleSaveStructuredReport(report, t)}
+          onPrint={(report) => setPrintStructuredReport(report)}
+        />
+      )}
+      {printStructuredReport && (
+        <InvestigationReportPrintView
+          report={printStructuredReport}
+          t={t}
+          locale={lang === 'en' ? 'en-GB' : lang === 'pt' ? 'pt-PT' : 'fr-FR'}
+        />
+      )}
+      {false && showReportModal && selectedAlert && (
         <ReportModal
           t={t}
           selectedAlert={selectedAlert}
