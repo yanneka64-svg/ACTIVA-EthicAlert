@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor OperatorCaseDesk — extraction par
  * section) ===
@@ -39,17 +42,17 @@ export const OperatorFilterBar: React.FC<OperatorFilterBarProps> = ({
   hasActiveFilters,
   resetFilters,
 }) => {
-  const selectClass = 'px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-medium text-slate-700 text-xs';
+  const selectClass = 'px-2.5 py-1.5 border border-slate-300 rounded bg-white font-medium text-slate-700 text-xs';
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center gap-2">
+    <div className="bg-white rounded shadow-sm p-4 flex flex-wrap items-center gap-2">
       <div className="relative flex-1 min-w-[180px]">
         <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder={t.op_search_ph}
-          className="w-full pl-8 pr-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-xs"
+          className="w-full pl-8 pr-2.5 py-1.5 border border-slate-300 rounded bg-white text-xs"
         />
       </div>
       <select value={countryFilter} onChange={(e) => setCountryFilter(e.target.value)} className={selectClass}>
@@ -74,7 +77,7 @@ export const OperatorFilterBar: React.FC<OperatorFilterBarProps> = ({
           supprimé côté logique, seuls ces contrôles disparaissent de
           l'écran. */}
       {hasActiveFilters && (
-        <button onClick={resetFilters} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-50 text-xs font-semibold">
+        <button onClick={resetFilters} className="flex items-center gap-1.5 px-2.5 py-1.5 rounded text-slate-600 hover:bg-slate-50 text-xs font-semibold">
           <RotateCcw className="w-3.5 h-3.5" />
           {t.op_reset}
         </button>

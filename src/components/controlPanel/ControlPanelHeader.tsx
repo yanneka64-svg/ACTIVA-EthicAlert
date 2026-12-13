@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor ControlPanel — extraction par
  * section) ===
@@ -43,16 +46,17 @@ export const ControlPanelHeader: React.FC<ControlPanelHeaderProps> = ({
   setShowExportModal,
 }) => {
   return (
-    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white p-5 rounded shadow-xs">
       <div className="flex items-center gap-3.5">
-        <div className="w-12 h-12 rounded-2xl bg-[#0B2545] text-amber-400 flex items-center justify-center shrink-0 shadow-md ring-2 ring-blue-900/20">
+        <div className="w-12 h-12 rounded bg-[#0B2545] text-amber-400 flex items-center justify-center shrink-0 shadow-md ring-[#0B2545]/20">
           <LayoutDashboard className="w-6 h-6" />
         </div>
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">{t.cp_title}</h2>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <h2 className="text-xl font-extrabold text-slate-900 ">{t.cp_title}</h2>
+            {/* === AMÉLIORATION AJOUTÉE (sobriété visuelle) === indicateur en texte simple, sans pastille. */}
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+              <span className="w-1.5 h-1.5 rounded bg-emerald-500 animate-pulse" />
               Live DARC
             </span>
           </div>
@@ -88,7 +92,7 @@ export const ControlPanelHeader: React.FC<ControlPanelHeaderProps> = ({
               setCustomEnd('');
             }
           }}
-          className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-[11px] font-bold text-slate-700 hover:bg-slate-50 transition shadow-2xs cursor-pointer"
+          className="px-3 py-1.5 rounded border border-slate-200 bg-white text-[11px] font-bold text-slate-700 hover:bg-slate-50 transition shadow-2xs cursor-pointer"
         >
           <option value="">{t.cp_year_all}</option>
           {availableYears.map((y) => (
@@ -101,14 +105,14 @@ export const ControlPanelHeader: React.FC<ControlPanelHeaderProps> = ({
             type="date"
             value={customStart}
             onChange={(e) => { setCustomStart(e.target.value); setPeriod('custom'); setSelectedYear(null); }}
-            className="border border-slate-200 rounded-xl px-3 py-1.5 bg-white text-slate-800 shadow-2xs"
+            className="border border-slate-200 rounded px-3 py-1.5 bg-white text-slate-800 shadow-2xs"
           />
           <span className="text-slate-400">→</span>
           <input
             type="date"
             value={customEnd}
             onChange={(e) => { setCustomEnd(e.target.value); setPeriod('custom'); setSelectedYear(null); }}
-            className="border border-slate-200 rounded-xl px-3 py-1.5 bg-white text-slate-800 shadow-2xs"
+            className="border border-slate-200 rounded px-3 py-1.5 bg-white text-slate-800 shadow-2xs"
           />
         </div>
         {/* === AMÉLIORATION AJOUTÉE (Correction demandée — bouton
@@ -124,7 +128,7 @@ export const ControlPanelHeader: React.FC<ControlPanelHeaderProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowExportModal(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold shadow-xs transition cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#1449B0] hover:bg-[#1449B0] text-white text-[11px] font-bold shadow-xs transition cursor-pointer"
           >
             <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-300" /> {t.cp_btn_export}
           </button>

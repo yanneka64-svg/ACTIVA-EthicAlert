@@ -16,6 +16,8 @@
  */
 import type { AlertRecord, AlertStatus, SeverityLevel } from '../types';
 import type { CaseStatus } from './caseTypes';
+// === AMÉLIORATION AJOUTÉE (rapport d'investigation structuré) ===
+import { REPORT_DATA_MAX_CHARS } from './investigationReport';
 
 export const PORTAL_STATUSES: AlertStatus[] = ['new', 'under_review', 'investigation', 'corrective_action', 'closed', 'archived', 'reopened'];
 export const PORTAL_WORKFLOW_STATUSES: CaseStatus[] = [
@@ -45,6 +47,8 @@ type DateField = (typeof PORTAL_DATE_FIELDS)[number];
 
 /** Ce que le serveur conserve dans `Case.portal`. */
 export type PortalState = Partial<Record<LongField | ShortField | DateField, string>> & {
+  // === AMÉLIORATION AJOUTÉE (rapport d'investigation structuré) === JSON du rapport.
+  investigationReportData?: string;
   status?: AlertStatus;
   workflowStatus?: CaseStatus;
   severity?: SeverityLevel;
@@ -55,6 +59,8 @@ export type PortalStateKey = keyof PortalState;
 
 export const PORTAL_KEYS: PortalStateKey[] = [
   'status', 'workflowStatus', 'severity', 'independentRoutingExcludedUserIds', 'independentRoutingUnresolved',
+  // === AMÉLIORATION AJOUTÉE (rapport d'investigation structuré) ===
+  'investigationReportData',
   ...PORTAL_LONG_TEXT_FIELDS, ...PORTAL_SHORT_TEXT_FIELDS, ...PORTAL_DATE_FIELDS,
 ];
 
@@ -316,6 +322,15 @@ export function sanitizePortalPatch(input: unknown): PortalPatch {
           throw new PortalPatchError(`${key} must list user ids.`);
         }
         portal[key] = [...new Set(value as string[])];
+      } else if (key === 'investigationReportData') {
+        // === AMÉLIORATION AJOUTÉE (rapport d'investigation structuré) === JSON valide, taille bornée.
+        const json = text(value, REPORT_DATA_MAX_CHARS, key);
+        try {
+          JSON.parse(json);
+        } catch {
+          throw new PortalPatchError('investigationReportData must be JSON.');
+        }
+        portal[key] = json;
       } else if ((PORTAL_LONG_TEXT_FIELDS as readonly string[]).includes(key)) {
         portal[key] = text(value, 20000, key);
       } else if ((PORTAL_DATE_FIELDS as readonly string[]).includes(key)) {
@@ -387,7 +402,7 @@ export function sanitizePortalPatch(input: unknown): PortalPatch {
       for (const [key, value] of Object.entries(ep)) {
         if (!(PORTAL_CONFLICT_CHECKED_KEYS as string[]).includes(key)) throw new PortalPatchError(`Unknown expected field ${key}.`);
         if (value === null || typeof value === 'boolean') clean[key] = value;
-        else if (typeof value === 'string') clean[key] = text(value, 20000, `expected.${key}`);
+        else if (typeof value === 'string') clean[key] = text(value, key === 'investigationReportData' ? REPORT_DATA_MAX_CHARS : 20000, `expected.${key}`);
         else if (Array.isArray(value) && value.length <= 50 && value.every((v) => typeof v === 'string' && ID_RE.test(v))) clean[key] = value;
         else throw new PortalPatchError(`Invalid expected value for ${key}.`);
       }

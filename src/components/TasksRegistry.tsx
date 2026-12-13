@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Phase 9 — navigation restructurée façon maquette) ===
  *
@@ -105,7 +108,7 @@ export const TasksRegistry: React.FC<TasksRegistryProps> = ({ lang, activeUser, 
     {
       key: 'tracking',
       header: t.cp_col_case_id,
-      render: (a) => <span className="font-mono text-[11px] font-bold text-slate-900">{a.trackingNumber}</span>,
+      render: (a) => <span className="tabular-nums text-[11px] font-bold text-slate-900">{a.trackingNumber}</span>,
     },
     {
       key: 'country',
@@ -125,9 +128,9 @@ export const TasksRegistry: React.FC<TasksRegistryProps> = ({ lang, activeUser, 
         const pct = estimateProgress(a);
         return (
           <div className="flex items-center gap-2 min-w-[100px]">
-            <span className="flex-1 bg-slate-100 rounded-full h-1.5 overflow-hidden">
+            <span className="flex-1 bg-slate-100 rounded h-1.5 overflow-hidden">
               <span
-                className={`block h-1.5 rounded-full ${pct >= 100 ? 'bg-emerald-500' : 'bg-blue-500'}`}
+                className={`block h-1.5 rounded ${pct >= 100 ? 'bg-emerald-500' : 'bg-[#1449B0]'}`}
                 style={{ width: `${pct}%` }}
               />
             </span>
@@ -144,7 +147,7 @@ export const TasksRegistry: React.FC<TasksRegistryProps> = ({ lang, activeUser, 
         return latest ? (
           <span className="text-[11px] text-slate-600 line-clamp-2">{latest.content}</span>
         ) : (
-          <span className="text-[11px] text-slate-400 italic">{t.reg_col_comment_empty}</span>
+          <span className="text-[11px] text-slate-400 ">{t.reg_col_comment_empty}</span>
         );
       },
       hideOnMobile: true,
@@ -170,7 +173,7 @@ export const TasksRegistry: React.FC<TasksRegistryProps> = ({ lang, activeUser, 
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
       <div>
         <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-          <BarChart3 className="w-5 h-5 text-blue-700" />
+          <BarChart3 className="w-5 h-5 text-[#1449B0]" />
           {t.reg_investigations_title}
         </h2>
         <p className="text-xs text-slate-600 mt-1">{t.reg_investigations_subtitle}</p>
@@ -178,8 +181,8 @@ export const TasksRegistry: React.FC<TasksRegistryProps> = ({ lang, activeUser, 
 
       {/* === AMÉLIORATION AJOUTÉE (Refonte Opérateur) === taux de clôture par pays */}
       {closureByCountry.length > 0 && (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">{t.reg_closure_rate_by_country}</p>
+        <div className="bg-white rounded shadow-sm p-4">
+          <p className="text-[11px] font-bold text-slate-400 mb-3">{t.reg_closure_rate_by_country}</p>
           <MiniHBarList data={closureByCountry} color="#16a34a" />
         </div>
       )}
@@ -197,10 +200,10 @@ export const TasksRegistry: React.FC<TasksRegistryProps> = ({ lang, activeUser, 
           <button
             key={bucket}
             onClick={() => setBucketFilter(bucket)}
-            className={`px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition border ${
+            className={`px-3 py-1.5 rounded text-[11px] font-bold whitespace-nowrap transition ${
               bucketFilter === bucket
                 ? 'bg-[#0B2545] text-white border-[#0B2545]'
-                : 'bg-white text-slate-600 border-slate-200 hover:border-blue-300'
+                : 'bg-white text-slate-600 hover:border-[#EEF3FB]'
             }`}
           >
             {label} ({bucketCounts[bucket]})

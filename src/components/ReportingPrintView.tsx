@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 import React from 'react';
 import { ActivaLogo } from './ui/ActivaLogo';
 import { currentT } from '../i18n/currentLang';
@@ -70,7 +73,7 @@ export const ReportingPrintView: React.FC<ReportingPrintViewProps> = ({
 
   return (
     <div className="print-only bg-white text-slate-900 text-[11px] leading-relaxed p-10">
-      <header className="flex items-start justify-between border-b-2 border-[#0B2545] pb-4 mb-6">
+      <header className="flex items-start justify-between pb-4 mb-6">
         <ActivaLogo className="h-12" />
         <div className="text-right">
           <p className="text-sm font-extrabold text-[#0B2545]">{t.print_rep_title}</p>
@@ -109,24 +112,24 @@ export const ReportingPrintView: React.FC<ReportingPrintViewProps> = ({
         <h2 className="text-sm font-bold mb-2">{t.print_severity}</h2>
         <table className="w-full border-collapse">
           <thead>
-            <tr className="border-b border-slate-300 text-left">
+            <tr className=" text-left">
               <th className="py-1 pr-3">{t.print_level}</th>
               <th className="py-1 pr-3">{t.breadcrumb_cases}</th>
               <th className="py-1">{t.print_share}</th>
             </tr>
           </thead>
           <tbody>
-            <tr className="border-b border-slate-100">
+            <tr className=" border-slate-100">
               <td className="py-1 pr-3">{t.rep_noca4}</td>
               <td className="py-1 pr-3">{noca4Count}</td>
               <td className="py-1">{pct(noca4Count, totalAlerts)}%</td>
             </tr>
-            <tr className="border-b border-slate-100">
+            <tr className=" border-slate-100">
               <td className="py-1 pr-3">{t.rep_noca3}</td>
               <td className="py-1 pr-3">{noca3Count}</td>
               <td className="py-1">{pct(noca3Count, totalAlerts)}%</td>
             </tr>
-            <tr className="border-b border-slate-100">
+            <tr className=" border-slate-100">
               <td className="py-1 pr-3">{t.rep_noca2}</td>
               <td className="py-1 pr-3">{noca2Count}</td>
               <td className="py-1">{pct(noca2Count, totalAlerts)}%</td>
@@ -143,12 +146,12 @@ export const ReportingPrintView: React.FC<ReportingPrintViewProps> = ({
       <section className="mb-6 break-inside-avoid">
         <h2 className="text-sm font-bold mb-2">{t.rep_by_category}</h2>
         {Object.keys(categoryCounts).length === 0 ? (
-          <p className="italic text-slate-400">{t.print_no_data}</p>
+          <p className="text-slate-400">{t.print_no_data}</p>
         ) : (
           <table className="w-full border-collapse">
             <tbody>
               {Object.entries(categoryCounts).map(([cat, count]) => (
-                <tr key={cat} className="border-b border-slate-100">
+                <tr key={cat} className=" border-slate-100">
                   <td className="py-1 pr-3">{trData(cat)}</td>
                   <td className="py-1 pr-3">{count}</td>
                   <td className="py-1">{pct(count, totalAlerts)}%</td>
@@ -164,7 +167,7 @@ export const ReportingPrintView: React.FC<ReportingPrintViewProps> = ({
         <table className="w-full border-collapse">
           <tbody>
             {visibleCountries.map((cty) => (
-              <tr key={cty.code} className="border-b border-slate-100">
+              <tr key={cty.code} className=" border-slate-100">
                 <td className="py-1 pr-3">{cty.flag} {cty.name}</td>
                 <td className="py-1">{countryCounts[cty.name] || 0}</td>
               </tr>
@@ -177,7 +180,7 @@ export const ReportingPrintView: React.FC<ReportingPrintViewProps> = ({
         <h2 className="text-sm font-bold mb-2">{t.print_channels}</h2>
         <table className="w-full border-collapse">
           <tbody>
-            <tr className="border-b border-slate-100">
+            <tr className=" border-slate-100">
               <td className="font-semibold py-1 pr-4 w-56">{t.rep_web_portal}</td>
               <td>{webChannelCount}</td>
             </tr>
@@ -189,7 +192,7 @@ export const ReportingPrintView: React.FC<ReportingPrintViewProps> = ({
         </table>
       </section>
 
-      <footer className="mt-10 pt-4 border-t border-slate-200 text-slate-400 flex justify-between text-[10px]">
+      <footer className="mt-10 pt-4 text-slate-400 flex justify-between text-[10px]">
         <span>{t.print_footer.replace('{name}', generatedByName)}</span>
         <span>{t.users_group_activa}</span>
       </footer>

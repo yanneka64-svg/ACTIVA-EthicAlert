@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor AdminConfigView — extraction par
  * onglet) ===
@@ -145,14 +148,14 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
     executive: t.role_badge_executive,
   };
   const ROLE_TONE: Record<string, { avatar: string; badge: string }> = {
-    system_admin: { avatar: 'from-slate-600 to-slate-800', badge: 'bg-slate-100 text-slate-700 ring-slate-200' },
-    security_admin: { avatar: 'from-slate-600 to-slate-800', badge: 'bg-slate-100 text-slate-700 ring-slate-200' },
-    functional_admin: { avatar: 'from-emerald-500 to-emerald-700', badge: 'bg-emerald-50 text-emerald-700 ring-emerald-200' },
-    darc_compliance: { avatar: 'from-violet-500 to-violet-700', badge: 'bg-violet-50 text-violet-700 ring-violet-200' },
-    senior_investigator: { avatar: 'from-indigo-500 to-indigo-700', badge: 'bg-indigo-50 text-indigo-700 ring-indigo-200' },
-    investigator: { avatar: 'from-blue-500 to-blue-700', badge: 'bg-blue-50 text-blue-700 ring-blue-200' },
+    system_admin: { avatar: 'bg-slate-600', badge: 'bg-slate-100 text-slate-700 ring-slate-200' },
+    security_admin: { avatar: 'bg-slate-600', badge: 'bg-slate-100 text-slate-700 ring-slate-200' },
+    functional_admin: { avatar: 'bg-emerald-500', badge: 'bg-emerald-50 text-emerald-700 ring-emerald-200' },
+    darc_compliance: { avatar: 'bg-violet-500', badge: 'bg-violet-50 text-violet-700 ring-violet-200' },
+    senior_investigator: { avatar: 'bg-[#1449B0]', badge: 'bg-[#EEF3FB] text-[#1449B0] ring-[#EEF3FB]' },
+    investigator: { avatar: 'bg-[#1449B0]', badge: 'bg-[#EEF3FB] text-[#1449B0] ring-[#EEF3FB]' },
   };
-  const toneFor = (role: string) => ROLE_TONE[role] ?? { avatar: 'from-amber-400 to-amber-600', badge: 'bg-amber-50 text-amber-700 ring-amber-200' };
+  const toneFor = (role: string) => ROLE_TONE[role] ?? { avatar: 'bg-amber-400', badge: 'bg-amber-50 text-amber-700 ring-amber-200' };
   const initialsOf = (name: string) =>
     name
       .split(/\s+/)
@@ -402,7 +405,7 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
       {/* === AMÉLIORATION AJOUTÉE (écrans d'administration modernisés) ===
           en-tête avec icône, recherche, filtre par rôle, cartes de compte
           avec initiales et rôle lisible. Mêmes actions qu'avant. */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5 text-xs">
+      <div className="bg-white rounded shadow-sm p-6 space-y-5 text-xs">
         <AdminPageHeader
           icon={<UsersIcon />}
           title={t.users_title}
@@ -410,7 +413,7 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
           actions={
             <button
               onClick={openAddUser}
-              className="activa-shine inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold shadow-md shadow-blue-600/25 transition"
+              className="activa-shine inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#1449B0] hover:bg-[#1449B0] text-white font-bold shadow-md shadow-[#1449B0]/25 transition"
             >
               <Plus className="w-4 h-4" /> {t.users_add_account}
             </button>
@@ -422,7 +425,7 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
         {SHOW_ACCOUNT_STORAGE_INDICATORS && firebaseConfigured && cloudMode !== null && (
           <p
             id="users-storage-notice"
-            className={`flex items-start gap-2 rounded-lg border p-2.5 leading-relaxed ${
+            className={`flex items-start gap-2 rounded p-2.5 leading-relaxed ${
               cloudMode ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900'
             }`}
           >
@@ -442,12 +445,12 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
                   id={`users-filter-${r}`}
                   type="button"
                   onClick={() => setRoleFilter(r)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-all duration-300 ${
-                    active ? 'bg-[#0B2545] border-[#0B2545] text-white shadow-sm' : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50'
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-[11px] font-semibold transition-all duration-300 ${
+                    active ? 'bg-[#0B2545] text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-50'
                   }`}
                 >
                   {r === 'all' ? t.adm_filter_all : ROLE_NAME[r] ?? r}
-                  <span className={`px-1.5 rounded-full text-[10px] ${active ? 'bg-white/20' : 'bg-slate-100 text-slate-500'}`}>{n}</span>
+                  <span className={`px-1.5 rounded text-[10px] ${active ? 'bg-white/20' : 'bg-slate-100 text-slate-500'}`}>{n}</span>
                 </button>
               );
             })}
@@ -463,14 +466,14 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
             const tone = toneFor(u.role);
             const scoped = (u.entities?.length ? u.entities : u.countries?.length ? u.countries : null)?.join(', ');
             return (
-            <div key={u.id} className="group flex flex-col md:flex-row md:items-center gap-3 p-4 rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:border-slate-300 hover:shadow-[0_14px_30px_-20px_rgb(15_23_42/0.35)]">
-              <span className={`w-11 h-11 rounded-full bg-gradient-to-br ${tone.avatar} text-white text-sm font-extrabold flex items-center justify-center shrink-0 shadow-sm`}>
+            <div key={u.id} className="group flex flex-col md:flex-row md:items-center gap-3 p-4 rounded bg-white transition-all duration-300 hover:shadow-[0_14px_30px_-20px_rgb(15_23_42/0.35)]">
+              <span className={`w-11 h-11 rounded ${tone.avatar} text-white text-sm font-extrabold flex items-center justify-center shrink-0 shadow-sm`}>
                 {initialsOf(u.name)}
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-bold text-[13px] text-[#0B2545] truncate">{u.name}</span>
-                  <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-bold ring-1 ring-inset ${tone.badge}`}>{ROLE_NAME[u.role] ?? u.role}</span>
+                  <span className={`px-2 py-0.5 rounded text-[10.5px] font-bold ${tone.badge}`}>{ROLE_NAME[u.role] ?? u.role}</span>
                   {/* === AMÉLIORATION AJOUTÉE (comptes du personnel dans Firebase) === */}
                   {SHOW_ACCOUNT_STORAGE_INDICATORS && firebaseConfigured && (
                     <span
@@ -484,13 +487,13 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
                 </div>
                 {u.roleTitle && u.roleTitle !== ROLE_NAME[u.role] && <div className="text-[11.5px] text-slate-500 mt-0.5">{u.roleTitle}</div>}
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5 text-[11px] text-slate-500">
-                  <span className="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono">{u.username}</span>
+                  <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 tabular-nums">{u.username}</span>
                   <span className="inline-flex items-center gap-1 min-w-0"><Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" /><span className="truncate">{u.email}</span></span>
                   <span className="inline-flex items-center gap-1 min-w-0"><Building2 className="w-3.5 h-3.5 text-slate-400 shrink-0" /><span className="truncate">{scoped ?? `${u.entity} (${formatCountryLabel(countries, u.country)})`}</span></span>
                 </div>
               </div>
               <div className="flex items-center gap-1 shrink-0 md:opacity-70 md:group-hover:opacity-100 transition-opacity">
-                <button onClick={() => openEditUser(u)} className="p-2 rounded-xl hover:bg-slate-100 text-slate-600" title={t.btn_modify}>
+                <button onClick={() => openEditUser(u)} className="p-2 rounded hover:bg-slate-100 text-slate-600" title={t.btn_modify}>
                   <Pencil className="w-4 h-4" />
                 </button>
                 {/* === AMÉLIORATION AJOUTÉE (régénération du mot de passe
@@ -499,11 +502,11 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
                     transmission a échoué. */}
                 {resetPasswordConfirmId === u.id ? (
                   <div className="flex items-center gap-1">
-                    <button onClick={() => handleResetPassword(u)} className="px-2 py-1 rounded-lg bg-amber-600 text-white font-bold text-[10px]">{t.common_confirm}</button>
-                    <button onClick={() => setResetPasswordConfirmId(null)} className="px-2 py-1 rounded-lg bg-slate-200 text-slate-700 text-[10px]">{t.btn_cancel}</button>
+                    <button onClick={() => handleResetPassword(u)} className="px-2 py-1 rounded bg-amber-600 text-white font-bold text-[10px]">{t.common_confirm}</button>
+                    <button onClick={() => setResetPasswordConfirmId(null)} className="px-2 py-1 rounded bg-slate-200 text-slate-700 text-[10px]">{t.btn_cancel}</button>
                   </div>
                 ) : (
-                  <button onClick={() => setResetPasswordConfirmId(u.id)} className="p-2 rounded-xl hover:bg-amber-50 text-amber-600" title={t.users_regen_password}>
+                  <button onClick={() => setResetPasswordConfirmId(u.id)} className="p-2 rounded hover:bg-amber-50 text-amber-600" title={t.users_regen_password}>
                     <KeyRound className="w-4 h-4" />
                   </button>
                 )}
@@ -511,21 +514,21 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
                 {u.authSource === 'firebase' && u.id !== activeUser.id &&
                   (resetMfaConfirmId === u.id ? (
                     <div className="flex items-center gap-1">
-                      <button onClick={() => handleResetMfa(u)} className="px-2 py-1 rounded-lg bg-blue-700 text-white font-bold text-[10px]">{t.common_confirm}</button>
-                      <button onClick={() => setResetMfaConfirmId(null)} className="px-2 py-1 rounded-lg bg-slate-200 text-slate-700 text-[10px]">{t.btn_cancel}</button>
+                      <button onClick={() => handleResetMfa(u)} className="px-2 py-1 rounded bg-[#1449B0] text-white font-bold text-[10px]">{t.common_confirm}</button>
+                      <button onClick={() => setResetMfaConfirmId(null)} className="px-2 py-1 rounded bg-slate-200 text-slate-700 text-[10px]">{t.btn_cancel}</button>
                     </div>
                   ) : (
-                    <button onClick={() => setResetMfaConfirmId(u.id)} className="p-2 rounded-xl hover:bg-blue-50 text-blue-700" title={t.users_reset_mfa} aria-label={t.users_reset_mfa}>
+                    <button onClick={() => setResetMfaConfirmId(u.id)} className="p-2 rounded hover:bg-[#EEF3FB] text-[#1449B0]" title={t.users_reset_mfa} aria-label={t.users_reset_mfa}>
                       <Smartphone className="w-4 h-4" />
                     </button>
                   ))}
                 {deleteUserConfirmId === u.id ? (
                   <div className="flex items-center gap-1">
-                    <button onClick={() => handleDeleteUser(u)} className="px-2 py-1 rounded-lg bg-rose-600 text-white font-bold text-[10px]">{t.common_confirm}</button>
-                    <button onClick={() => setDeleteUserConfirmId(null)} className="px-2 py-1 rounded-lg bg-slate-200 text-slate-700 text-[10px]">{t.btn_cancel}</button>
+                    <button onClick={() => handleDeleteUser(u)} className="px-2 py-1 rounded bg-rose-600 text-white font-bold text-[10px]">{t.common_confirm}</button>
+                    <button onClick={() => setDeleteUserConfirmId(null)} className="px-2 py-1 rounded bg-slate-200 text-slate-700 text-[10px]">{t.btn_cancel}</button>
                   </div>
                 ) : (
-                  <button onClick={() => setDeleteUserConfirmId(u.id)} className="p-2 rounded-xl hover:bg-rose-50 text-rose-600" title={t.common_delete}>
+                  <button onClick={() => setDeleteUserConfirmId(u.id)} className="p-2 rounded hover:bg-rose-50 text-rose-600" title={t.common_delete}>
                     <Trash2 className="w-4 h-4" />
                   </button>
                 )}
@@ -540,8 +543,8 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
       {/* MODAL: ADD/EDIT USER */}
       {showUserModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-lg w-full p-6 space-y-4 text-xs">
-            <div className="border-b border-slate-100 pb-3">
+          <div className="bg-white rounded shadow-2xl max-w-lg w-full p-6 space-y-4 text-xs">
+            <div className=" pb-3">
               <h3 className="text-sm font-bold text-slate-900">
                 {editingUserId ? t.users_edit_account : t.users_add_account}
               </h3>
@@ -550,11 +553,11 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-semibold text-slate-700 mb-1">{t.users_full_name}</label>
-                  <input type="text" value={userName} onChange={(e) => setUserName(e.target.value)} className="w-full px-3 py-1.5 border border-slate-300 rounded-lg" required />
+                  <input type="text" value={userName} onChange={(e) => setUserName(e.target.value)} className="w-full px-3 py-1.5 border border-slate-300 rounded" required />
                 </div>
                 <div>
                   <label className="block font-semibold text-slate-700 mb-1">{t.users_email}</label>
-                  <input type="email" value={userEmail} onChange={(e) => setUserEmail(e.target.value)} className="w-full px-3 py-1.5 border border-slate-300 rounded-lg" required />
+                  <input type="email" value={userEmail} onChange={(e) => setUserEmail(e.target.value)} className="w-full px-3 py-1.5 border border-slate-300 rounded" required />
                 </div>
                 <div className="sm:col-span-2">
                   <label className="block font-semibold text-slate-700 mb-1">{t.users_username}</label>
@@ -564,10 +567,10 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
                       value={userUsername}
                       onChange={(e) => setUserUsername(e.target.value)}
                       /* === AMÉLIORATION AJOUTÉE : exemple de saisie retiré (était placeholder={t.users_username_ph}) */
-                      className="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg font-mono"
+                      className="flex-1 px-3 py-1.5 border border-slate-300 rounded tabular-nums"
                       required
                     />
-                    <button type="button" onClick={suggestUsername} className="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-50 font-semibold whitespace-nowrap">
+                    <button type="button" onClick={suggestUsername} className="px-3 py-1.5 rounded text-slate-600 hover:bg-slate-50 font-semibold whitespace-nowrap">
                       {t.users_suggest}
                     </button>
                   </div>
@@ -581,7 +584,7 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
                       5 valeurs — "Lanceur d'alerte" n'y figurait jamais non
                       plus, un compte créé ici étant toujours un compte
                       collaborateur). */}
-                  <select value={userRole} onChange={(e) => setUserRole(e.target.value as UserRole)} className="w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white">
+                  <select value={userRole} onChange={(e) => setUserRole(e.target.value as UserRole)} className="w-full px-3 py-1.5 border border-slate-300 rounded bg-white">
                     <option value="investigator">{t.users_role_investigator}</option>
                     <option value="senior_investigator">{t.users_role_senior_investigator}</option>
                     <option value="functional_admin">{t.users_role_functional_admin}</option>
@@ -595,11 +598,11 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
                 </div>
                 <div>
                   <label className="block font-semibold text-slate-700 mb-1">{t.users_job_title}</label>
-                  <input type="text" value={userRoleTitle} onChange={(e) => setUserRoleTitle(e.target.value)} /* === AMÉLIORATION AJOUTÉE : exemple de saisie retiré (était placeholder={t.users_job_title_ph}) */ className="w-full px-3 py-1.5 border border-slate-300 rounded-lg" />
+                  <input type="text" value={userRoleTitle} onChange={(e) => setUserRoleTitle(e.target.value)} /* === AMÉLIORATION AJOUTÉE : exemple de saisie retiré (était placeholder={t.users_job_title_ph}) */ className="w-full px-3 py-1.5 border border-slate-300 rounded" />
                 </div>
                 <div>
                   <label className="block font-semibold text-slate-700 mb-1">{t.op_col_entity}</label>
-                  <select value={userEntity} onChange={(e) => setUserEntity(e.target.value)} className="w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white">
+                  <select value={userEntity} onChange={(e) => setUserEntity(e.target.value)} className="w-full px-3 py-1.5 border border-slate-300 rounded bg-white">
                     <option value="">{t.users_all_entities}</option>
                     {entities.map((e) => (
                       <option key={e.id} value={e.name}>{e.name}</option>
@@ -608,7 +611,7 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
                 </div>
                 <div>
                   <label className="block font-semibold text-slate-700 mb-1">{t.op_col_country}</label>
-                  <select value={userCountry} onChange={(e) => setUserCountry(e.target.value)} className="w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white">
+                  <select value={userCountry} onChange={(e) => setUserCountry(e.target.value)} className="w-full px-3 py-1.5 border border-slate-300 rounded bg-white">
                     <option value="">{t.users_group_activa}</option>
                     {countries.map((c) => (
                       <option key={c.code} value={c.name}>{c.flag} {c.name}</option>
@@ -616,9 +619,9 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
                   </select>
                 </div>
               </div>
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
-                <button type="button" onClick={() => setShowUserModal(false)} className="px-3 py-1.5 text-slate-600 rounded-lg hover:bg-slate-100">{t.btn_cancel}</button>
-                <button type="submit" disabled={isSavingUser} className="px-4 py-1.5 rounded-xl bg-[#0B2545] hover:bg-[#134074] disabled:opacity-60 text-white font-bold">
+              <div className="flex justify-end gap-2 pt-3 border-slate-100">
+                <button type="button" onClick={() => setShowUserModal(false)} className="px-3 py-1.5 text-slate-600 rounded hover:bg-slate-100">{t.btn_cancel}</button>
+                <button type="submit" disabled={isSavingUser} className="px-4 py-1.5 rounded bg-[#0B2545] hover:bg-[#0B2545] disabled:opacity-60 text-white font-bold">
                   {isSavingUser ? t.users_saving : editingUserId ? t.users_save : t.users_add}
                 </button>
               </div>
@@ -643,9 +646,9 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
               individuelle de chaque champ en plus de la copie groupée déjà
               existante, retour visuel "Copié" propre à chaque bouton, mise en
               page un peu plus aérée. */}
-          <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-sm w-full p-6 space-y-4 text-xs">
+          <div className="bg-white rounded shadow-2xl max-w-sm w-full p-6 space-y-4 text-xs">
             <div className="flex items-start gap-3">
-              <span className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <span className="w-10 h-10 rounded bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
                 <KeyRound className="w-4.5 h-4.5" />
               </span>
               <div>
@@ -655,29 +658,29 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="flex items-center justify-between gap-2 p-2.5 rounded bg-slate-50 border-slate-200">
                 <div className="min-w-0">
-                  <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wide">{t.login_username}</div>
-                  <div className="font-mono text-sm text-slate-900 truncate">{generatedCredentials.username}</div>
+                  <div className="text-[10px] font-bold text-slate-500 ">{t.login_username}</div>
+                  <div className="tabular-nums text-sm text-slate-900 truncate">{generatedCredentials.username}</div>
                 </div>
                 <button
                   type="button"
                   onClick={() => copyCredentialField('username', generatedCredentials.username)}
-                  className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-500 shrink-0"
+                  className="p-1.5 rounded hover:bg-slate-200 text-slate-500 shrink-0"
                   title={t.users_copy_username}
                 >
                   {copiedField === 'username' ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
               </div>
-              <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="flex items-center justify-between gap-2 p-2.5 rounded bg-slate-50 border-slate-200">
                 <div className="min-w-0">
-                  <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wide">{t.users_temp_password}</div>
-                  <div className="font-mono font-bold text-sm text-slate-900 tracking-wider truncate">{generatedCredentials.password}</div>
+                  <div className="text-[10px] font-bold text-slate-500 ">{t.users_temp_password}</div>
+                  <div className="tabular-nums font-bold text-sm text-slate-900 truncate">{generatedCredentials.password}</div>
                 </div>
                 <button
                   type="button"
                   onClick={() => copyCredentialField('password', generatedCredentials.password)}
-                  className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-500 shrink-0"
+                  className="p-1.5 rounded hover:bg-slate-200 text-slate-500 shrink-0"
                   title={t.users_copy_password}
                 >
                   {copiedField === 'password' ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
@@ -685,7 +688,7 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
               </div>
             </div>
 
-            <p className="text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2.5 leading-relaxed">
+            <p className="text-amber-800 bg-amber-50 border-amber-200 rounded p-2.5 leading-relaxed">
               {t.users_temp_password_note}
             </p>
 
@@ -697,7 +700,7 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
               <button
                 type="button"
                 onClick={() => copyCredentialField('both', `${generatedCredentials.username} / ${generatedCredentials.password}`)}
-                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold hover:bg-slate-50 transition"
+                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded text-slate-700 font-bold hover:bg-slate-50 transition"
               >
                 {copiedField === 'both' ? (
                   <>
@@ -712,7 +715,7 @@ export const UsersTab: React.FC<UsersTabProps> = ({ users, entities, countries, 
               <button
                 type="button"
                 onClick={() => { setGeneratedCredentials(null); setCopiedField(null); }}
-                className="px-4 py-2 rounded-xl bg-[#0B2545] hover:bg-[#134074] text-white font-bold"
+                className="px-4 py-2 rounded bg-[#0B2545] hover:bg-[#0B2545] text-white font-bold"
               >
                 {t.users_done}
               </button>

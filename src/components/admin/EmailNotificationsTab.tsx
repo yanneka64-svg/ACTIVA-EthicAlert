@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (notifications e-mail : superviseurs, DARC, DGA, DRH) ===
  *
@@ -261,7 +264,7 @@ export const EmailNotificationsTab: React.FC<{ activeUser: UserProfile }> = ({ a
       <div className="flex flex-col gap-4">
         <div>
           <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-            <span className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center">
+            <span className="w-9 h-9 rounded bg-[#EEF3FB] text-[#1449B0] flex items-center justify-center">
               <Mail className="w-4.5 h-4.5" />
             </span>
             Notifications e-mail
@@ -284,12 +287,12 @@ export const EmailNotificationsTab: React.FC<{ activeUser: UserProfile }> = ({ a
       </div>
 
       {message && (
-        <div className={`px-3.5 py-2.5 rounded-xl border font-semibold activa-enter ${message.ok ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-800'}`}>
+        <div className={`px-3.5 py-2.5 rounded font-semibold activa-enter ${message.ok ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-800'}`}>
           {message.text}
         </div>
       )}
       {invalidAddresses.length > 0 && (
-        <div className="px-3.5 py-2.5 rounded-xl border bg-amber-50 border-amber-200 text-amber-900 font-semibold">
+        <div className="px-3.5 py-2.5 rounded bg-amber-50 border-amber-200 text-amber-900 font-semibold">
           Adresse(s) invalide(s) : {invalidAddresses.join(', ')}
         </div>
       )}
@@ -297,7 +300,7 @@ export const EmailNotificationsTab: React.FC<{ activeUser: UserProfile }> = ({ a
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
         <div className="xl:col-span-8 space-y-5" key={tab}>
           {tab === 'routing' && (
-            <section className="activa-enter bg-white rounded-2xl border border-slate-200 shadow-sm" id="notif-routing">
+            <section className="activa-enter bg-white rounded shadow-sm" id="notif-routing">
               <div className="px-5 pt-5 pb-3">
                 <h3 className="text-sm font-bold text-slate-900">Qui reçoit une nouvelle alerte ?</h3>
                 <p className="text-slate-500 mt-0.5">Selon la personne mise en cause. Un niveau mis en cause n’est jamais prévenu.</p>
@@ -306,13 +309,13 @@ export const EmailNotificationsTab: React.FC<{ activeUser: UserProfile }> = ({ a
                 {ROUTING_CASES.map((c, i) => (
                   <li
                     key={c}
-                    className={`activa-enter flex flex-col md:flex-row md:items-center justify-between gap-3 px-5 py-3.5 ${c === 'none' ? 'bg-gradient-to-r from-blue-50/70 to-transparent' : ''}`}
+                    className={`activa-enter flex flex-col md:flex-row md:items-center justify-between gap-3 px-5 py-3.5 ${c === 'none' ? 'bg-[#EEF3FB]/70 ' : ''}`}
                     style={{ ['--d' as string]: `${i * 50}ms` }}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span
-                        className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
-                          c === 'none' ? 'bg-blue-600 text-white' : 'bg-amber-50 text-amber-600 border border-amber-100'
+                        className={`w-8 h-8 rounded flex items-center justify-center shrink-0 ${
+                          c === 'none' ? 'bg-[#1449B0] text-white' : 'bg-amber-50 text-amber-600 border-amber-100'
                         }`}
                       >
                         {c === 'none' ? <ShieldCheck className="w-4 h-4" /> : <UserX className="w-4 h-4" />}
@@ -335,7 +338,7 @@ export const EmailNotificationsTab: React.FC<{ activeUser: UserProfile }> = ({ a
                   </li>
                 ))}
               </ul>
-              <details className="group border-t border-slate-100 px-5 py-4">
+              <details className="group px-5 py-4">
                 <summary className="cursor-pointer list-none flex items-center justify-between font-semibold text-slate-700">
                   <span className="flex items-center gap-2">
                     <Search className="w-3.5 h-3.5 text-slate-400" />
@@ -371,21 +374,21 @@ export const EmailNotificationsTab: React.FC<{ activeUser: UserProfile }> = ({ a
                       type="button"
                       id={`notif-group-${g.id}`}
                       onClick={() => setSelectedGroup(g.id)}
-                      className={`w-full text-left flex items-center gap-3 px-3 py-3 rounded-2xl border transition-all duration-300 ${
-                        active ? 'bg-white border-blue-300 ring-4 ring-blue-100/70 shadow-sm' : 'bg-white/70 border-slate-200 hover:bg-white hover:border-slate-300'
+                      className={`w-full text-left flex items-center gap-3 px-3 py-3 rounded transition-all duration-300 ${
+                        active ? 'bg-white ring-4 ring-[#EEF3FB]/70 shadow-sm' : 'bg-white/70 hover:bg-white hover:border-slate-300'
                       }`}
                     >
                       <span
-                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
-                          active ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500'
+                        className={`w-9 h-9 rounded flex items-center justify-center shrink-0 transition-colors duration-300 ${
+                          active ? 'bg-[#1449B0] text-white' : 'bg-slate-100 text-slate-500'
                         }`}
                       >
                         {GROUP_ICON[g.id]}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className={`block font-semibold truncate ${active ? 'text-blue-800' : 'text-slate-800'}`}>{SHORT_GROUP[g.id]}</span>
+                        <span className={`block font-semibold truncate ${active ? 'text-[#1449B0]' : 'text-slate-800'}`}>{SHORT_GROUP[g.id]}</span>
                         <span className="flex items-center gap-1.5 text-[10px] text-slate-500">
-                          <span className={`w-1.5 h-1.5 rounded-full ${g.enabled ? (n ? 'bg-emerald-500' : 'bg-amber-500') : 'bg-slate-300'}`} />
+                          <span className={`w-1.5 h-1.5 rounded ${g.enabled ? (n ? 'bg-emerald-500' : 'bg-amber-500') : 'bg-slate-300'}`} />
                           {!g.enabled ? 'Désactivé' : n ? `${n} destinataire${n > 1 ? 's' : ''}` : 'Aucun destinataire'}
                         </span>
                       </span>
@@ -394,7 +397,7 @@ export const EmailNotificationsTab: React.FC<{ activeUser: UserProfile }> = ({ a
                 })}
               </nav>
 
-              <section key={selected.id} className="activa-enter bg-white rounded-2xl border border-slate-200 shadow-sm divide-y divide-slate-100">
+              <section key={selected.id} className="activa-enter bg-white rounded shadow-sm divide-y divide-slate-100">
                 <div className="flex items-start justify-between gap-3 p-5">
                   <div>
                     <h3 className="text-base font-bold text-slate-900">{GROUP_LABEL[selected.id]}</h3>
@@ -433,8 +436,8 @@ export const EmailNotificationsTab: React.FC<{ activeUser: UserProfile }> = ({ a
                     {selectedAccounts.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 mt-2.5">
                         {selectedAccounts.slice(0, 8).map((u) => (
-                          <span key={u.id} className="inline-flex items-center gap-1.5 pl-0.5 pr-2.5 py-0.5 rounded-full bg-slate-50 border border-slate-200 text-[11px] text-slate-700">
-                            <span className="w-5 h-5 rounded-full bg-slate-200 text-slate-600 text-[9px] font-bold flex items-center justify-center">
+                          <span key={u.id} className="inline-flex items-center gap-1.5 pl-0.5 pr-2.5 py-0.5 rounded bg-slate-50 text-[11px] text-slate-700">
+                            <span className="w-5 h-5 rounded bg-slate-200 text-slate-600 text-[9px] font-bold flex items-center justify-center">
                               {u.name.split(/\s+/).map((x) => x[0]).slice(0, 2).join('').toUpperCase()}
                             </span>
                             {u.name}
@@ -463,21 +466,21 @@ export const EmailNotificationsTab: React.FC<{ activeUser: UserProfile }> = ({ a
 
                   <div>
                     <div className="font-bold text-slate-800 mb-2">Quand prévenir ce groupe</div>
-                    <ul className="rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
+                    <ul className="rounded divide-y divide-slate-100 overflow-hidden">
                       {NOTIFICATION_EVENTS.map((ev) => {
                         const conds = selected.events[ev] ?? [];
                         const always = conds.includes('always');
                         const mode: 'never' | 'always' | 'conditional' = conds.length === 0 ? 'never' : always ? 'always' : 'conditional';
                         const MODES: { key: typeof mode; label: string; on: string }[] = [
-                          { key: 'never', label: 'Jamais', on: 'bg-white text-rose-700 shadow-sm ring-1 ring-rose-200' },
-                          { key: 'always', label: 'Toujours', on: 'bg-white text-emerald-700 shadow-sm ring-1 ring-emerald-200' },
+                          { key: 'never', label: 'Jamais', on: 'bg-white text-rose-700 shadow-sm ring-rose-200' },
+                          { key: 'always', label: 'Toujours', on: 'bg-white text-emerald-700 shadow-sm ring-emerald-200' },
                           { key: 'conditional', label: 'Le cas échéant', on: 'bg-white text-violet-700 shadow-sm ring-1 ring-violet-200' },
                         ];
                         return (
                           <li key={ev} className="px-3.5 py-2.5 hover:bg-slate-50/60 transition-colors">
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                               <span className="font-semibold text-slate-700">{EVENT_LABEL[ev]}</span>
-                              <div role="radiogroup" aria-label={EVENT_LABEL[ev]} className="inline-flex p-0.5 rounded-xl bg-slate-100 border border-slate-200 self-start sm:self-auto">
+                              <div role="radiogroup" aria-label={EVENT_LABEL[ev]} className="inline-flex p-0.5 rounded bg-slate-100 self-start sm:self-auto">
                                 {MODES.map((m) => (
                                   <button
                                     key={m.key}
@@ -492,7 +495,7 @@ export const EmailNotificationsTab: React.FC<{ activeUser: UserProfile }> = ({ a
                                         m.key === 'never' ? [] : m.key === 'always' ? ['always'] : mode === 'conditional' ? conds : ['critical']
                                       )
                                     }
-                                    className={`px-3 py-1 rounded-[10px] text-[11px] font-semibold transition-all duration-300 ${mode === m.key ? m.on : 'text-slate-500 hover:text-slate-800'}`}
+                                    className={`px-3 py-1 rounded text-[11px] font-semibold transition-all duration-300 ${mode === m.key ? m.on : 'text-slate-500 hover:text-slate-800'}`}
                                   >
                                     {m.label}
                                   </button>
@@ -543,13 +546,13 @@ export const EmailNotificationsTab: React.FC<{ activeUser: UserProfile }> = ({ a
                   </details>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 p-5 bg-slate-50/60 rounded-b-2xl">
+                <div className="flex flex-wrap items-center gap-3 p-5 bg-slate-50/60 rounded-b">
                   <button
                     type="button"
                     id={`notif-test-${selected.id}`}
                     onClick={() => void sendTest(selected.id)}
                     disabled={testing !== null || invalidAddresses.length > 0}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-slate-700 disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-white hover:bg-slate-50 font-semibold text-slate-700 disabled:opacity-50"
                   >
                     {testing === selected.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
                     Envoyer un e-mail d’essai
@@ -560,7 +563,7 @@ export const EmailNotificationsTab: React.FC<{ activeUser: UserProfile }> = ({ a
                       {selectedTest.map((r) => (
                         <li key={r.email} className="flex items-start gap-1.5">
                           {r.ok ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" /> : <XCircle className="w-3.5 h-3.5 text-rose-600 shrink-0 mt-0.5" />}
-                          <span className="font-mono">{r.email}</span>
+                          <span className="tabular-nums">{r.email}</span>
                           <span className={r.ok ? 'text-emerald-700' : 'text-rose-700'}>{r.ok ? 'envoyé' : explainSendError(r.error)}</span>
                         </li>
                       ))}
@@ -572,7 +575,7 @@ export const EmailNotificationsTab: React.FC<{ activeUser: UserProfile }> = ({ a
           )}
 
           {tab === 'hr' && (
-            <section className="activa-enter bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+            <section className="activa-enter bg-white rounded shadow-sm p-5 space-y-3">
               <div>
                 <h3 className="text-sm font-bold text-slate-900">Catégories relevant des Ressources Humaines</h3>
                 <p className="text-slate-500 mt-0.5">
@@ -600,45 +603,45 @@ export const EmailNotificationsTab: React.FC<{ activeUser: UserProfile }> = ({ a
         </div>
 
         <aside className="xl:col-span-4 xl:sticky xl:top-4 activa-enter-x" id="notif-simulation" style={{ ['--d' as string]: '120ms' }}>
-          <div className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-            <div className="px-5 py-4 bg-gradient-to-br from-[#0B2545] to-[#134074] text-white">
+          <div className="rounded bg-white shadow-sm overflow-hidden">
+            <div className="px-5 py-4 bg-[#0B2545] text-white">
               <h3 className="text-sm font-bold flex items-center gap-2">
-                <FlaskConical className="w-4 h-4 text-sky-300" />
+                <FlaskConical className="w-4 h-4 text-[#EEF3FB]" />
                 Simulation
               </h3>
-              <p className="text-[11px] text-blue-100/80 mt-0.5">À qui partirait une alerte ? Aucun e-mail n’est envoyé.</p>
+              <p className="text-[11px] text-[#EEF3FB]/80 mt-0.5">À qui partirait une alerte ? Aucun e-mail n’est envoyé.</p>
             </div>
             <div className="p-4 space-y-2.5">
               {simPersons.map((p, i) => (
-                <div key={i} className="grid grid-cols-1 gap-1.5 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                <div key={i} className="grid grid-cols-1 gap-1.5 p-2.5 rounded bg-slate-50 border-slate-100">
                   <input
                     id={`sim-name-${i}`}
                     placeholder="Personne mise en cause (prénom nom)"
                     value={p.name}
                     onChange={(e) => setSimPersons((l) => l.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))}
-                    className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 focus:border-blue-400 focus:ring-4 focus:ring-blue-100 outline-none"
+                    className="px-3 py-1.5 rounded bg-white border border-slate-200 focus:border-[#1449B0] focus:ring-4 focus:ring-[#EEF3FB] outline-none"
                   />
                   <input
                     id={`sim-position-${i}`}
                     placeholder="ou sa fonction (Superviseur, DARC…)"
                     value={p.position}
                     onChange={(e) => setSimPersons((l) => l.map((x, j) => (j === i ? { ...x, position: e.target.value } : x)))}
-                    className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 focus:border-blue-400 focus:ring-4 focus:ring-blue-100 outline-none"
+                    className="px-3 py-1.5 rounded bg-white border border-slate-200 focus:border-[#1449B0] focus:ring-4 focus:ring-[#EEF3FB] outline-none"
                   />
                 </div>
               ))}
               {simPersons.length < 4 && (
-                <button type="button" onClick={() => setSimPersons((l) => [...l, { name: '', position: '' }])} className="inline-flex items-center gap-1 text-blue-700 hover:text-blue-800 font-semibold">
+                <button type="button" onClick={() => setSimPersons((l) => [...l, { name: '', position: '' }])} className="inline-flex items-center gap-1 text-[#1449B0] hover:text-[#1449B0] font-semibold">
                   <Plus className="w-3.5 h-3.5" /> Ajouter une personne
                 </button>
               )}
               <div className="grid grid-cols-2 gap-2">
-                <select id="sim-category" value={simCategory} onChange={(e) => setSimCategory(e.target.value)} className="px-2 py-1.5 rounded-lg bg-white border border-slate-200 min-w-0">
+                <select id="sim-category" value={simCategory} onChange={(e) => setSimCategory(e.target.value)} className="px-2 py-1.5 rounded bg-white border border-slate-200 min-w-0">
                   {categories.map((c) => (
                     <option key={c} value={c}>{c}</option>
                   ))}
                 </select>
-                <select id="sim-priority" value={simPriority} onChange={(e) => setSimPriority(e.target.value as CasePriority)} className="px-2 py-1.5 rounded-lg bg-white border border-slate-200">
+                <select id="sim-priority" value={simPriority} onChange={(e) => setSimPriority(e.target.value as CasePriority)} className="px-2 py-1.5 rounded bg-white border border-slate-200">
                   <option value="low">Priorité faible</option>
                   <option value="high">Priorité élevée</option>
                   <option value="very_high">Priorité très élevée</option>
@@ -647,12 +650,12 @@ export const EmailNotificationsTab: React.FC<{ activeUser: UserProfile }> = ({ a
               </div>
             </div>
             <div className="px-4 pb-4" id="sim-result">
-              <div className="rounded-xl border border-slate-200 p-3 space-y-2.5 bg-gradient-to-b from-white to-slate-50/60">
+              <div className="rounded p-3 space-y-2.5 bg-white ">
                 <div className="text-[11px] text-slate-500">
                   Règle appliquée
                   <div className="font-bold text-slate-900 text-xs mt-0.5">{ROUTING_LABEL[simPlan.routingCase]}</div>
                   {simPlan.implicated.length > 0 && (
-                    <div className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-semibold">
+                    <div className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 border-amber-200 text-amber-800 font-semibold">
                       <UserX className="w-3 h-3" />
                       Écarté(s) : {simPlan.implicated.map((g) => (g === 'investigators' ? 'Enquêteurs' : SHORT_GROUP[g])).join(', ')}
                     </div>
@@ -662,8 +665,8 @@ export const EmailNotificationsTab: React.FC<{ activeUser: UserProfile }> = ({ a
                   <ul className="space-y-1.5">
                     {simRecipients.map((r, i) => (
                       <li key={r.email} className="activa-enter flex items-center gap-2 min-w-0" style={{ ['--d' as string]: `${i * 60}ms` }}>
-                        <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100 text-[10px] font-bold shrink-0">{SHORT_GROUP[r.group]}</span>
-                        <span className="font-mono text-[11px] text-slate-700 truncate">{r.email}</span>
+                        <span className="px-2 py-0.5 rounded bg-[#EEF3FB] text-[#1449B0] text-[10px] font-bold shrink-0">{SHORT_GROUP[r.group]}</span>
+                        <span className="tabular-nums text-[11px] text-slate-700 truncate">{r.email}</span>
                         {r.reason !== 'always' && <span className="text-[10px] text-slate-400 shrink-0">{REASON_SHORT[r.reason] ?? r.reason}</span>}
                       </li>
                     ))}

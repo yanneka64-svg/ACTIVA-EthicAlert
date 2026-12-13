@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -43,8 +46,8 @@ export function AssignCandidateRow({
   const { user: inv, workload } = candidate;
   return (
     <label
-      className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer transition ${
-        checked ? 'bg-blue-50 border-blue-400 font-semibold' : 'border-slate-200 hover:bg-slate-50'
+      className={`flex items-center justify-between p-3 rounded cursor-pointer transition ${
+        checked ? 'bg-[#EEF3FB] font-semibold' : ' hover:bg-slate-50'
       }`}
     >
       <div>
@@ -59,7 +62,7 @@ export function AssignCandidateRow({
         type="checkbox"
         checked={checked}
         onChange={(e) => onToggle(e.target.checked)}
-        className="rounded text-blue-600 focus:ring-blue-500"
+        className="rounded text-[#1449B0] focus:ring-[#1449B0]"
       />
     </label>
   );

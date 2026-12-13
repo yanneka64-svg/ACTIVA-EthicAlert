@@ -43,7 +43,7 @@ export const CaseReportPrintView: React.FC<CaseReportPrintViewProps> = ({ alert,
 
   return (
     <div className="print-only bg-white text-slate-900 text-[11px] leading-relaxed p-10">
-      <header className="flex items-start justify-between border-b-2 border-[#0B2545] pb-4 mb-6">
+      <header className="flex items-start justify-between pb-4 mb-6">
         <ActivaLogo className="h-12" />
         <div className="text-right">
           <p className="text-sm font-extrabold text-[#0B2545]">{t.print_summary_report}</p>
@@ -84,11 +84,11 @@ export const CaseReportPrintView: React.FC<CaseReportPrintViewProps> = ({ alert,
           </tbody>
         </table>
         {alert.closureSummary && (
-          <p className="mt-3 pt-3 border-t border-slate-200">{alert.closureSummary}</p>
+          <p className="mt-3 pt-3 border-slate-200">{alert.closureSummary}</p>
         )}
       </section>
 
-      <footer className="mt-10 pt-4 border-t border-slate-200 text-slate-400 flex justify-between text-[10px]">
+      <footer className="mt-10 pt-4 text-slate-400 flex justify-between text-[10px]">
         <span>{t.print_footer.replace('{name}', generatedByName)}</span>
         <span>{t.users_group_activa}</span>
       </footer>

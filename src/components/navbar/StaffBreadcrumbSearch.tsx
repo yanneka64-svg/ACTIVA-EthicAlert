@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor Navbar — extraction par section) ===
  *
@@ -39,7 +42,7 @@ export const StaffBreadcrumbSearch: React.FC<StaffBreadcrumbSearchProps> = ({
           l'utilisateur préfère réduire les animations). Affiché à
           partir de `md` ; rien n'est retiré de la topbar existante. */}
       {staffBreadcrumb && (staffBreadcrumb.section || staffBreadcrumb.page) && (
-        <nav aria-label={t.nav_breadcrumb} className="hidden md:flex items-center gap-2 min-w-0 shrink-0 pl-4 border-l border-slate-200 text-xs">
+        <nav aria-label={t.nav_breadcrumb} className="hidden md:flex items-center gap-2 min-w-0 shrink-0 pl-4 text-xs">
           <span key={`s-${staffBreadcrumb.section}`} className="activa-fade-in text-slate-500 font-medium whitespace-nowrap">
             {staffBreadcrumb.section}
           </span>
@@ -70,7 +73,7 @@ export const StaffBreadcrumbSearch: React.FC<StaffBreadcrumbSearchProps> = ({
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
             placeholder={t.navbar_search_placeholder}
-            className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-100 border border-transparent text-xs text-slate-700 placeholder:text-slate-400 focus:bg-white focus:border-blue-400 focus:ring-2 focus:ring-blue-100 focus:outline-none transition"
+            className="w-full pl-9 pr-3 py-2 rounded bg-slate-100 border border-transparent text-xs text-slate-700 placeholder:text-slate-400 focus:bg-white focus:border-[#1449B0] focus:ring-2 focus:ring-[#EEF3FB] focus:outline-none transition"
           />
         </div>
       </form>

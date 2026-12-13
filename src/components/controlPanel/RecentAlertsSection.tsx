@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor ControlPanel — extraction par
  * section) ===
@@ -40,7 +43,7 @@ export const RecentAlertsSection: React.FC<RecentAlertsSectionProps> = ({
   recentAlerts,
 }) => {
   const recentAlertsColumns: DataTableColumn<AlertRecord>[] = [
-    { key: 'id', header: t.cp_col_case_id, render: (r) => <span className="font-bold text-blue-700">{r.trackingNumber}</span> },
+    { key: 'id', header: t.cp_col_case_id, render: (r) => <span className="font-bold text-[#1449B0]">{r.trackingNumber}</span> },
     { key: 'date', header: t.cp_col_date, render: (r) => new Date(r.createdAt).toLocaleDateString(locale), hideOnMobile: true },
     { key: 'category', header: t.cp_col_category, render: (r) => trData(r.category, lang) },
     { key: 'country', header: t.cp_col_country, render: (r) => formatCountryLabel(storage.getCountries(), r.country), hideOnMobile: true },
@@ -69,13 +72,13 @@ export const RecentAlertsSection: React.FC<RecentAlertsSectionProps> = ({
   ];
 
   return (
-    <section className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+    <section className="bg-white rounded shadow-sm p-5">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-          <Inbox className="w-4 h-4 text-blue-700" />
+          <Inbox className="w-4 h-4 text-[#1449B0]" />
           {t.cp_section_recent_alerts}
         </h3>
-        <button onClick={() => onNavigateToCases()} className="text-[11px] font-bold text-blue-700 hover:underline flex items-center gap-1">
+        <button onClick={() => onNavigateToCases()} className="text-[11px] font-bold text-[#1449B0] hover:underline flex items-center gap-1">
           {t.cp_view_all}
         </button>
       </div>

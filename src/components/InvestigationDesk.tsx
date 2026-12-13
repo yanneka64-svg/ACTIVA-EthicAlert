@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 import React, { useState, useEffect, useRef } from 'react';
 import {
   RotateCcw,
@@ -48,6 +51,10 @@ import { CaseDetailSidebar } from './investigation/CaseDetailSidebar';
 import { AddInterviewModal } from './investigation/AddInterviewModal';
 import { CloseModal } from './investigation/CloseModal';
 import { ReportModal } from './investigation/ReportModal';
+// === AMÉLIORATION AJOUTÉE (rapport d'investigation structuré) ===
+import { StructuredReportEditor } from './investigation/StructuredReportEditor';
+import { InvestigationReportPrintView } from './investigation/InvestigationReportPrintView';
+import { createDefaultReport, parseReport, type StructuredInvestigationReport } from '../domain/investigationReport';
 import { ConflictModal } from './investigation/ConflictModal';
 import { CreateCaseModal } from './investigation/CreateCaseModal';
 import { ConfirmDialog } from './ui';
@@ -602,7 +609,19 @@ export const InvestigationDesk: React.FC<InvestigationDeskProps> = ({
     reportFileInputRef,
     handleSaveInvestigationReport,
     handleImportReportFile,
+    handleSaveStructuredReport,
   } = useInvestigationReportForm(selectedAlert, activeUser);
+  // === AMÉLIORATION AJOUTÉE (rapport d'investigation structuré) === rapport à
+  // imprimer (depuis l'éditeur, même non enregistré, ou depuis l'onglet Rapport).
+  const [printStructuredReport, setPrintStructuredReport] = useState<StructuredInvestigationReport | null>(null);
+  useEffect(() => {
+    if (!printStructuredReport) return;
+    const timer = window.setTimeout(() => {
+      window.print();
+      setPrintStructuredReport(null);
+    }, 50);
+    return () => window.clearTimeout(timer);
+  }, [printStructuredReport]);
   const {
     showEscalateModal,
     setShowEscalateModal,
@@ -821,7 +840,7 @@ export const InvestigationDesk: React.FC<InvestigationDeskProps> = ({
           CaseListView.tsx (voir ci-dessus) — celle-ci ne couvre plus que le
           mode détail. */}
       {viewMode === 'detail' && hasConfidentialRoutingExclusion && (
-        <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-600">
+        <div className="flex items-center gap-2 px-4 py-2.5 rounded bg-slate-50 text-slate-600">
           <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
           <span>{t.desk_confidential_routing_note}</span>
         </div>
@@ -870,7 +889,7 @@ export const InvestigationDesk: React.FC<InvestigationDeskProps> = ({
 
           {/* Two-column layout: tabs/content (left) + Statut/Infos/Liens (right) */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
-          <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div className="lg:col-span-2 bg-white rounded shadow-sm overflow-hidden">
             {/* === AMÉLIORATION AJOUTÉE (Phase 11) === Les 9 onglets exacts de
                 la maquette : Vue d'ensemble, Allégations, Personnes, Preuves,
                 Tâches, Communications, Mesures correctives, Rapport, Journal
@@ -1018,6 +1037,11 @@ export const InvestigationDesk: React.FC<InvestigationDeskProps> = ({
                 setConflictOutcome={setConflictOutcome}
                 setConflictDetails={setConflictDetails}
                 setShowConflictModal={setShowConflictModal}
+                // === AMÉLIORATION AJOUTÉE (rapport d'investigation structuré) ===
+                onPrintInvestigationReport={() => {
+                  const report = parseReport(selectedAlert.investigationReportData);
+                  if (report) setPrintStructuredReport(report);
+                }}
               />
             )}
 
@@ -1120,11 +1144,11 @@ export const InvestigationDesk: React.FC<InvestigationDeskProps> = ({
           </div>
         </div>
         ) : (
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-12 text-center text-slate-400 text-xs space-y-3">
+          <div className="bg-white rounded shadow-sm p-12 text-center text-slate-400 text-xs space-y-3">
             <p>{t.desk_no_match}</p>
             <button
               onClick={() => setViewMode('list')}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1449B0] hover:underline"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               {t.btn_back_to_list}
@@ -1338,7 +1362,33 @@ export const InvestigationDesk: React.FC<InvestigationDeskProps> = ({
           ci-dessus, couleur distincte (teal). Texte et fichier importé sont
           tous deux facultatifs pris isolément, mais au moins l'un des deux
           est requis (voir handleSaveInvestigationReport). */}
+      {/* === AMÉLIORATION AJOUTÉE (rapport d'investigation structuré) === éditeur au
+          format DARC ; l'ancienne modale (texte libre) reste ci-dessous, non affichée. */}
       {showReportModal && selectedAlert && (
+        <StructuredReportEditor
+          t={t}
+          selectedAlert={selectedAlert}
+          initial={
+            parseReport(selectedAlert.investigationReportData) ??
+            createDefaultReport(selectedAlert, { name: activeUser.name, title: activeUser.roleTitle }, lang === 'en' ? 'en' : lang === 'pt' ? 'pt' : 'fr')
+          }
+          reportFile={reportFile}
+          setReportFile={setReportFile}
+          reportFileInputRef={reportFileInputRef}
+          handleImportReportFile={handleImportReportFile}
+          onCancel={() => setShowReportModal(false)}
+          onSave={(report) => handleSaveStructuredReport(report, t)}
+          onPrint={(report) => setPrintStructuredReport(report)}
+        />
+      )}
+      {printStructuredReport && (
+        <InvestigationReportPrintView
+          report={printStructuredReport}
+          t={t}
+          locale={lang === 'en' ? 'en-GB' : lang === 'pt' ? 'pt-PT' : 'fr-FR'}
+        />
+      )}
+      {false && showReportModal && selectedAlert && (
         <ReportModal
           t={t}
           selectedAlert={selectedAlert}

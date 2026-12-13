@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -42,8 +45,8 @@ export const EscalateModal: React.FC<EscalateModalProps> = ({
 }) => {
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-4 text-xs">
-        <div className="border-b border-slate-100 pb-3">
+      <div className="bg-white rounded shadow-2xl max-w-md w-full p-6 space-y-4 text-xs">
+        <div className=" pb-3">
           <h3 className="text-sm font-bold text-slate-900">{t.btn_escalate_case}</h3>
         </div>
 
@@ -62,7 +65,7 @@ export const EscalateModal: React.FC<EscalateModalProps> = ({
           <select
             value={escalateOwnerId}
             onChange={(e) => setEscalateOwnerId(e.target.value)}
-            className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"
+            className="w-full px-3 py-2 border border-slate-300 rounded bg-white"
             required
           >
             {storage.getEscalationRecipients().filter((r) => r.active).map((r) => {
@@ -83,23 +86,23 @@ export const EscalateModal: React.FC<EscalateModalProps> = ({
             rows={3}
             value={escalateReason}
             onChange={(e) => setEscalateReason(e.target.value)}
-            className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+            className="w-full px-3 py-2 border border-slate-300 rounded"
             placeholder={t.inv_escalate_reason_ph}
             required
           />
         </div>
 
-        <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+        <div className="flex justify-end gap-2 pt-3 border-slate-100">
           <button
             onClick={() => setShowEscalateModal(false)}
-            className="px-3 py-1.5 text-slate-600 rounded-lg hover:bg-slate-100"
+            className="px-3 py-1.5 text-slate-600 rounded hover:bg-slate-100"
           >
             {t.btn_cancel}
           </button>
           <button
             onClick={handleEscalate}
             disabled={!escalateReason.trim() || !escalateOwnerId}
-            className="px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold"
+            className="px-4 py-1.5 rounded bg-rose-600 hover:bg-rose-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold"
           >
             {t.inv_escalate_confirm}
           </button>

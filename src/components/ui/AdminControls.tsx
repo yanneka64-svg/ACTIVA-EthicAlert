@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (écrans d'administration aérés) ===
  *
@@ -34,7 +37,7 @@ export function SegmentedTabs<K extends string>({
   idPrefix: string;
 }) {
   return (
-    <div role="tablist" className="inline-flex flex-wrap gap-1 p-1 rounded-2xl bg-slate-100/80 border border-slate-200">
+    <div role="tablist" className="inline-flex flex-wrap gap-1 p-1 rounded bg-slate-100/80 border-slate-200">
       {tabs.map((tab) => {
         const active = tab.key === value;
         return (
@@ -45,11 +48,11 @@ export function SegmentedTabs<K extends string>({
             type="button"
             aria-selected={active}
             onClick={() => onChange(tab.key)}
-            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-300 ${
-              active ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-200' : 'text-slate-500 hover:text-slate-800 hover:bg-white/60'
+            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded text-xs font-semibold transition-all duration-300 ${
+              active ? 'bg-white text-slate-900 shadow-sm ring-slate-200' : 'text-slate-500 hover:text-slate-800 hover:bg-white/60'
             }`}
           >
-            {tab.icon && <span className={active ? 'text-blue-600' : 'text-slate-400'}>{tab.icon}</span>}
+            {tab.icon && <span className={active ? 'text-[#1449B0]' : 'text-slate-400'}>{tab.icon}</span>}
             {tab.label}
             {tab.badge}
           </button>
@@ -69,7 +72,7 @@ export const PillToggle: React.FC<{
   children: React.ReactNode;
 }> = ({ id, selected, onToggle, disabled, title, tone = 'blue', children }) => {
   const on: Record<string, string> = {
-    blue: 'bg-blue-600 border-blue-600 text-white shadow-sm shadow-blue-600/25',
+    blue: 'bg-[#1449B0] text-white shadow-sm shadow-[#1449B0]/25',
     amber: 'bg-amber-500 border-amber-500 text-white shadow-sm shadow-amber-500/25',
     emerald: 'bg-emerald-600 border-emerald-600 text-white shadow-sm shadow-emerald-600/25',
     violet: 'bg-violet-600 border-violet-600 text-white shadow-sm shadow-violet-600/25',
@@ -84,12 +87,12 @@ export const PillToggle: React.FC<{
       disabled={disabled}
       title={title}
       onClick={onToggle}
-      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[11px] font-semibold transition-all duration-300 disabled:cursor-not-allowed ${
+      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-[11px] font-semibold transition-all duration-300 disabled:cursor-not-allowed ${
         disabled
           ? 'bg-slate-50 border-dashed border-slate-200 text-slate-400'
           : selected
             ? on[tone]
-            : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50'
+            : 'bg-white text-slate-600 hover:bg-slate-50'
       }`}
     >
       {selected && !disabled && <Check className="w-3 h-3" strokeWidth={3} />}
@@ -116,10 +119,10 @@ export const Switch: React.FC<{ id?: string; checked: boolean; onChange: (v: boo
     className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 disabled:opacity-50 disabled:cursor-not-allowed"
   >
     <span
-      className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-300 ${checked ? 'bg-emerald-500' : 'bg-slate-300'}`}
+      className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded transition-colors duration-300 ${checked ? 'bg-emerald-500' : 'bg-slate-300'}`}
     >
       <span
-        className={`absolute left-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform duration-300 ${checked ? 'translate-x-4' : 'translate-x-0'}`}
+        className={`absolute left-0.5 h-4 w-4 rounded bg-white shadow transition-transform duration-300 ${checked ? 'translate-x-4' : 'translate-x-0'}`}
       />
     </span>
     {label && <span>{label}</span>}
@@ -149,14 +152,14 @@ export const ChipListInput: React.FC<{
     setDraft('');
   };
   return (
-    <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl border border-slate-200 bg-white focus-within:border-blue-400 focus-within:ring-4 focus-within:ring-blue-100 transition-all duration-300">
+    <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded bg-white focus-within:border-[#1449B0] focus-within:ring-4 focus-within:ring-[#EEF3FB] transition-all duration-300">
       {values.map((v) => {
         const bad = isInvalid?.(v);
         return (
           <span
             key={v}
-            className={`group inline-flex items-center gap-1 pl-2.5 pr-1 py-1 rounded-lg text-[11px] font-medium border ${
-              bad ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-slate-50 border-slate-200 text-slate-700'
+            className={`group inline-flex items-center gap-1 pl-2.5 pr-1 py-1 rounded text-[11px] font-medium ${
+              bad ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-slate-50 text-slate-700'
             } ${mono ? 'font-mono' : ''}`}
           >
             {v}
@@ -164,7 +167,7 @@ export const ChipListInput: React.FC<{
               type="button"
               aria-label={`Retirer ${v}`}
               onClick={() => onChange(values.filter((x) => x !== v))}
-              className="p-0.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50"
+              className="p-0.5 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50"
             >
               <X className="w-3 h-3" />
             </button>
@@ -196,7 +199,7 @@ export const ChipListInput: React.FC<{
           className={`flex-1 min-w-0 px-2 py-1 text-xs bg-transparent outline-none placeholder:text-slate-400 ${mono ? 'font-mono' : ''}`}
         />
         {draft.trim() && (
-          <button type="button" onClick={() => commit(draft)} className="p-1 rounded-md text-blue-600 hover:bg-blue-50" aria-label="Ajouter">
+          <button type="button" onClick={() => commit(draft)} className="p-1 rounded text-[#1449B0] hover:bg-[#EEF3FB]" aria-label="Ajouter">
             <Plus className="w-3.5 h-3.5" />
           </button>
         )}
@@ -217,12 +220,12 @@ export const SaveBar: React.FC<{
 }> = ({ dirty, onSave, disabled, saveLabel = 'Enregistrer', dirtyLabel = 'Modifications non enregistrées', cleanLabel = 'Tout est enregistré', id, type = 'button' }) => (
   <div className="sticky bottom-3 z-20 flex justify-end pointer-events-none">
     <div
-      className={`pointer-events-auto inline-flex items-center gap-3 pl-4 pr-1.5 py-1.5 rounded-2xl border backdrop-blur bg-white/90 shadow-[0_14px_40px_-18px_rgb(15_23_42/0.45)] transition-all duration-500 ${
+      className={`pointer-events-auto inline-flex items-center gap-3 pl-4 pr-1.5 py-1.5 rounded backdrop-blur bg-white/90 shadow-[0_14px_40px_-18px_rgb(15_23_42/0.45)] transition-all duration-500 ${
         dirty ? 'border-amber-200' : 'border-slate-200'
       }`}
     >
       <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold ${dirty ? 'text-amber-700' : 'text-slate-500'}`}>
-        <span className={`w-1.5 h-1.5 rounded-full ${dirty ? 'bg-amber-500 animate-pulse' : 'bg-emerald-500'}`} />
+        <span className={`w-1.5 h-1.5 rounded ${dirty ? 'bg-amber-500 animate-pulse' : 'bg-emerald-500'}`} />
         {dirty ? dirtyLabel : cleanLabel}
       </span>
       <button
@@ -230,7 +233,7 @@ export const SaveBar: React.FC<{
         type={type}
         onClick={type === 'button' ? onSave : undefined}
         disabled={disabled}
-        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0B2545] hover:bg-[#134074] disabled:opacity-40 text-white text-xs font-bold transition"
+        className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#0B2545] hover:bg-[#0B2545] disabled:opacity-40 text-white text-xs font-bold transition"
       >
         <Save className="w-3.5 h-3.5" />
         {saveLabel}
@@ -252,20 +255,20 @@ export const AdminPageHeader: React.FC<{
   tone?: 'blue' | 'emerald' | 'violet' | 'amber' | 'rose';
 }> = ({ icon, title, subtitle, actions, tone = 'blue' }) => {
   const tile: Record<string, string> = {
-    blue: 'from-blue-500 to-blue-700 shadow-blue-600/25',
-    emerald: 'from-emerald-500 to-emerald-700 shadow-emerald-600/25',
-    violet: 'from-violet-500 to-violet-700 shadow-violet-600/25',
-    amber: 'from-amber-400 to-amber-600 shadow-amber-500/25',
-    rose: 'from-rose-500 to-rose-700 shadow-rose-600/25',
+    blue: 'bg-[#1449B0] shadow-[#1449B0]/25',
+    emerald: 'bg-emerald-500 shadow-emerald-600/25',
+    violet: 'bg-violet-500 shadow-violet-600/25',
+    amber: 'bg-amber-400 shadow-amber-500/25',
+    rose: 'bg-rose-500 shadow-rose-600/25',
   };
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-slate-100">
       <div className="flex items-center gap-3.5 min-w-0">
-        <span className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${tile[tone]} shadow-md text-white flex items-center justify-center shrink-0 [&_svg]:w-5 [&_svg]:h-5`}>
+        <span className={`w-11 h-11 rounded ${tile[tone]} shadow-md text-white flex items-center justify-center shrink-0 [&_svg]:w-5 [&_svg]:h-5`}>
           {icon}
         </span>
         <div className="min-w-0">
-          <h3 className="text-base font-extrabold tracking-tight text-[#0B2545]">{title}</h3>
+          <h3 className="text-base font-extrabold text-[#0B2545]">{title}</h3>
           {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
         </div>
       </div>
@@ -293,10 +296,10 @@ export const SearchField: React.FC<{ id: string; value: string; onChange: (v: st
       value={value}
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}
-      className="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 placeholder:text-slate-400 outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
+      className="w-full pl-9 pr-8 py-2 rounded border border-slate-200 bg-white text-xs text-slate-800 placeholder:text-slate-400 outline-none transition focus:border-[#1449B0] focus:ring-4 focus:ring-[#EEF3FB]"
     />
     {value && (
-      <button type="button" onClick={() => onChange('')} aria-label="Effacer" className="absolute right-2 p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+      <button type="button" onClick={() => onChange('')} aria-label="Effacer" className="absolute right-2 p-1 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100">
         <X className="w-3.5 h-3.5" />
       </button>
     )}

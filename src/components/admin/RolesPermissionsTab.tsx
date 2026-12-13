@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor AdminConfigView — extraction par
  * onglet) ===
@@ -190,11 +193,11 @@ export const RolesPermissionsTab: React.FC<RolesPermissionsTabProps> = ({ active
   ];
 
   return (
-    <form onSubmit={handleSaveRolePermissions} className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4 text-xs">
-      <div className="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <form onSubmit={handleSaveRolePermissions} className="bg-white rounded shadow-sm p-6 space-y-4 text-xs">
+      <div className=" pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-            <ShieldCheck className="w-4 h-4 text-blue-700" />
+            <ShieldCheck className="w-4 h-4 text-[#1449B0]" />
             {t.roles_matrix_title}
           </h3>
           {/* === AMÉLIORATION AJOUTÉE (suppression du texte explicatif)
@@ -221,7 +224,7 @@ export const RolesPermissionsTab: React.FC<RolesPermissionsTabProps> = ({ active
 
       {rolesView === 'role' && (
         <div className="grid grid-cols-1 lg:grid-cols-[250px_1fr] gap-4 items-start">
-          <nav className="activa-enter rounded-2xl border border-slate-200 bg-slate-50/50 p-1.5 space-y-0.5" aria-label={t.roles_matrix_title}>
+          <nav className="activa-enter rounded bg-slate-50/50 p-1.5 space-y-0.5" aria-label={t.roles_matrix_title}>
             {ALL_ROLE_IDS.map((r) => {
               const active = r === selectedRole;
               const n = (rolePermissionsDraft[r] ?? []).length;
@@ -232,12 +235,12 @@ export const RolesPermissionsTab: React.FC<RolesPermissionsTabProps> = ({ active
                   type="button"
                   id={`role-pick-${r}`}
                   onClick={() => setSelectedRole(r)}
-                  className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-left transition-all duration-300 ${
-                    active ? 'bg-white shadow-sm ring-1 ring-blue-200 text-blue-800' : 'text-slate-700 hover:bg-white/70'
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded text-left transition-all duration-300 ${
+                    active ? 'bg-white shadow-sm text-[#1449B0]' : 'text-slate-700 hover:bg-white/70'
                   }`}
                 >
                   <span className="font-semibold truncate">{ROLE_ID_LABELS[r]}</span>
-                  <span className={`shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold tabular-nums ${active ? 'bg-blue-600 text-white' : 'bg-slate-200/70 text-slate-600'}`}>
+                  <span className={`shrink-0 px-2 py-0.5 rounded text-[10px] font-bold tabular-nums ${active ? 'bg-[#1449B0] text-white' : 'bg-slate-200/70 text-slate-600'}`}>
                     {n}/{total}
                   </span>
                 </button>
@@ -246,8 +249,8 @@ export const RolesPermissionsTab: React.FC<RolesPermissionsTabProps> = ({ active
           </nav>
           <div key={selectedRole} className="activa-enter grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
             {PERMISSION_GROUPS.map((g) => (
-              <section key={g.group} className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
-                <h4 className="px-4 py-2.5 bg-slate-50/80 border-b border-slate-100 text-[10px] font-bold uppercase tracking-wider text-slate-500">{g.group}</h4>
+              <section key={g.group} className="rounded bg-white overflow-hidden">
+                <h4 className="px-4 py-2.5 bg-slate-50/80 text-[10px] font-bold text-slate-500">{g.group}</h4>
                 <ul className="divide-y divide-slate-100">
                   {g.permissions.map((p) => {
                     const protectedCell = isProtectedPermissionCell(selectedRole, p.key);
@@ -279,13 +282,13 @@ export const RolesPermissionsTab: React.FC<RolesPermissionsTabProps> = ({ active
       )}
 
       {rolesView === 'compare' && (
-      <div className="activa-enter overflow-x-auto rounded-2xl border border-slate-200">
+      <div className="activa-enter overflow-x-auto rounded border-slate-200">
         <table className="min-w-full border-collapse text-[11px]">
           <thead>
             <tr>
               <th className="p-2 text-left sticky left-0 bg-slate-50 z-10"></th>
               {ALL_ROLE_IDS.map((r) => (
-                <th key={r} className="p-2.5 text-center font-bold text-slate-600 bg-slate-50 text-[10px] uppercase tracking-wide align-bottom">
+                <th key={r} className="p-2.5 text-center font-bold text-slate-600 bg-slate-50 text-[10px] align-bottom">
                   {ROLE_ID_LABELS[r]}
                 </th>
               ))}
@@ -301,7 +304,7 @@ export const RolesPermissionsTab: React.FC<RolesPermissionsTabProps> = ({ active
                     <button
                       type="button"
                       onClick={() => togglePermissionGroup(g.group)}
-                      className="w-full flex items-center gap-1.5 p-2 font-bold text-slate-600 uppercase tracking-wide text-[10px] hover:bg-slate-100 text-left"
+                      className="w-full flex items-center gap-1.5 p-2 font-bold text-slate-600 text-[10px] hover:bg-slate-100 text-left"
                     >
                       {isGroupExpanded ? <ChevronDown className="w-3.5 h-3.5 shrink-0" /> : <ChevronRight className="w-3.5 h-3.5 shrink-0" />}
                       {g.group}
@@ -310,7 +313,7 @@ export const RolesPermissionsTab: React.FC<RolesPermissionsTabProps> = ({ active
                   </td>
                 </tr>
                 {isGroupExpanded && g.permissions.map((p) => (
-                  <tr key={p.key} className="border-b border-slate-100">
+                  <tr key={p.key} className=" border-slate-100">
                     <td className="p-2 text-slate-700 font-medium whitespace-nowrap sticky left-0 bg-white">{p.label}</td>
                     {ALL_ROLE_IDS.map((r) => {
                       const protectedCell = isProtectedPermissionCell(r, p.key);
@@ -323,7 +326,7 @@ export const RolesPermissionsTab: React.FC<RolesPermissionsTabProps> = ({ active
                             disabled={protectedCell}
                             onChange={() => toggleRolePermissionDraft(r, p.key)}
                             title={protectedCell ? t.roles_protected : undefined}
-                            className={`accent-blue-600 w-3.5 h-3.5 ${protectedCell ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
+                            className={`accent-[#1449B0] w-3.5 h-3.5 ${protectedCell ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
                           />
                         </td>
                       );

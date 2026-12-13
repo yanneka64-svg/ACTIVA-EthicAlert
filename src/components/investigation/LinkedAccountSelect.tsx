@@ -1,3 +1,5 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -33,7 +35,7 @@ export function LinkedAccountSelect({
     <select
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white"
+      className="w-full px-3 py-2 border border-slate-300 rounded bg-white"
     >
       <option value="">{t.inv_no_account}</option>
       {users.map((u) => (

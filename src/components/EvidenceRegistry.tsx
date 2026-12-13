@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Phase 9 — navigation restructurée façon maquette) ===
  *
@@ -80,7 +83,7 @@ function bucketOfType(mime: string): EvidenceBucket {
 }
 function iconOfBucket(bucket: EvidenceBucket) {
   if (bucket === 'images') return <ImageIcon className="w-4 h-4 text-purple-500 shrink-0" />;
-  if (bucket === 'documents') return <FileText className="w-4 h-4 text-blue-500 shrink-0" />;
+  if (bucket === 'documents') return <FileText className="w-4 h-4 text-[#1449B0] shrink-0" />;
   return <FileIcon className="w-4 h-4 text-slate-400 shrink-0" />;
 }
 
@@ -190,7 +193,7 @@ export const EvidenceRegistry: React.FC<EvidenceRegistryProps> = ({ lang, active
     {
       key: 'case',
       header: t.cp_col_case_id,
-      render: (r) => <span className="font-mono text-[11px] text-slate-600">{r.alert.trackingNumber}</span>,
+      render: (r) => <span className="tabular-nums text-[11px] text-slate-600">{r.alert.trackingNumber}</span>,
     },
     {
       key: 'description',
@@ -237,7 +240,7 @@ export const EvidenceRegistry: React.FC<EvidenceRegistryProps> = ({ lang, active
             onClick={(e) => handleDownload(r, e)}
             disabled={!r.evidence.dataUrl && !r.evidence.cloudCaseId}
             title={r.evidence.dataUrl || r.evidence.cloudCaseId ? t.common_download : t.ev_file_unavailable}
-            className="p-1.5 rounded-lg text-slate-500 hover:text-blue-700 hover:bg-blue-50 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+            className="p-1.5 rounded text-slate-500 hover:text-[#1449B0] hover:bg-[#EEF3FB] disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent"
           >
             <Download className="w-3.5 h-3.5" />
           </button>
@@ -245,14 +248,14 @@ export const EvidenceRegistry: React.FC<EvidenceRegistryProps> = ({ lang, active
             onClick={(e) => handleView(r, e)}
             disabled={!r.evidence.dataUrl}
             title={r.evidence.dataUrl ? t.ev_preview : t.ev_file_unavailable}
-            className="p-1.5 rounded-lg text-slate-500 hover:text-blue-700 hover:bg-blue-50 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+            className="p-1.5 rounded text-slate-500 hover:text-[#1449B0] hover:bg-[#EEF3FB] disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent"
           >
             <Eye className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); onOpenCase(r.alert.trackingNumber); }}
             title={t.ev_open_case}
-            className="p-1.5 rounded-lg text-slate-500 hover:text-blue-700 hover:bg-blue-50"
+            className="p-1.5 rounded text-slate-500 hover:text-[#1449B0] hover:bg-[#EEF3FB]"
           >
             <ExternalLink className="w-3.5 h-3.5" />
           </button>
@@ -265,7 +268,7 @@ export const EvidenceRegistry: React.FC<EvidenceRegistryProps> = ({ lang, active
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
       <div>
         <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-          <Paperclip className="w-5 h-5 text-blue-700" />
+          <Paperclip className="w-5 h-5 text-[#1449B0]" />
           {t.reg_evidence_title}
         </h2>
         <p className="text-xs text-slate-600 mt-1">{t.reg_evidence_subtitle}</p>
@@ -277,29 +280,29 @@ export const EvidenceRegistry: React.FC<EvidenceRegistryProps> = ({ lang, active
           place disparaît avec eux, le tableau reprend toute la largeur. */}
       <div className="space-y-4">
           {/* === AMÉLIORATION AJOUTÉE (Retours visuels) === filtres dossier/personne/date */}
-          <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center gap-2">
+          <div className="bg-white rounded shadow-sm p-4 flex flex-wrap items-center gap-2">
             <div className="relative flex-1 min-w-[180px]">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={t.ev_search_ph}
-                className="w-full pl-8 pr-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-xs"
+                className="w-full pl-8 pr-2.5 py-1.5 border border-slate-300 rounded bg-white text-xs"
               />
             </div>
-            <select value={caseFilter} onChange={(e) => setCaseFilter(e.target.value)} className="px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-medium text-slate-700 text-xs">
+            <select value={caseFilter} onChange={(e) => setCaseFilter(e.target.value)} className="px-2.5 py-1.5 border border-slate-300 rounded bg-white font-medium text-slate-700 text-xs">
               <option value="all">{t.ev_all_cases}</option>
               {caseOptions.map((c) => (
                 <option key={c} value={c}>{c}</option>
               ))}
             </select>
-            <select value={personFilter} onChange={(e) => setPersonFilter(e.target.value)} className="px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-medium text-slate-700 text-xs">
+            <select value={personFilter} onChange={(e) => setPersonFilter(e.target.value)} className="px-2.5 py-1.5 border border-slate-300 rounded bg-white font-medium text-slate-700 text-xs">
               <option value="all">{t.ev_all_people}</option>
               {personOptions.map((p) => (
                 <option key={p} value={p}>{p}</option>
               ))}
             </select>
-            <select value={dateFilter} onChange={(e) => setDateFilter(e.target.value as DateBucket)} className="px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-medium text-slate-700 text-xs">
+            <select value={dateFilter} onChange={(e) => setDateFilter(e.target.value as DateBucket)} className="px-2.5 py-1.5 border border-slate-300 rounded bg-white font-medium text-slate-700 text-xs">
               <option value="all">{t.ev_all_dates}</option>
               <option value="7d">{t.ev_last_7}</option>
               <option value="30d">{t.ev_last_30}</option>
@@ -330,7 +333,7 @@ export const EvidenceRegistry: React.FC<EvidenceRegistryProps> = ({ lang, active
                 {t.ev_showing.replace('{from}', String((currentPage - 1) * pageSize + 1)).replace('{to}', String(Math.min(currentPage * pageSize, rows.length))).replace('{total}', String(rows.length))}
               </span>
               <div className="flex items-center gap-3">
-                <select value={pageSize} onChange={(e) => setPageSize(Number(e.target.value))} className="px-2 py-1 border border-slate-300 rounded-lg bg-white text-[11px]">
+                <select value={pageSize} onChange={(e) => setPageSize(Number(e.target.value))} className="px-2 py-1 border border-slate-300 rounded bg-white text-[11px]">
                   {PAGE_SIZE_OPTIONS.map((n) => (
                     <option key={n} value={n}>{t.ev_per_page.replace('{n}', String(n))}</option>
                   ))}
@@ -340,7 +343,7 @@ export const EvidenceRegistry: React.FC<EvidenceRegistryProps> = ({ lang, active
                     <button
                       onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                       disabled={currentPage === 1}
-                      className="px-2 py-1 rounded-lg border border-slate-200 disabled:opacity-40 hover:bg-slate-50"
+                      className="px-2 py-1 rounded disabled:opacity-40 hover:bg-slate-50"
                     >
                       ‹
                     </button>
@@ -348,7 +351,7 @@ export const EvidenceRegistry: React.FC<EvidenceRegistryProps> = ({ lang, active
                     <button
                       onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                       disabled={currentPage === totalPages}
-                      className="px-2 py-1 rounded-lg border border-slate-200 disabled:opacity-40 hover:bg-slate-50"
+                      className="px-2 py-1 rounded disabled:opacity-40 hover:bg-slate-50"
                     >
                       ›
                     </button>

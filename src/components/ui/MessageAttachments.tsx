@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (documents du déclarant dans les échanges) ===
  * Pièces jointes d'un message : nom, taille et bouton « Télécharger ».
@@ -51,8 +54,8 @@ export const MessageAttachments: React.FC<{
         return (
           <div
             key={f.id}
-            className={`flex items-center gap-2 rounded-xl px-2.5 py-2 border ${
-              tone === 'dark' ? 'bg-white/10 border-white/20 text-white' : 'bg-white border-slate-200 text-slate-700'
+            className={`flex items-center gap-2 rounded px-2.5 py-2 ${
+              tone === 'dark' ? 'bg-white/10 text-white' : 'bg-white text-slate-700'
             }`}
           >
             <FileText className="w-4 h-4 shrink-0 opacity-80" />
@@ -64,7 +67,7 @@ export const MessageAttachments: React.FC<{
               <button
                 type="button"
                 onClick={() => void download(f)}
-                className={`shrink-0 inline-flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-lg ${
+                className={`shrink-0 inline-flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded ${
                   tone === 'dark' ? 'bg-white/20 hover:bg-white/30' : 'bg-slate-100 hover:bg-slate-200'
                 }`}
               >

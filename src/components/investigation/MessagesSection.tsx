@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -52,13 +55,13 @@ export const MessagesSection: React.FC<MessagesSectionProps> = ({
   }, [selectedAlert.id, selectedAlert.messages.length]);
   return (
     <div className="p-6 flex flex-col h-[560px] text-xs">
-      <div className="border-b border-slate-100 pb-3 mb-4">
-        <h4 className="font-bold text-slate-800 uppercase tracking-wider text-[11px] flex items-center gap-2">
+      <div className=" pb-3 mb-4">
+        <h4 className="font-bold text-slate-800 text-[11px] flex items-center gap-2">
           {t.inv_msg_title}
           {/* === AMÉLIORATION AJOUTÉE (échanges instantanés) === */}
           {live && (
-            <span className="inline-flex items-center gap-1 normal-case tracking-normal text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 motion-safe:animate-pulse" />
+            <span className="inline-flex items-center gap-1 normal-case tracking-normal text-[10px] font-semibold text-emerald-700 bg-emerald-50 border-emerald-200 rounded px-2 py-0.5">
+              <span className="w-1.5 h-1.5 rounded bg-emerald-500 motion-safe:animate-pulse" />
               {t.chat_live}
             </span>
           )}
@@ -79,10 +82,10 @@ export const MessagesSection: React.FC<MessagesSectionProps> = ({
                 <span>•</span>
                 <span>{new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
               </div>
-              <div className={`max-w-md p-3.5 rounded-2xl whitespace-pre-wrap leading-relaxed ${
+              <div className={`max-w-md p-3.5 rounded whitespace-pre-wrap leading-relaxed ${
                 isWb
-                  ? 'bg-amber-50 text-amber-950 border border-amber-200 rounded-tl-none'
-                  : 'bg-blue-600 text-white rounded-tr-none'
+                  ? 'bg-amber-50 text-amber-950 border-amber-200 rounded-tl-none'
+                  : 'bg-[#1449B0] text-white rounded-tr-none'
               }`}>
                 {m.content}
                 {/* === AMÉLIORATION AJOUTÉE (documents du déclarant) === */}
@@ -98,7 +101,7 @@ export const MessagesSection: React.FC<MessagesSectionProps> = ({
       </div>
 
       {/* Message input */}
-      <form onSubmit={handleSendInvestigatorMessage} className="pt-3 border-t border-slate-100 flex gap-2">
+      <form onSubmit={handleSendInvestigatorMessage} className="pt-3 flex gap-2">
         <input
           type="text"
           value={investigatorMsgText}
@@ -108,12 +111,12 @@ export const MessagesSection: React.FC<MessagesSectionProps> = ({
             notifyTyping(e.target.value);
           }}
           placeholder={t.inv_msg_ph}
-          className="flex-1 px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          className="flex-1 px-3 py-2 border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none"
         />
         <button
           type="submit"
           disabled={!investigatorMsgText.trim()}
-          className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white font-bold flex items-center gap-1.5"
+          className="px-4 py-2 rounded bg-[#1449B0] hover:bg-[#1449B0] disabled:opacity-40 text-white font-bold flex items-center gap-1.5"
         >
           <span>{t.common_send}</span>
           <Send className="w-3.5 h-3.5" />

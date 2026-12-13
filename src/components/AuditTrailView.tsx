@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 import React, { useEffect, useState } from 'react';
 // === AMÉLIORATION AJOUTÉE (Brancher tout le portail au serveur — Phase 4) ===
 import { mergeAuditLogs, type ServerAuditRecord } from '../domain/auditTrail';
@@ -28,6 +31,31 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({
   activeUser,
 }) => {
   const t = TRANSLATIONS[lang];
+  // === AMÉLIORATION AJOUTÉE (sobriété visuelle) === libellé lisible d'une action d'audit.
+  const auditActionLabel = (code: string): string => {
+    const labels: Record<string, string> = {
+      ALERT_SUBMITTED: t.audit_act_submitted,
+      ALERT_ACCESSED: t.audit_act_accessed,
+      ACCESS_DENIED: t.audit_act_denied,
+      INVESTIGATOR_ASSIGNED: t.audit_act_assigned,
+      CASE_ESCALATED: t.audit_act_escalated,
+      STATUS_CHANGED: t.audit_act_status,
+      PRIORITY_MODIFIED: t.audit_act_priority,
+      INTERNAL_NOTE_ADDED: t.audit_act_note,
+      MESSAGE_SENT: t.audit_act_message,
+      CORRECTIVE_MEASURE_ADDED: t.audit_act_measure,
+      ALERT_CLOSED: t.audit_act_closed,
+      ALERT_REOPENED: t.audit_act_reopened,
+      ALERT_ARCHIVED: t.audit_act_archived,
+      REPORT_GENERATED: t.audit_act_report,
+      CONFIG_UPDATED: t.audit_act_config,
+      INDEPENDENT_ROUTING_TRIGGERED: t.audit_act_routing,
+      NO_INDEPENDENT_AUTHORITY_FOUND: t.audit_act_no_authority,
+    };
+    if (labels[code]) return labels[code];
+    const plain = code.toLowerCase().replace(/_/g, ' ');
+    return plain.charAt(0).toUpperCase() + plain.slice(1);
+  };
   // === AMÉLIORATION AJOUTÉE (Brancher tout le portail au serveur — Phase 4) ===
   // journal commun à tous les postes (serveur), complété par les événements
   // de ce navigateur pas encore transmis ; à défaut, journal local inchangé.
@@ -106,8 +134,8 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({
   return (
     <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 space-y-6">
       {/* Header */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+      <div className="bg-white rounded shadow-sm p-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-slate-100">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <History className="w-5 h-5 text-purple-700" />
@@ -121,14 +149,14 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
               {t.audit_sealed}
             </span>
             {/* === AMÉLIORATION AJOUTÉE (Phase 4) === origine du journal affiché. */}
             {isPhase4Configured() && (
               <span
-                className={`px-3 py-1 rounded-full text-xs font-semibold border ${
-                  serverState === 'ok' ? 'bg-blue-50 text-blue-800 border-blue-200' : 'bg-slate-50 text-slate-600 border-slate-200'
+                className={`px-3 py-1 rounded text-xs font-semibold ${
+                  serverState === 'ok' ? 'bg-[#EEF3FB] text-[#1449B0] border-[#EEF3FB]' : 'bg-slate-50 text-slate-600 border-slate-200'
                 }`}
               >
                 {serverState === 'ok'
@@ -142,7 +170,7 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({
             {/* === AMÉLIORATION AJOUTÉE (Brancher le vrai backend — Phase 8) === */}
             {isPhase4Configured() && (
               <span
-                className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-semibold border border-blue-200"
+                className="flex items-center gap-1.5 px-3 py-1 rounded bg-[#EEF3FB] text-[#1449B0] text-xs font-semibold border-[#EEF3FB]"
                 title={t.audit_backend_sync.replace('{synced}', String(mirroredCount)).replace('{total}', String(alerts.length))}
               >
                 <Link2 className="w-3.5 h-3.5" />
@@ -152,7 +180,7 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({
 
             <button
               onClick={handleExportAuditCSV}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0B2545] hover:bg-[#134074] text-white text-xs font-bold transition shadow-xs"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-[#0B2545] hover:bg-[#0B2545] text-white text-xs font-bold transition shadow-xs"
             >
               <Download className="w-4 h-4 text-amber-400" />
               <span>{t.audit_export}</span>
@@ -169,14 +197,14 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
               placeholder={t.audit_search_ph}
-              className="w-full pl-8 pr-3 py-1.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none"
+              className="w-full pl-8 pr-3 py-1.5 border border-slate-300 rounded focus:ring-2 focus:ring-purple-500 focus:outline-none"
             />
           </div>
 
           <select
             value={actionTypeFilter}
             onChange={(e) => setActionTypeFilter(e.target.value)}
-            className="px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-medium text-slate-700"
+            className="px-2.5 py-1.5 border border-slate-300 rounded bg-white font-medium text-slate-700"
           >
             <option value="all">{t.audit_all_actions}</option>
             <option value="ALERT_SUBMITTED">{t.audit_act_submitted}</option>
@@ -205,11 +233,11 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({
       </div>
 
       {/* Audit Log Table */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div className="bg-white rounded shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider text-[10px]">
+              <tr className="bg-slate-50 text-slate-500 text-[10px]">
                 <th className="p-3.5 font-bold">{t.audit_col_time}</th>
                 <th className="p-3.5 font-bold">{t.audit_col_author}</th>
                 <th className="p-3.5 font-bold">{t.audit_col_action}</th>
@@ -228,7 +256,7 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({
               ) : (
                 filteredLogs.map((log) => (
                   <tr key={log.id} className="hover:bg-slate-50/80 transition">
-                    <td className="p-3.5 whitespace-nowrap text-slate-600 font-mono text-[11px]">
+                    <td className="p-3.5 whitespace-nowrap text-slate-600 tabular-nums text-[11px]">
                       {new Date(log.timestamp).toLocaleString(lang === 'en' ? 'en-US' : lang === 'pt' ? 'pt-PT' : 'fr-FR')}
                     </td>
                     <td className="p-3.5 whitespace-nowrap">
@@ -236,17 +264,19 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({
                       <div className="text-[10px] text-slate-500">{log.authorRole}</div>
                     </td>
                     <td className="p-3.5 whitespace-nowrap">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-50 text-purple-900 border border-purple-200">
-                        {log.actionType}
+                      {/* === AMÉLIORATION AJOUTÉE (sobriété visuelle) === action en clair (libellé du
+                          filtre), sans pastille ni code en majuscules ; le code reste en info-bulle. */}
+                      <span title={log.actionType} className="text-xs font-semibold text-[#0B2545]">
+                        {auditActionLabel(log.actionType)}
                       </span>
                     </td>
-                    <td className="p-3.5 whitespace-nowrap font-mono font-bold text-[#0B2545]">
+                    <td className="p-3.5 whitespace-nowrap tabular-nums font-bold text-[#0B2545]">
                       {log.trackingNumber || '—'}
                     </td>
                     <td className="p-3.5 text-slate-700 max-w-md">
                       {log.details}
                     </td>
-                    <td className="p-3.5 whitespace-nowrap font-mono text-slate-400 text-[11px]">
+                    <td className="p-3.5 whitespace-nowrap tabular-nums text-slate-400 text-[11px]">
                       {log.ipAddress || '197.234.219.82'}
                     </td>
                   </tr>

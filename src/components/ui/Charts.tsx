@@ -1,3 +1,5 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
 /**
  * === AMÉLIORATION AJOUTÉE (Phase 6 — Control Panel redesign) ===
  *
@@ -149,7 +151,7 @@ interface MiniBarChartProps {
 // valeur à droite) — étend le fichier plutôt que de le modifier, même
 // principe que MiniLineChart/MiniDonutChart/MiniBarChart ci-dessus.
 // Réutilise le motif CSS déjà existant dans ReportingDashboard.tsx
-// (`bg-slate-100 rounded-full` + barre colorée en `width: X%`) sous forme
+// (`bg-slate-100 rounded` + barre colorée en `width: X%`) sous forme
 // de composant partagé, plutôt que de le dupliquer une troisième fois.
 export interface HBarDatum {
   label: string;
@@ -169,9 +171,9 @@ export const MiniHBarList: React.FC<MiniHBarListProps> = ({ data, color = '#2563
       {data.map((d, i) => (
         <li key={i} className="flex items-center gap-2.5">
           <span className="w-20 sm:w-24 shrink-0 text-[11px] font-semibold text-slate-600 truncate">{d.label}</span>
-          <span className="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+          <span className="flex-1 bg-slate-100 rounded h-2 overflow-hidden">
             <span
-              className="block h-2 rounded-full transition-all"
+              className="block h-2 rounded transition-all"
               style={{ width: `${(d.value / max) * 100}%`, backgroundColor: d.color ?? color }}
             />
           </span>
@@ -190,7 +192,7 @@ export const MiniBarChart: React.FC<MiniBarChartProps> = ({ data, height = 140 }
         <div key={i} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end min-w-0">
           <span className="text-[11px] font-extrabold text-slate-700">{d.value}</span>
           <div
-            className="w-full max-w-[38px] rounded-t-md transition-all"
+            className="w-full max-w-[38px] rounded-t transition-all"
             style={{ height: Math.max(4, (d.value / max) * (height - 40)), backgroundColor: d.color }}
           />
           <span className="text-[9px] text-slate-500 text-center leading-tight truncate w-full">{d.label}</span>

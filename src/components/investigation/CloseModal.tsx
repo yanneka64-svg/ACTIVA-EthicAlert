@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -46,8 +49,8 @@ export const CloseModal: React.FC<CloseModalProps> = ({
 }) => {
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-lg w-full p-6 space-y-4 text-xs max-h-[90vh] overflow-y-auto">
-        <div className="border-b border-slate-100 pb-3">
+      <div className="bg-white rounded shadow-2xl max-w-lg w-full p-6 space-y-4 text-xs max-h-[90vh] overflow-y-auto">
+        <div className=" pb-3">
           <h3 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             {t.desk_close_title.replace('{tracking}', selectedAlert.trackingNumber)}
@@ -78,15 +81,15 @@ export const CloseModal: React.FC<CloseModalProps> = ({
                 <span className={!ok && mandatory ? 'font-semibold text-rose-800' : ''}>{label}</span>
               </span>
               {!ok && onFix && (
-                <button type="button" onClick={onFix} className="text-blue-700 hover:underline font-semibold text-[11px] shrink-0">
+                <button type="button" onClick={onFix} className="text-[#1449B0] hover:underline font-semibold text-[11px] shrink-0">
                   {t.closure_check_goto}
                 </button>
               )}
             </div>
           );
           return (
-            <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
-              <div className="font-bold text-slate-700 uppercase tracking-wider text-[11px] mb-1.5">
+            <div className="p-3.5 rounded bg-slate-50">
+              <div className="font-bold text-slate-700 text-[11px] mb-1.5">
                 {t.closure_checklist_title}
               </div>
               <ChecklistRow
@@ -112,7 +115,7 @@ export const CloseModal: React.FC<CloseModalProps> = ({
             value={closureSummary}
             onChange={(e) => setClosureSummary(e.target.value)}
             placeholder={t.desk_closure_summary_ph}
-            className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+            className="w-full px-3 py-2 border border-slate-300 rounded"
           />
         </div>
 
@@ -125,22 +128,22 @@ export const CloseModal: React.FC<CloseModalProps> = ({
             value={closureMessageToWb}
             onChange={(e) => setClosureMessageToWb(e.target.value)}
             placeholder={t.desk_closure_message_ph}
-            className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+            className="w-full px-3 py-2 border border-slate-300 rounded"
           />
         </div>
 
-        <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+        <div className="flex justify-end gap-2 pt-3 border-slate-100">
           <button
             type="button"
             onClick={() => setShowCloseModal(false)}
-            className="px-3 py-1.5 text-slate-600 rounded-lg hover:bg-slate-100"
+            className="px-3 py-1.5 text-slate-600 rounded hover:bg-slate-100"
           >
             {t.btn_cancel}
           </button>
           <button
             type="button"
             onClick={handleCloseAlert}
-            className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+            className="px-4 py-1.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
           >
             {t.desk_confirm_closure}
           </button>

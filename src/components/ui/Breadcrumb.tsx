@@ -18,7 +18,7 @@ export const Breadcrumb: React.FC<{ items: BreadcrumbItem[] }> = ({ items }) => 
       <React.Fragment key={i}>
         {i > 0 && <ChevronRight className="w-3.5 h-3.5 text-slate-300 shrink-0" />}
         {item.onClick ? (
-          <button onClick={item.onClick} className="hover:text-blue-700 hover:underline font-medium">
+          <button onClick={item.onClick} className="hover:text-[#1449B0] hover:underline font-medium">
             {item.label}
           </button>
         ) : (

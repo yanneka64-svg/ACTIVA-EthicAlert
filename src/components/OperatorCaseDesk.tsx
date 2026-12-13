@@ -504,7 +504,7 @@ export const OperatorCaseDesk: React.FC<OperatorCaseDeskProps> = ({ lang, active
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
       <div>
         <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-          <Icon className="w-5 h-5 text-blue-700" />
+          <Icon className="w-5 h-5 text-[#1449B0]" />
           {displayTitle}
         </h2>
         <p className="text-xs text-slate-600 mt-1">{displaySubtitle}</p>

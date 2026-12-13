@@ -1,8 +1,11 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Phase 0 — design system foundation) ===
  *
  * Shared KPI stat card — extracted from `InvestigationDesk`'s existing
- * "quick summary stats" grid pattern (`p-3 bg-{color}-50 rounded-xl
+ * "quick summary stats" grid pattern (`p-3 bg-{color}-50 rounded
  * border border-{color}-200`, big bold number + small label), generalized
  * with an optional click handler so the Control Panel (Phase 5) can make
  * every KPI card navigate to a filtered case list, per the brief's
@@ -16,13 +19,13 @@ export type KpiTone = 'neutral' | 'blue' | 'amber' | 'rose' | 'orange' | 'emeral
 
 const TONE_STYLES: Record<KpiTone, { bg: string; border: string; text: string }> = {
   neutral: { bg: 'bg-slate-50', border: 'border-slate-200', text: 'text-[#0B2545]' },
-  blue: { bg: 'bg-blue-50', border: 'border-blue-200', text: 'text-blue-800' },
+  blue: { bg: 'bg-[#EEF3FB]', border: 'border-[#EEF3FB]', text: 'text-[#1449B0]' },
   amber: { bg: 'bg-amber-50', border: 'border-amber-200', text: 'text-amber-800' },
   rose: { bg: 'bg-rose-50', border: 'border-rose-200', text: 'text-rose-800' },
   orange: { bg: 'bg-orange-50', border: 'border-orange-200', text: 'text-orange-800' },
   emerald: { bg: 'bg-emerald-50', border: 'border-emerald-200', text: 'text-emerald-800' },
   purple: { bg: 'bg-purple-50', border: 'border-purple-200', text: 'text-purple-800' },
-  indigo: { bg: 'bg-indigo-50', border: 'border-indigo-200', text: 'text-indigo-800' },
+  indigo: { bg: 'bg-[#EEF3FB]', border: 'border-[#EEF3FB]', text: 'text-[#1449B0]' },
 };
 
 interface KpiCardProps {
@@ -50,9 +53,9 @@ export const KpiCard: React.FC<KpiCardProps> = ({ value, label, tone = 'neutral'
     return (
       <Tag
         onClick={onClick}
-        className={`p-4 rounded-2xl border text-left w-full bg-white border-slate-200 shadow-sm ${interactive}`}
+        className={`p-4 rounded text-left w-full bg-white shadow-sm ${interactive}`}
       >
-        <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wide text-slate-500">
+        <div className="flex items-center gap-2 text-[10px] font-bold text-slate-500">
           {icon}
           <span>{label}</span>
         </div>
@@ -65,7 +68,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({ value, label, tone = 'neutral'
   return (
     <Tag
       onClick={onClick}
-      className={`p-3 sm:p-4 rounded-xl border text-center w-full ${style.bg} ${style.border} ${interactive}`}
+      className={`p-3 sm:p-4 rounded text-center w-full ${style.bg} ${style.border} ${interactive}`}
     >
       <div className={`activa-count-in text-xl sm:text-2xl font-extrabold tabular-nums ${style.text}`}><CountUp value={value} /></div>
       {/* === AMÉLIORATION AJOUTÉE (Audit frontend — Phase 3, contraste) ===

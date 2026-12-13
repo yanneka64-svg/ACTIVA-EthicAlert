@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Phase 9 — navigation restructurée façon maquette) ===
  *
@@ -122,7 +125,7 @@ export const CommunicationsRegistry: React.FC<CommunicationsRegistryProps> = ({ 
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
       <div>
         <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-          <MessageSquare className="w-5 h-5 text-blue-700" />
+          <MessageSquare className="w-5 h-5 text-[#1449B0]" />
           {t.reg_comms_title}
         </h2>
         <p className="text-xs text-slate-600 mt-1">{t.reg_comms_subtitle}</p>
@@ -131,9 +134,9 @@ export const CommunicationsRegistry: React.FC<CommunicationsRegistryProps> = ({ 
       {threads.length === 0 ? (
         <EmptyState title={t.reg_comms_empty} />
       ) : (
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col md:flex-row" style={{ minHeight: 480 }}>
+        <div className="bg-white rounded shadow-sm overflow-hidden flex flex-col md:flex-row" style={{ minHeight: 480 }}>
           {/* Liste des fils */}
-          <div className="w-full md:w-72 shrink-0 border-b md:border-b-0 md:border-r border-slate-200 overflow-y-auto max-h-72 md:max-h-[560px]">
+          <div className="w-full md:w-72 shrink-0 overflow-y-auto max-h-72 md:max-h-[560px]">
             {threads.map((th) => {
               const last = th.messages[th.messages.length - 1];
               const active = selectedThread?.alert.id === th.alert.id;
@@ -141,10 +144,10 @@ export const CommunicationsRegistry: React.FC<CommunicationsRegistryProps> = ({ 
                 <button
                   key={th.alert.id}
                   onClick={() => setSelectedAlertId(th.alert.id)}
-                  className={`w-full text-left px-3.5 py-3 border-b border-slate-100 transition ${active ? 'bg-blue-50' : 'hover:bg-slate-50'}`}
+                  className={`w-full text-left px-3.5 py-3 transition ${active ? 'bg-[#EEF3FB]' : 'hover:bg-slate-50'}`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-bold text-[#0B2545]">{th.alert.trackingNumber}</span>
+                    <span className="tabular-nums text-[11px] font-bold text-[#0B2545]">{th.alert.trackingNumber}</span>
                     <span className="text-[10px] text-slate-400 shrink-0">{new Date(last.createdAt).toLocaleDateString(lang)}</span>
                   </div>
                   <p className="text-[11px] text-slate-500 truncate mt-0.5">{th.alert.category}</p>
@@ -152,7 +155,7 @@ export const CommunicationsRegistry: React.FC<CommunicationsRegistryProps> = ({ 
                     <span className="font-semibold">{senderLabel[last.sender]} : </span>
                     {last.content}
                   </p>
-                  <span className="inline-block mt-1 text-[10px] font-bold text-blue-700 bg-blue-50 rounded-full px-1.5 py-0.5">
+                  <span className="inline-block mt-1 text-[10px] font-bold text-[#1449B0] bg-[#EEF3FB] rounded px-1.5 py-0.5">
                     {th.messages.length}
                   </span>
                 </button>
@@ -163,14 +166,14 @@ export const CommunicationsRegistry: React.FC<CommunicationsRegistryProps> = ({ 
           {/* Thread sélectionné */}
           {selectedThread && (
             <div className="flex-1 min-w-0 flex flex-col">
-              <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2 bg-slate-50">
+              <div className="px-4 py-3 flex items-center justify-between gap-2 bg-slate-50">
                 <div className="min-w-0">
-                  <span className="font-mono text-xs font-bold text-[#0B2545] block">{selectedThread.alert.trackingNumber}</span>
+                  <span className="tabular-nums text-xs font-bold text-[#0B2545] block">{selectedThread.alert.trackingNumber}</span>
                   <span className="text-[11px] text-slate-500 truncate block">{selectedThread.alert.category}</span>
                 </div>
                 <button
                   onClick={() => onOpenCase(selectedThread.alert.trackingNumber)}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] font-bold text-slate-700 hover:bg-slate-100 transition shrink-0"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-white text-[11px] font-bold text-slate-700 hover:bg-slate-100 transition shrink-0"
                 >
                   <ExternalLink className="w-3.5 h-3.5" /> {t.reg_comms_open_case}
                 </button>
@@ -181,12 +184,12 @@ export const CommunicationsRegistry: React.FC<CommunicationsRegistryProps> = ({ 
                   const isStaff = m.sender === 'investigator' || m.sender === 'admin';
                   return (
                     <div key={m.id} className={`flex ${isStaff ? 'justify-end' : 'justify-start'}`}>
-                      <div className={`max-w-[75%] rounded-2xl px-3.5 py-2.5 text-xs ${isStaff ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-800'}`}>
-                        <div className={`text-[10px] font-bold mb-0.5 ${isStaff ? 'text-blue-100' : 'text-slate-500'}`}>
+                      <div className={`max-w-[75%] rounded px-3.5 py-2.5 text-xs ${isStaff ? 'bg-[#1449B0] text-white' : 'bg-slate-100 text-slate-800'}`}>
+                        <div className={`text-[10px] font-bold mb-0.5 ${isStaff ? 'text-[#EEF3FB]' : 'text-slate-500'}`}>
                           {m.senderDisplayName || senderLabel[m.sender]}
                         </div>
                         <p className="whitespace-pre-wrap break-words">{m.content}</p>
-                        <div className={`text-[9px] mt-1 ${isStaff ? 'text-blue-100/80' : 'text-slate-400'}`}>
+                        <div className={`text-[9px] mt-1 ${isStaff ? 'text-[#EEF3FB]/80' : 'text-slate-400'}`}>
                           {new Date(m.createdAt).toLocaleString(lang)}
                         </div>
                       </div>
@@ -195,18 +198,18 @@ export const CommunicationsRegistry: React.FC<CommunicationsRegistryProps> = ({ 
                 })}
               </div>
 
-              <form onSubmit={handleSendReply} className="p-3 border-t border-slate-200 flex items-center gap-2">
+              <form onSubmit={handleSendReply} className="p-3 flex items-center gap-2">
                 <input
                   type="text"
                   value={replyText}
                   onChange={(e) => setReplyText(e.target.value)}
                   placeholder={t.reg_comms_reply_placeholder}
-                  className="flex-1 px-3 py-2 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  className="flex-1 px-3 py-2 border border-slate-300 rounded text-xs focus:ring-2 focus:ring-[#1449B0] focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={!replyText.trim()}
-                  className="p-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white transition"
+                  className="p-2.5 rounded bg-[#1449B0] hover:bg-[#1449B0] disabled:opacity-40 text-white transition"
                 >
                   <Send className="w-4 h-4" />
                 </button>

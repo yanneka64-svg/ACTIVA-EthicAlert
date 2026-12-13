@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -52,8 +55,8 @@ export const CaseDetailSidebar: React.FC<CaseDetailSidebarProps> = ({
           du dossier, via les actions "Demander des informations
           complémentaires"/"Envoyer en revue"/"Reprendre
           l'investigation" ci-dessus. */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-        <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wide mb-4 flex items-center gap-1.5">
+      <div className="bg-white rounded shadow-sm p-5">
+        <h3 className="text-xs font-bold text-slate-800 mb-4 flex items-center gap-1.5">
           <Clock className="w-3.5 h-3.5 text-slate-400" />
           {t.case_status_title}
         </h3>
@@ -102,10 +105,10 @@ export const CaseDetailSidebar: React.FC<CaseDetailSidebarProps> = ({
               {steps.map((step, i) => (
                 <li key={i} className="flex gap-3">
                   <div className="flex flex-col items-center">
-                    <span className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
-                      step.state === 'done' ? 'bg-emerald-500 text-white' : step.state === 'current' ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-400'
+                    <span className={`w-5 h-5 rounded flex items-center justify-center shrink-0 ${
+                      step.state === 'done' ? 'bg-emerald-500 text-white' : step.state === 'current' ? 'bg-[#1449B0] text-white' : 'bg-slate-200 text-slate-400'
                     }`}>
-                      {step.state === 'done' ? <Check className="w-3 h-3" /> : <span className="w-1.5 h-1.5 rounded-full bg-current" />}
+                      {step.state === 'done' ? <Check className="w-3 h-3" /> : <span className="w-1.5 h-1.5 rounded bg-current" />}
                     </span>
                     {i < steps.length - 1 && <span className="w-px flex-1 min-h-[22px] bg-slate-200" />}
                   </div>
@@ -125,8 +128,8 @@ export const CaseDetailSidebar: React.FC<CaseDetailSidebarProps> = ({
       </div>
 
       {/* Informations complémentaires */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
-        <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
+      <div className="bg-white rounded shadow-sm p-5 space-y-3">
+        <h3 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
           <Info className="w-3.5 h-3.5 text-slate-400" />
           {t.case_additional_info_title}
         </h3>
@@ -136,15 +139,15 @@ export const CaseDetailSidebar: React.FC<CaseDetailSidebarProps> = ({
             {selectedAlert.whistleblower.isAnonymous ? t.case_origin_anonymous : t.case_origin_identified}
           </span>
         </div>
-        <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
+        <div className="flex items-center justify-between text-xs pt-2 border-slate-100">
           <span className="flex items-center gap-1.5 text-slate-500"><ShieldAlert className="w-3.5 h-3.5" />{t.case_confidentiality_label}</span>
           <span className="font-semibold text-emerald-700">{t.case_confidentiality_high}</span>
         </div>
       </div>
 
       {/* Liens rapides */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-2">
-        <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wide mb-1 flex items-center gap-1.5">
+      <div className="bg-white rounded shadow-sm p-5 space-y-2">
+        <h3 className="text-xs font-bold text-slate-800 mb-1 flex items-center gap-1.5">
           <Link2 className="w-3.5 h-3.5 text-slate-400" />
           {t.case_quick_links_title}
         </h3>
@@ -152,16 +155,16 @@ export const CaseDetailSidebar: React.FC<CaseDetailSidebarProps> = ({
             ACTIVA) === Même motif que Synthèse du dossier ci-dessus. */}
         <button
           onClick={() => setShowPrintReport(true)}
-          className="w-full flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition"
+          className="w-full flex items-center gap-2 px-3 py-2 rounded hover:bg-slate-50 text-xs font-semibold text-slate-700 transition"
         >
-          <Printer className="w-3.5 h-3.5 text-blue-600" />
+          <Printer className="w-3.5 h-3.5 text-[#1449B0]" />
           {t.case_btn_generate_report}
         </button>
         <button
           onClick={() => setActiveCaseTab('timeline')}
-          className="w-full flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition"
+          className="w-full flex items-center gap-2 px-3 py-2 rounded hover:bg-slate-50 text-xs font-semibold text-slate-700 transition"
         >
-          <History className="w-3.5 h-3.5 text-blue-600" />
+          <History className="w-3.5 h-3.5 text-[#1449B0]" />
           {t.case_btn_view_timeline}
         </button>
       </div>

@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor ReportingDashboard — extraction par
  * section) ===
@@ -28,10 +31,10 @@ export const GeoBreakdownCard: React.FC<GeoBreakdownCardProps> = ({
   countryCounts,
 }) => {
   return (
-    <div id="report-anchor-geo" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
-      <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-          <Building2 className="w-4 h-4 text-blue-700" />
+    <div id="report-anchor-geo" className="bg-white rounded shadow-sm p-6 space-y-4">
+      <div className="flex items-center justify-between pb-3">
+        <h3 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+          <Building2 className="w-4 h-4 text-[#1449B0]" />
           {/* === AMÉLIORATION AJOUTÉE (Phase 10 — évolution multi-pays/multi-entité) ===
               Libellés dynamiques (visibleCountries/visibleEntities), plus
               de "10 pays"/"16 entités" en dur — s'ajuste au périmètre du
@@ -45,13 +48,13 @@ export const GeoBreakdownCard: React.FC<GeoBreakdownCardProps> = ({
         {visibleCountries.map((cty) => {
           const count = countryCounts[cty.name] || 0;
           return (
-            <div key={cty.code} className="p-2.5 rounded-xl border border-slate-100 bg-slate-50 flex items-center justify-between">
+            <div key={cty.code} className="p-2.5 rounded bg-slate-50 flex items-center justify-between">
               <div className="flex items-center gap-1.5 truncate">
                 <span>{cty.flag}</span>
                 <span className="font-medium text-slate-800 truncate">{cty.name}</span>
               </div>
               <span className={`px-2 py-0.5 rounded text-[11px] font-bold ${
-                count > 0 ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-500'
+                count > 0 ? 'bg-[#1449B0] text-white' : 'bg-slate-200 text-slate-500'
               }`}>
                 {count}
               </span>

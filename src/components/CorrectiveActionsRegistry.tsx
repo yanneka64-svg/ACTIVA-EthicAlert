@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Phase 9 — navigation restructurée façon maquette) ===
  *
@@ -40,7 +43,7 @@ interface MeasureRow {
 
 const MEASURE_STATUS_STYLE: Record<CorrectiveMeasure['status'], string> = {
   planned: 'bg-slate-100 text-slate-700 border-slate-200',
-  in_progress: 'bg-blue-100 text-blue-800 border-blue-200',
+  in_progress: 'bg-[#EEF3FB] text-[#1449B0] border-[#EEF3FB]',
   implemented: 'bg-amber-100 text-amber-800 border-amber-200',
   verified: 'bg-emerald-100 text-emerald-800 border-emerald-200',
 };
@@ -85,7 +88,7 @@ export const CorrectiveActionsRegistry: React.FC<CorrectiveActionsRegistryProps>
     {
       key: 'case',
       header: t.cp_col_case_id,
-      render: (r) => <span className="font-mono text-[11px] text-slate-600">{r.alert.trackingNumber}</span>,
+      render: (r) => <span className="tabular-nums text-[11px] text-slate-600">{r.alert.trackingNumber}</span>,
     },
     {
       key: 'country',
@@ -130,7 +133,7 @@ export const CorrectiveActionsRegistry: React.FC<CorrectiveActionsRegistryProps>
       key: 'status',
       header: t.cp_col_status,
       render: (r) => (
-        <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border ${MEASURE_STATUS_STYLE[r.measure.status]}`}>
+        <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${MEASURE_STATUS_STYLE[r.measure.status]}`}>
           {t[`corrective_status_${r.measure.status}` as keyof typeof t]}
         </span>
       ),
@@ -141,30 +144,30 @@ export const CorrectiveActionsRegistry: React.FC<CorrectiveActionsRegistryProps>
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
       <div>
         <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-          <CheckCircle2 className="w-5 h-5 text-blue-700" />
+          <CheckCircle2 className="w-5 h-5 text-[#1449B0]" />
           {t.reg_recommendations_title}
         </h2>
         <p className="text-xs text-slate-600 mt-1">{t.reg_recommendations_subtitle}</p>
       </div>
 
       {/* === AMÉLIORATION AJOUTÉE (Refonte Opérateur — Suivi des recommandations) === */}
-      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center gap-3 text-xs">
-        <select value={countryFilter} onChange={(e) => setCountryFilter(e.target.value)} className="px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-medium text-slate-700">
+      <div className="bg-white rounded shadow-sm p-4 flex flex-wrap items-center gap-3 text-xs">
+        <select value={countryFilter} onChange={(e) => setCountryFilter(e.target.value)} className="px-2.5 py-1.5 border border-slate-300 rounded bg-white font-medium text-slate-700">
           <option value="all">{t.reg_filter_all_countries}</option>
           {countries.map((c) => <option key={c} value={c}>{formatCountryLabel(storage.getCountries(), c)}</option>)}
         </select>
-        <select value={entityFilter} onChange={(e) => setEntityFilter(e.target.value)} className="px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-medium text-slate-700">
+        <select value={entityFilter} onChange={(e) => setEntityFilter(e.target.value)} className="px-2.5 py-1.5 border border-slate-300 rounded bg-white font-medium text-slate-700">
           <option value="all">{t.reg_filter_all_entities}</option>
           {entities.map((e) => <option key={e.id} value={e.name}>{e.flag} {e.name}</option>)}
         </select>
-        <select value={severityFilter} onChange={(e) => setSeverityFilter(e.target.value)} className="px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-medium text-slate-700">
+        <select value={severityFilter} onChange={(e) => setSeverityFilter(e.target.value)} className="px-2.5 py-1.5 border border-slate-300 rounded bg-white font-medium text-slate-700">
           <option value="all">{t.reg_filter_all_severities}</option>
           <option value="mineure">{t.severity_mineure}</option>
           <option value="moderee">{t.severity_moderee}</option>
           <option value="majeure">{t.severity_majeure}</option>
           <option value="critique">{t.severity_critique}</option>
         </select>
-        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-medium text-slate-700">
+        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="px-2.5 py-1.5 border border-slate-300 rounded bg-white font-medium text-slate-700">
           <option value="all">{t.reg_filter_all_statuses}</option>
           <option value="planned">{t.corrective_status_planned}</option>
           <option value="in_progress">{t.corrective_status_in_progress}</option>

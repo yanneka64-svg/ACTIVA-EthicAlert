@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -32,26 +35,26 @@ export const EvidenceSection: React.FC<EvidenceSectionProps> = ({ selectedAlert,
   return (
     <div className="p-6 space-y-3 max-h-[640px] overflow-y-auto text-xs">
       <div className="flex items-center justify-between">
-        <span className="font-bold text-slate-700 uppercase tracking-wider text-[11px]">
+        <span className="font-bold text-slate-700 text-[11px]">
           {t.nav_evidence} ({selectedAlert.evidences.length})
         </span>
         <button
           onClick={() => evidenceFileInputRef.current?.click()}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#1449B0] hover:bg-[#1449B0] text-white font-bold transition"
         >
           <Plus className="w-3.5 h-3.5" />
           {t.case_btn_add}
         </button>
       </div>
       {selectedAlert.evidences.length === 0 ? (
-        <div className="p-8 rounded-xl border border-dashed border-slate-200 text-center text-slate-500">
+        <div className="p-8 rounded bg-slate-50 text-center text-slate-500">
           {t.inv_no_documents}
         </div>
       ) : (
         <div className="space-y-1.5">
           {selectedAlert.evidences.map((ev) => (
-            <div key={ev.id} className="flex items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200">
-              <span className="w-9 h-9 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+            <div key={ev.id} className="flex items-center gap-3 p-3 rounded bg-slate-50 border-slate-200">
+              <span className="w-9 h-9 rounded bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
                 <FileText className="w-4 h-4" />
               </span>
               <div className="min-w-0 flex-1">

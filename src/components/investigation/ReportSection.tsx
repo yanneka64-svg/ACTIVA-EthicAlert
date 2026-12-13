@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -42,6 +45,8 @@ interface ReportSectionProps {
   setConflictOutcome: (v: 'no_conflict' | 'conflict_identified') => void;
   setConflictDetails: (v: string) => void;
   setShowConflictModal: (v: boolean) => void;
+  // === AMÉLIORATION AJOUTÉE (rapport d'investigation structuré) ===
+  onPrintInvestigationReport?: () => void;
 }
 
 export const ReportSection: React.FC<ReportSectionProps> = ({
@@ -55,14 +60,15 @@ export const ReportSection: React.FC<ReportSectionProps> = ({
   setConflictOutcome,
   setConflictDetails,
   setShowConflictModal,
+  onPrintInvestigationReport,
 }) => {
   return (
     <>
     <div className="p-6 space-y-6 max-h-[640px] overflow-y-auto text-xs">
       {/* Synthèse du dossier */}
-      <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+      <div className="p-4 rounded bg-slate-50 space-y-2">
         <h4 className="font-bold text-slate-900 flex items-center gap-2">
-          <ClipboardList className="w-4 h-4 text-blue-600" />
+          <ClipboardList className="w-4 h-4 text-[#1449B0]" />
           {t.inv_case_summary}
         </h4>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-slate-700">
@@ -74,7 +80,7 @@ export const ReportSection: React.FC<ReportSectionProps> = ({
           <div><span className="text-slate-500">{t.inv_summary_closed}</span> {selectedAlert.closedAt ? new Date(selectedAlert.closedAt).toLocaleDateString(lang === 'en' ? 'en-US' : lang === 'pt' ? 'pt-PT' : 'fr-FR') : '—'}</div>
         </div>
         {selectedAlert.closureSummary && (
-          <p className="pt-2 border-t border-slate-200 text-slate-700 leading-relaxed">{selectedAlert.closureSummary}</p>
+          <p className="pt-2 text-slate-700 leading-relaxed">{selectedAlert.closureSummary}</p>
         )}
         {/* === AMÉLIORATION AJOUTÉE (rapports PDF réels avec
             en-tête ACTIVA) === Remplace l'appel direct à
@@ -83,21 +89,32 @@ export const ReportSection: React.FC<ReportSectionProps> = ({
             de CaseReportPrintView.tsx. */}
         <button
           onClick={() => setShowPrintReport(true)}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#1449B0] hover:bg-[#1449B0] text-white font-bold transition"
         >
           <Printer className="w-3.5 h-3.5" />
           {t.case_btn_generate_report}
         </button>
+        {/* === AMÉLIORATION AJOUTÉE (rapport d'investigation structuré) === rapport complet au format DARC. */}
+        {selectedAlert.investigationReportData && onPrintInvestigationReport && (
+          <button
+            type="button"
+            onClick={onPrintInvestigationReport}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#EEF3FB] hover:bg-[#1449B0] text-[#1449B0] hover:text-white font-bold transition-colors"
+          >
+            <Printer className="w-3.5 h-3.5" />
+            {t.irpt_print_btn}
+          </button>
+        )}
       </div>
 
-      <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-amber-900 flex items-center gap-2">
+      <div className="p-3 bg-amber-50 rounded border-amber-200 text-amber-900 flex items-center gap-2">
         <Lock className="w-4 h-4 text-amber-700 shrink-0" />
         <span>{t.inv_notes_confidential}</span>
       </div>
 
       {/* Add internal note form */}
       <form onSubmit={handleAddInternalNote} className="space-y-3">
-        <label className="block font-bold text-slate-800 uppercase tracking-wider text-[11px]">
+        <label className="block font-bold text-slate-800 text-[11px]">
           {t.inv_add_note}
         </label>
         <textarea
@@ -105,13 +122,13 @@ export const ReportSection: React.FC<ReportSectionProps> = ({
           value={internalNoteText}
           onChange={(e) => setInternalNoteText(e.target.value)}
           placeholder={t.inv_note_ph}
-          className="w-full px-3 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          className="w-full px-3 py-2 border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none"
         />
         <div className="flex justify-end">
           <button
             type="submit"
             disabled={!internalNoteText.trim()}
-            className="px-4 py-2 rounded-xl bg-[#0B2545] hover:bg-[#134074] disabled:opacity-40 text-white font-bold transition"
+            className="px-4 py-2 rounded bg-[#0B2545] hover:bg-[#0B2545] disabled:opacity-40 text-white font-bold transition"
           >
             {t.inv_save_note}
           </button>
@@ -119,15 +136,15 @@ export const ReportSection: React.FC<ReportSectionProps> = ({
       </form>
 
       {/* Internal notes list */}
-      <div className="space-y-3 pt-4 border-t border-slate-200">
-        <h5 className="font-bold text-slate-700 uppercase tracking-wider text-[11px]">
+      <div className="space-y-3 pt-4 border-slate-200">
+        <h5 className="font-bold text-slate-700 text-[11px]">
           {t.inv_notes_history.replace('{n}', String(selectedAlert.internalNotes.length))}
         </h5>
         {selectedAlert.internalNotes.length === 0 ? (
-          <p className="text-slate-400 italic">{t.inv_no_notes}</p>
+          <p className="text-slate-400 ">{t.inv_no_notes}</p>
         ) : (
           selectedAlert.internalNotes.map((note) => (
-            <div key={note.id} className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div key={note.id} className="p-4 rounded bg-slate-50 space-y-1.5">
               <div className="flex items-center justify-between text-[11px]">
                 <span className="font-bold text-[#0B2545]">{note.authorName} ({note.authorRole})</span>
                 <span className="text-slate-400">{new Date(note.createdAt).toLocaleString(lang === 'en' ? 'en-US' : lang === 'pt' ? 'pt-PT' : 'fr-FR')}</span>
@@ -147,12 +164,12 @@ export const ReportSection: React.FC<ReportSectionProps> = ({
     <div className="p-6 pt-0 space-y-4 text-xs">
       <div className="flex items-center justify-between">
         <div>
-          <div className="font-bold text-slate-700 uppercase tracking-wider text-[11px]">{t.conflict_section_title}</div>
+          <div className="font-bold text-slate-700 text-[11px]">{t.conflict_section_title}</div>
           <p className="text-slate-500 text-[11px] mt-0.5">{t.conflict_section_desc}</p>
         </div>
         <button
           onClick={() => { setConflictOutcome('no_conflict'); setConflictDetails(''); setShowConflictModal(true); }}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shadow-xs transition shrink-0"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#1449B0] hover:bg-[#1449B0] text-white text-xs font-bold shadow-xs transition shrink-0"
         >
           <UserCog className="w-3.5 h-3.5" />
           {t.conflict_btn_declare}
@@ -160,20 +177,20 @@ export const ReportSection: React.FC<ReportSectionProps> = ({
       </div>
 
       {(selectedAlert.conflictDeclarations ?? []).length === 0 ? (
-        <div className="p-8 rounded-xl border border-dashed border-slate-200 text-center text-slate-500">
+        <div className="p-8 rounded bg-slate-50 text-center text-slate-500">
           {t.conflict_empty}
         </div>
       ) : (
         <ul className="space-y-2">
           {(selectedAlert.conflictDeclarations ?? []).map((d) => (
-            <li key={d.id} className="p-3.5 rounded-xl border border-slate-200 bg-white">
+            <li key={d.id} className="p-3.5 rounded bg-white">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-slate-900">{d.userName}</span>
                 <span className="text-[10px] text-slate-400">
                   {new Date(d.declaredAt).toLocaleString(lang === 'en' ? 'en-US' : lang === 'pt' ? 'pt-PT' : 'fr-FR')}
                 </span>
               </div>
-              <span className={`inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+              <span className={`inline-block mt-1.5 px-2.5 py-0.5 rounded text-[10px] font-bold ${
                 d.outcome === 'no_conflict'
                   ? 'bg-emerald-100 text-emerald-900 border-emerald-200'
                   : 'bg-rose-100 text-rose-900 border-rose-200'

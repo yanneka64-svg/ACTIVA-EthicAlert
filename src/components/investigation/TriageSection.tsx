@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -68,10 +71,10 @@ export const TriageSection: React.FC<TriageSectionProps> = ({
           existante (Actions > Assigner), jamais une seconde
           modale dupliquée. */}
       <div className="flex items-center justify-between">
-        <h3 className="font-bold text-slate-800 uppercase tracking-wider text-[11px]">{t.allegation_narrative_title}</h3>
+        <h3 className="font-bold text-slate-800 text-[11px]">{t.allegation_narrative_title}</h3>
         <button
           onClick={() => setShowAssignModal(true)}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-bold text-slate-700 transition"
+          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-white hover:bg-slate-50 text-[11px] font-bold text-slate-700 transition"
         >
           <UserPlus className="w-3.5 h-3.5" /> {t.allegation_reassign}
         </button>
@@ -81,13 +84,13 @@ export const TriageSection: React.FC<TriageSectionProps> = ({
           qualification (catégorie/sous-catégorie/description),
           pour que l'onglet "Allégations" présente d'abord ce que
           le dossier reproche avant la matrice de risque. */}
-      <div className="p-4 rounded-xl border border-slate-200 space-y-2">
+      <div className="p-4 rounded space-y-2">
         <div className="font-bold text-slate-900">{trData(selectedAlert.category)}</div>
         <div className="text-slate-600">{trData(selectedAlert.subCategory)}</div>
         {selectedAlert.customViolationType && (
-          <div className="text-slate-500 italic">{selectedAlert.customViolationType}</div>
+          <div className="text-slate-500 ">{selectedAlert.customViolationType}</div>
         )}
-        <p className="pt-2 border-t border-slate-100 leading-relaxed text-slate-700 whitespace-pre-wrap">
+        <p className="pt-2 leading-relaxed text-slate-700 whitespace-pre-wrap">
           {selectedAlert.detailedDescription}
         </p>
       </div>
@@ -103,8 +106,8 @@ export const TriageSection: React.FC<TriageSectionProps> = ({
           champ voit le jour, plutôt que d'inventer des tags
           (brief §32). */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
-          <div className="font-bold text-slate-700 uppercase tracking-wider text-[11px] pb-1 border-b border-slate-100">
+        <div className="p-4 rounded bg-white space-y-2.5">
+          <div className="font-bold text-slate-700 text-[11px] pb-1 border-slate-100">
             {t.allegation_key_elements}
           </div>
           {[
@@ -121,8 +124,8 @@ export const TriageSection: React.FC<TriageSectionProps> = ({
             </div>
           ))}
         </div>
-        <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
-          <div className="font-bold text-slate-700 uppercase tracking-wider text-[11px] pb-1 border-b border-slate-100">
+        <div className="p-4 rounded bg-white space-y-2.5">
+          <div className="font-bold text-slate-700 text-[11px] pb-1 border-slate-100">
             {t.allegation_classification}
           </div>
           <div className="flex items-center justify-between gap-2">
@@ -144,24 +147,24 @@ export const TriageSection: React.FC<TriageSectionProps> = ({
         </div>
       </div>
 
-      <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-        <div className="font-bold text-slate-700 uppercase tracking-wider text-[11px]">
+      <div className="p-4 rounded bg-slate-50 space-y-3">
+        <div className="font-bold text-slate-700 text-[11px]">
           {t.triage_matrix_title}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="p-3 bg-white rounded-lg border border-slate-200">
+          <div className="p-3 bg-white rounded border-slate-200">
             <div className="text-slate-500 text-[11px]">{t.triage_axis_financial}</div>
             <div className="font-bold text-slate-900 mt-0.5">{axisLabels.financialImpact[selectedAlert.riskEvaluation.financialImpact]}</div>
           </div>
-          <div className="p-3 bg-white rounded-lg border border-slate-200">
+          <div className="p-3 bg-white rounded border-slate-200">
             <div className="text-slate-500 text-[11px]">{t.triage_axis_hierarchy}</div>
             <div className="font-bold text-slate-900 mt-0.5">{axisLabels.hierarchyLevel[selectedAlert.riskEvaluation.hierarchyLevel]}</div>
           </div>
-          <div className="p-3 bg-white rounded-lg border border-slate-200">
+          <div className="p-3 bg-white rounded border-slate-200">
             <div className="text-slate-500 text-[11px]">{t.triage_axis_recidivism}</div>
             <div className="font-bold text-slate-900 mt-0.5">{axisLabels.recidivism[selectedAlert.riskEvaluation.recidivism]}</div>
           </div>
-          <div className="p-3 bg-white rounded-lg border border-slate-200">
+          <div className="p-3 bg-white rounded border-slate-200">
             <div className="text-slate-500 text-[11px]">{t.triage_axis_reputation}</div>
             <div className="font-bold text-slate-900 mt-0.5">{axisLabels.reputationRisk[selectedAlert.riskEvaluation.reputationRisk]}</div>
           </div>
@@ -169,23 +172,23 @@ export const TriageSection: React.FC<TriageSectionProps> = ({
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <div className="p-3.5 rounded-xl border border-slate-200 bg-white text-center">
+        <div className="p-3.5 rounded bg-white text-center">
           <div className="text-2xl font-extrabold text-[#0B2545]">{selectedAlert.riskEvaluation.totalScore}/16</div>
           <div className="text-[11px] text-slate-500 mt-0.5">{t.triage_total_score}</div>
         </div>
-        <div className="p-3.5 rounded-xl border border-slate-200 bg-white text-center">
+        <div className="p-3.5 rounded bg-white text-center">
           <div className="text-2xl font-extrabold text-[#0B2545]">{selectedAlert.riskEvaluation.nocaThreshold}</div>
           <div className="text-[11px] text-slate-500 mt-0.5">{trData(selectedAlert.riskEvaluation.expectedTreatment)}</div>
         </div>
       </div>
 
-      <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2">
+      <div className="p-4 rounded bg-white space-y-2">
         <div className="flex items-center justify-between">
           <span className="font-semibold text-slate-700">{t.triage_computed_priority}</span>
           {getPriorityBadge({ ...selectedAlert, overridePriority: undefined } as AlertRecord)}
         </div>
         {selectedAlert.overridePriority && (
-          <div className="flex items-center justify-between pt-2 border-t border-amber-100">
+          <div className="flex items-center justify-between pt-2 border-amber-100">
             <span className="font-semibold text-amber-800">{t.triage_override_priority}</span>
             {getPriorityBadge(selectedAlert)}
           </div>
@@ -203,7 +206,7 @@ export const TriageSection: React.FC<TriageSectionProps> = ({
           setPriorityOverrideReason('');
           setShowPriorityModal(true);
         }}
-        className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition"
+        className="flex items-center gap-1.5 px-3.5 py-2 rounded bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition"
       >
         <SlidersHorizontal className="w-3.5 h-3.5" />
         {t.triage_btn_adjust}

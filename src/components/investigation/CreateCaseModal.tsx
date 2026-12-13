@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -81,17 +84,17 @@ export const CreateCaseModal: React.FC<CreateCaseModalProps> = ({
           en gérant la validation "Suivant"/"Créer" entièrement par
           handlers, sans jamais dépendre de la sémantique native d'un
           formulaire. */}
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-lg w-full p-6 space-y-4 text-xs">
-        <div className="border-b border-slate-100 pb-3">
+      <div className="bg-white rounded shadow-2xl max-w-lg w-full p-6 space-y-4 text-xs">
+        <div className=" pb-3">
           <h3 className="text-sm font-bold text-slate-900">{t.create_case_title}</h3>
           {/* Step indicator */}
           <div className="flex items-center gap-2 mt-2.5">
             {([1, 2, 3] as const).map((step) => (
               <React.Fragment key={step}>
                 <span
-                  className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                  className={`w-5 h-5 rounded flex items-center justify-center text-[10px] font-bold ${
                     step === createCaseStep
-                      ? 'bg-blue-600 text-white'
+                      ? 'bg-[#1449B0] text-white'
                       : step < createCaseStep
                       ? 'bg-emerald-100 text-emerald-700'
                       : 'bg-slate-100 text-slate-400'
@@ -117,7 +120,7 @@ export const CreateCaseModal: React.FC<CreateCaseModalProps> = ({
                 rows={3}
                 value={newCaseObjet}
                 onChange={(e) => setNewCaseObjet(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+                className="w-full px-3 py-2 border border-slate-300 rounded"
                 required
               />
             </div>
@@ -130,7 +133,7 @@ export const CreateCaseModal: React.FC<CreateCaseModalProps> = ({
                     setNewCaseCountry(e.target.value);
                     setNewCaseEntity('');
                   }}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"
+                  className="w-full px-3 py-2 border border-slate-300 rounded bg-white"
                   required
                 >
                   <option value="">—</option>
@@ -144,7 +147,7 @@ export const CreateCaseModal: React.FC<CreateCaseModalProps> = ({
                 <select
                   value={newCaseEntity}
                   onChange={(e) => setNewCaseEntity(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"
+                  className="w-full px-3 py-2 border border-slate-300 rounded bg-white"
                   required
                 >
                   <option value="">—</option>
@@ -167,7 +170,7 @@ export const CreateCaseModal: React.FC<CreateCaseModalProps> = ({
                   setNewCaseCategory(e.target.value);
                   setNewCaseSubCategory('');
                 }}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"
+                className="w-full px-3 py-2 border border-slate-300 rounded bg-white"
                 required
               >
                 <option value="">—</option>
@@ -181,7 +184,7 @@ export const CreateCaseModal: React.FC<CreateCaseModalProps> = ({
               <select
                 value={newCaseSubCategory}
                 onChange={(e) => setNewCaseSubCategory(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white"
+                className="w-full px-3 py-2 border border-slate-300 rounded bg-white"
                 disabled={!newCaseCategory}
                 required
               >
@@ -191,7 +194,7 @@ export const CreateCaseModal: React.FC<CreateCaseModalProps> = ({
                 ))}
               </select>
             </div>
-            <p className="text-[11px] text-slate-500 bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+            <p className="text-[11px] text-slate-500 bg-slate-50 rounded p-2.5">
               {t.create_case_default_risk_notice}
             </p>
           </div>
@@ -199,26 +202,26 @@ export const CreateCaseModal: React.FC<CreateCaseModalProps> = ({
 
         {createCaseStep === 3 && (
           <div className="space-y-2.5">
-            <div className="p-3.5 rounded-xl border border-slate-200 space-y-2">
+            <div className="p-3.5 rounded space-y-2">
               <div className="flex justify-between"><span className="text-slate-500">{t.create_case_objet}</span><span className="font-semibold text-slate-900 text-right max-w-[60%] truncate">{newCaseObjet}</span></div>
               <div className="flex justify-between"><span className="text-slate-500">{t.create_case_country}</span><span className="font-semibold text-slate-900">{newCaseCountry}</span></div>
               <div className="flex justify-between"><span className="text-slate-500">{t.create_case_entity}</span><span className="font-semibold text-slate-900">{newCaseEntity}</span></div>
               <div className="flex justify-between"><span className="text-slate-500">{t.create_case_category}</span><span className="font-semibold text-slate-900">{newCaseCategory}</span></div>
               <div className="flex justify-between"><span className="text-slate-500">{t.create_case_subcategory}</span><span className="font-semibold text-slate-900">{newCaseSubCategory}</span></div>
-              <div className="flex justify-between pt-2 border-t border-slate-100"><span className="text-slate-500">{t.create_case_default_risk_label}</span><span className="font-bold text-amber-700">NOCA 2</span></div>
+              <div className="flex justify-between pt-2 border-slate-100"><span className="text-slate-500">{t.create_case_default_risk_label}</span><span className="font-bold text-amber-700">NOCA 2</span></div>
             </div>
             <p className="text-[11px] text-slate-500">{t.create_case_validation_notice}</p>
           </div>
         )}
 
-        <div className="flex justify-between items-center gap-2 pt-3 border-t border-slate-100">
+        <div className="flex justify-between items-center gap-2 pt-3 border-slate-100">
           <button
             type="button"
             onClick={() => {
               if (createCaseStep === 1) setShowCreateCaseModal(false);
               else setCreateCaseStep((s) => (s - 1) as 1 | 2 | 3);
             }}
-            className="px-3 py-1.5 text-slate-600 rounded-lg hover:bg-slate-100"
+            className="px-3 py-1.5 text-slate-600 rounded hover:bg-slate-100"
           >
             {createCaseStep === 1 ? t.btn_cancel : t.create_case_back}
           </button>
@@ -230,7 +233,7 @@ export const CreateCaseModal: React.FC<CreateCaseModalProps> = ({
                 setCreateCaseStep((s) => (s + 1) as 1 | 2 | 3);
               }}
               disabled={createCaseStep === 1 && (!newCaseObjet.trim() || !newCaseCountry || !newCaseEntity)}
-              className="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white font-bold"
+              className="px-4 py-1.5 rounded bg-[#1449B0] hover:bg-[#1449B0] disabled:opacity-40 text-white font-bold"
             >
               {t.create_case_next}
             </button>
@@ -239,7 +242,7 @@ export const CreateCaseModal: React.FC<CreateCaseModalProps> = ({
               type="button"
               onClick={() => handleCreateCase()}
               disabled={isCreatingCase || !newCaseCategory || !newCaseSubCategory}
-              className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white font-bold"
+              className="px-4 py-1.5 rounded bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white font-bold"
             >
               {isCreatingCase ? t.create_case_creating : t.create_case_confirm}
             </button>

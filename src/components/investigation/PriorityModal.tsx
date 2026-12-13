@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -44,8 +47,8 @@ export const PriorityModal: React.FC<PriorityModalProps> = ({
   const t = currentT();
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-4 text-xs">
-        <div className="border-b border-slate-100 pb-3">
+      <div className="bg-white rounded shadow-2xl max-w-md w-full p-6 space-y-4 text-xs">
+        <div className=" pb-3">
           <h3 className="text-sm font-bold text-slate-900">
             {t.inv_prio_title}
           </h3>
@@ -59,7 +62,7 @@ export const PriorityModal: React.FC<PriorityModalProps> = ({
           <select
             value={newPriority}
             onChange={(e: any) => setNewPriority(e.target.value)}
-            className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white font-bold"
+            className="w-full px-3 py-2 border border-slate-300 rounded bg-white font-bold"
           >
             <option value="critique">{t.inv_prio_opt_critical}</option>
             <option value="tres_elevee">{t.inv_prio_opt_very_high}</option>
@@ -74,7 +77,7 @@ export const PriorityModal: React.FC<PriorityModalProps> = ({
             type="number"
             value={newSlaDays}
             onChange={(e) => setNewSlaDays(Number(e.target.value))}
-            className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+            className="w-full px-3 py-2 border border-slate-300 rounded"
           />
         </div>
 
@@ -85,20 +88,20 @@ export const PriorityModal: React.FC<PriorityModalProps> = ({
             value={priorityOverrideReason}
             onChange={(e) => setPriorityOverrideReason(e.target.value)}
             /* === AMÉLIORATION AJOUTÉE : exemple de saisie retiré (était placeholder={t.inv_prio_reason_ph}) */
-            className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+            className="w-full px-3 py-2 border border-slate-300 rounded"
           />
         </div>
 
-        <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+        <div className="flex justify-end gap-2 pt-3 border-slate-100">
           <button
             onClick={() => setShowPriorityModal(false)}
-            className="px-3 py-1.5 text-slate-600 rounded-lg hover:bg-slate-100"
+            className="px-3 py-1.5 text-slate-600 rounded hover:bg-slate-100"
           >
             {t.btn_cancel}
           </button>
           <button
             onClick={handleUpdatePriority}
-            className="px-4 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold"
+            className="px-4 py-1.5 rounded bg-amber-600 hover:bg-amber-700 text-white font-bold"
           >
             {t.inv_prio_apply}
           </button>

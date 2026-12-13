@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -39,12 +42,12 @@ export const TasksSection: React.FC<TasksSectionProps> = ({ selectedAlert, allUs
   return (
     <div className="p-6 space-y-4 max-h-[560px] overflow-y-auto text-xs">
       <div className="flex justify-between items-center">
-        <span className="font-bold text-slate-700 uppercase tracking-wider text-[11px]">
+        <span className="font-bold text-slate-700 text-[11px]">
           {t.tab_tasks} ({(selectedAlert.tasks ?? []).length})
         </span>
         <button
           onClick={() => setShowAddTaskModal(true)}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold transition shadow-xs"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#1449B0] hover:bg-[#1449B0] text-white font-bold transition shadow-xs"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>{t.btn_add_task}</span>
@@ -52,7 +55,7 @@ export const TasksSection: React.FC<TasksSectionProps> = ({ selectedAlert, allUs
       </div>
 
       {(selectedAlert.tasks ?? []).length === 0 ? (
-        <div className="p-8 rounded-xl border border-dashed border-slate-200 text-center text-slate-500">
+        <div className="p-8 rounded bg-slate-50 text-center text-slate-500">
           {t.tasks_empty}
         </div>
       ) : (
@@ -61,8 +64,8 @@ export const TasksSection: React.FC<TasksSectionProps> = ({ selectedAlert, allUs
             const effStatus = taskEffectiveStatus(task);
             const owner = allUsers.find((u) => u.id === task.owner);
             return (
-              <div key={task.id} className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <button onClick={() => handleToggleTaskStatus(task)} className="mt-0.5 shrink-0 text-slate-500 hover:text-blue-700">
+              <div key={task.id} className="flex items-start gap-3 p-3 rounded bg-slate-50 border-slate-200">
+                <button onClick={() => handleToggleTaskStatus(task)} className="mt-0.5 shrink-0 text-slate-500 hover:text-[#1449B0]">
                   {task.status === 'completed' ? <CheckSquare className="w-4 h-4 text-emerald-600" /> : <Square className="w-4 h-4" />}
                 </button>
                 <div className="flex-1 min-w-0">
@@ -71,7 +74,7 @@ export const TasksSection: React.FC<TasksSectionProps> = ({ selectedAlert, allUs
                     <span className={`shrink-0 px-2 py-0.5 rounded text-[10px] font-bold ${
                       effStatus === 'overdue' ? 'bg-rose-100 text-rose-800'
                       : effStatus === 'completed' ? 'bg-emerald-100 text-emerald-800'
-                      : effStatus === 'in_progress' ? 'bg-blue-100 text-blue-800'
+                      : effStatus === 'in_progress' ? 'bg-[#EEF3FB] text-[#1449B0]'
                       : 'bg-slate-200 text-slate-700'
                     }`}>
                       {t[`task_status_${effStatus}` as keyof typeof t]}

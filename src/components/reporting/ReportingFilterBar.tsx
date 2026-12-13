@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor ReportingDashboard — extraction par
  * section) ===
@@ -61,11 +64,11 @@ export const ReportingFilterBar: React.FC<ReportingFilterBarProps> = ({
   allAlerts,
 }) => {
   return (
-    <div id="report-anchor-custom" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center gap-2">
-      <span className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500 uppercase tracking-wide mr-1">
+    <div id="report-anchor-custom" className="bg-white rounded shadow-sm p-4 flex flex-wrap items-center gap-2">
+      <span className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500 mr-1">
         <Filter className="w-3.5 h-3.5" /> {t.report_filters_label}
       </span>
-      <select value={periodFilter} onChange={(e) => setPeriodFilter(e.target.value as typeof periodFilter)} className="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs">
+      <select value={periodFilter} onChange={(e) => setPeriodFilter(e.target.value as typeof periodFilter)} className="px-2.5 py-1.5 rounded border border-slate-200 text-xs">
         <option value="all">{t.report_filter_period_all}</option>
         <option value="30d">{t.report_filter_period_30d}</option>
         <option value="90d">{t.report_filter_period_90d}</option>
@@ -75,25 +78,25 @@ export const ReportingFilterBar: React.FC<ReportingFilterBarProps> = ({
           Ne propose que les pays/entités du périmètre de ce compte
           (visibleCountries/visibleEntities) — un compte à vision Groupe
           continue de voir la liste complète, inchangée. */}
-      <select value={countryFilter} onChange={(e) => setCountryFilter(e.target.value)} className="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs">
+      <select value={countryFilter} onChange={(e) => setCountryFilter(e.target.value)} className="px-2.5 py-1.5 rounded border border-slate-200 text-xs">
         <option value="all">{t.report_filter_country_all}</option>
         {visibleCountries.map((c) => (
           <option key={c.code} value={c.name}>{c.flag} {trData(c.name, lang)}</option>
         ))}
       </select>
-      <select value={entityFilter} onChange={(e) => setEntityFilter(e.target.value)} className="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs">
+      <select value={entityFilter} onChange={(e) => setEntityFilter(e.target.value)} className="px-2.5 py-1.5 rounded border border-slate-200 text-xs">
         <option value="all">{t.report_filter_entity_all}</option>
         {visibleEntities.map((e) => (
           <option key={e.id} value={e.name}>{e.name}</option>
         ))}
       </select>
-      <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs">
+      <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="px-2.5 py-1.5 rounded border border-slate-200 text-xs">
         <option value="all">{t.report_filter_category_all}</option>
         {categoriesConfig.map((c) => (
           <option key={c.id} value={c.name}>{trData(c.name, lang)}</option>
         ))}
       </select>
-      <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs">
+      <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="px-2.5 py-1.5 rounded border border-slate-200 text-xs">
         <option value="all">{t.report_filter_status_all}</option>
         <option value="new">{t.status_new}</option>
         <option value="under_review">{t.status_under_review}</option>

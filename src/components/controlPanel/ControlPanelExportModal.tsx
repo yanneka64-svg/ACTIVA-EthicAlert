@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor ControlPanel — extraction par
  * section) ===
@@ -32,7 +35,7 @@ export const ControlPanelExportModal: React.FC<ControlPanelExportModalProps> = (
 }) => {
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-4 text-xs">
+      <div className="bg-white rounded shadow-2xl max-w-md w-full p-6 space-y-4 text-xs">
         <h3 className="text-sm font-bold text-slate-900">{t.export_modal_title}</h3>
         <div>
           <label className="block font-semibold text-slate-700 mb-1.5">{t.export_modal_format}</label>
@@ -42,8 +45,8 @@ export const ControlPanelExportModal: React.FC<ControlPanelExportModalProps> = (
                 key={fmt}
                 type="button"
                 onClick={() => setExportFormat(fmt)}
-                className={`flex-1 px-2.5 py-2 rounded-lg text-[11px] font-bold border transition ${
-                  exportFormat === fmt ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-slate-200 hover:border-blue-300'
+                className={`flex-1 px-2.5 py-2 rounded text-[11px] font-bold transition ${
+                  exportFormat === fmt ? 'bg-[#1449B0] text-white border-[#1449B0]' : 'bg-white text-slate-600 hover:border-[#EEF3FB]'
                 }`}
               >
                 {fmt === 'csv' ? t.export_modal_format_csv : t.export_modal_format_pdf}
@@ -51,8 +54,8 @@ export const ControlPanelExportModal: React.FC<ControlPanelExportModalProps> = (
             ))}
           </div>
         </div>
-        <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
-          <button type="button" onClick={() => setShowExportModal(false)} className="px-3 py-1.5 text-slate-600 rounded-lg hover:bg-slate-100">
+        <div className="flex justify-end gap-2 pt-2 border-slate-100">
+          <button type="button" onClick={() => setShowExportModal(false)} className="px-3 py-1.5 text-slate-600 rounded hover:bg-slate-100">
             {t.btn_cancel}
           </button>
           <button
@@ -67,7 +70,7 @@ export const ControlPanelExportModal: React.FC<ControlPanelExportModalProps> = (
               if (exportFormat === 'csv') handleExportCSV();
               else handlePrint();
             }}
-            className="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold"
+            className="px-4 py-1.5 rounded bg-[#1449B0] hover:bg-[#1449B0] text-white font-bold"
           >
             {t.export_modal_export}
           </button>

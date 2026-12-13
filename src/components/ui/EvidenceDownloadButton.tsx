@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (documents du déclarant accessibles à l'enquêteur) ===
  * Bouton « Télécharger » compact pour une pièce du dossier : fichier local
@@ -34,8 +37,8 @@ export const EvidenceDownloadButton: React.FC<{ file: EvidenceFile; t: Record<st
       type="button"
       onClick={() => void download()}
       title={failed ? t.chat_download_failed : t.chat_download}
-      className={`shrink-0 inline-flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-lg border ${
-        failed ? 'border-rose-200 bg-rose-50 text-rose-700' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+      className={`shrink-0 inline-flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded ${
+        failed ? 'border-rose-200 bg-rose-50 text-rose-700' : ' bg-white text-slate-700 hover:bg-slate-100'
       }`}
     >
       {busy ? <Loader2 className="w-3 h-3 animate-spin" /> : <Download className="w-3 h-3" />}

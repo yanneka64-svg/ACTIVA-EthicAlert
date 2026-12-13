@@ -1,3 +1,6 @@
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === coins 4 px, aplats sans dégradé, palette réduite,
+// interlettrage normal, sans petites majuscules ni italique ni chasse fixe.
+// === AMÉLIORATION AJOUTÉE (sobriété visuelle) === cadres et filets décoratifs retirés (champs de saisie conservés).
 /**
  * === AMÉLIORATION AJOUTÉE (Refactor InvestigationDesk — extraction par
  * section) ===
@@ -115,7 +118,7 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
         : 'bg-amber-50 text-amber-700 border-amber-200';
     const label = level === 'highly_confidential' ? t.confidentiality_highly_confidential : t.desk_confidential;
     return (
-      <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold border ${style}`} title={t.desk_confidentiality_level}>
+      <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold ${style}`} title={t.desk_confidentiality_level}>
         <Lock className="w-2.5 h-2.5" />
         {label}
       </span>
@@ -133,11 +136,11 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
           Le composant appelant ne monte cette vue que si `viewMode ===
           'list'` — `hideTopBanner` reste géré ici. */}
       {!hideTopBanner && (
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+      <div className="bg-white rounded shadow-sm p-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-slate-100">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <ShieldAlert className="w-5 h-5 text-blue-700" />
+              <ShieldAlert className="w-5 h-5 text-[#1449B0]" />
               <h2 className="text-xl font-bold text-slate-900">
                 {t.portal_title}
               </h2>
@@ -155,7 +158,7 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
               <span className="text-xs font-bold text-slate-900 block">{activeUser.name}</span>
               <span className="text-[11px] text-slate-500">{activeUser.roleTitle}</span>
             </div>
-            <div className="w-9 h-9 rounded-full bg-blue-100 border border-blue-300 flex items-center justify-center text-blue-800 font-bold text-xs">
+            <div className="w-9 h-9 rounded bg-[#EEF3FB] flex items-center justify-center text-[#1449B0] font-bold text-xs">
               {activeUser.name.charAt(0)}
             </div>
           </div>
@@ -163,23 +166,23 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
 
         {/* Quick summary stats */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-4 text-center">
-          <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
+          <div className="p-3 bg-slate-50 rounded border-slate-200">
             <div className="text-xl font-extrabold text-[#0B2545]">{alerts.length}</div>
             <div className="text-[11px] text-slate-500">{t.portal_total_alerts}</div>
           </div>
-          <div className="p-3 bg-blue-50 rounded-xl border border-blue-200">
-            <div className="text-xl font-extrabold text-blue-800">
+          <div className="p-3 bg-[#EEF3FB] rounded border-[#EEF3FB]">
+            <div className="text-xl font-extrabold text-[#1449B0]">
               {alerts.filter(a => a.status === 'new' || a.status === 'investigation').length}
             </div>
-            <div className="text-[11px] text-blue-700">{t.portal_pending}</div>
+            <div className="text-[11px] text-[#1449B0]">{t.portal_pending}</div>
           </div>
-          <div className="p-3 bg-rose-50 rounded-xl border border-rose-200">
+          <div className="p-3 bg-rose-50 rounded border-rose-200">
             <div className="text-xl font-extrabold text-rose-800">
               {alerts.filter(a => a.riskEvaluation.nocaThreshold === 'NOCA 3' || a.riskEvaluation.nocaThreshold === 'NOCA 4').length}
             </div>
             <div className="text-[11px] text-rose-700">{t.portal_urgent}</div>
           </div>
-          <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200">
+          <div className="p-3 bg-emerald-50 rounded border-emerald-200">
             <div className="text-xl font-extrabold text-emerald-800">
               {alerts.length > 0 ? Math.round((alerts.filter(a => a.status === 'closed').length / alerts.length) * 100) : 0}%
             </div>
@@ -198,7 +201,7 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
           écran — l'occurrence pour le mode détail reste dans
           InvestigationDesk.tsx (cette vue ne monte qu'en mode liste). */}
       {hasConfidentialRoutingExclusion && (
-        <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-600">
+        <div className="flex items-center gap-2 px-4 py-2.5 rounded bg-slate-50 text-slate-600">
           <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
           <span>{t.desk_confidential_routing_note}</span>
         </div>
@@ -224,7 +227,7 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
           dans le code — seuls leurs contrôles disparaissent de cette
           variante. */}
       {simplifiedFilters && (
-      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center gap-3 text-xs">
+      <div className="bg-white rounded shadow-sm p-4 flex flex-wrap items-center gap-3 text-xs">
         <div className="flex-1 min-w-[200px] relative">
           <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
           <input
@@ -232,13 +235,13 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t.search_placeholder}
-            className="w-full pl-8 pr-3 py-1.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            className="w-full pl-8 pr-3 py-1.5 border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none"
           />
         </div>
         <select
           value={entityFilter}
           onChange={(e) => setEntityFilter(e.target.value)}
-          className="px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-medium text-slate-700"
+          className="px-2.5 py-1.5 border border-slate-300 rounded bg-white font-medium text-slate-700"
         >
           <option value="all">{t.desk_all_entities}</option>
           {entities.map(e => (
@@ -248,7 +251,7 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
         {(entityFilter !== 'all' || searchQuery) && (
           <button
             onClick={() => { setEntityFilter('all'); setSearchQuery(''); }}
-            className="text-blue-700 hover:underline font-semibold"
+            className="text-[#1449B0] hover:underline font-semibold"
           >
             {t.desk_reset_filters}
           </button>
@@ -256,7 +259,7 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
       </div>
       )}
       {!simplifiedFilters && (
-      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center gap-3 text-xs">
+      <div className="bg-white rounded shadow-sm p-4 flex flex-wrap items-center gap-3 text-xs">
         <div className="flex-1 min-w-[200px] relative">
           <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
           <input
@@ -264,7 +267,7 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t.search_placeholder}
-            className="w-full pl-8 pr-3 py-1.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            className="w-full pl-8 pr-3 py-1.5 border border-slate-300 rounded focus:ring-2 focus:ring-[#1449B0] focus:outline-none"
           />
         </div>
 
@@ -272,7 +275,7 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-medium text-slate-700"
+          className="px-2.5 py-1.5 border border-slate-300 rounded bg-white font-medium text-slate-700"
         >
           <option value="all">{t.report_filter_status_all}</option>
           <option value="new">{t.desk_status_new}</option>
@@ -287,7 +290,7 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
         <select
           value={entityFilter}
           onChange={(e) => setEntityFilter(e.target.value)}
-          className="px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-medium text-slate-700"
+          className="px-2.5 py-1.5 border border-slate-300 rounded bg-white font-medium text-slate-700"
         >
           <option value="all">{t.desk_all_entities}</option>
           {entities.map(e => (
@@ -299,7 +302,7 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
         <select
           value={nocaFilter}
           onChange={(e) => setNocaFilter(e.target.value)}
-          className="px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-medium text-slate-700"
+          className="px-2.5 py-1.5 border border-slate-300 rounded bg-white font-medium text-slate-700"
         >
           <option value="all">{t.desk_all_noca}</option>
           <option value="NOCA 4">{t.desk_noca4}</option>
@@ -309,11 +312,11 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
         </select>
 
         {/* === AMÉLIORATION AJOUTÉE (Phase 5) === Control-Panel-driven filters */}
-        <label className="flex items-center gap-1.5 px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-medium text-slate-700 cursor-pointer">
-          <input type="checkbox" checked={unassignedOnlyFilter} onChange={(e) => setUnassignedOnlyFilter(e.target.checked)} className="accent-blue-600" />
+        <label className="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-white font-medium text-slate-700 cursor-pointer">
+          <input type="checkbox" checked={unassignedOnlyFilter} onChange={(e) => setUnassignedOnlyFilter(e.target.checked)} className="accent-[#1449B0]" />
           {t.desk_unassigned_only}
         </label>
-        <label className="flex items-center gap-1.5 px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-medium text-slate-700 cursor-pointer">
+        <label className="flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-white font-medium text-slate-700 cursor-pointer">
           <input type="checkbox" checked={overdueOnlyFilter} onChange={(e) => setOverdueOnlyFilter(e.target.checked)} className="accent-rose-600" />
           {t.desk_overdue_only}
         </label>
@@ -328,7 +331,7 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
               setUnassignedOnlyFilter(false);
               setOverdueOnlyFilter(false);
             }}
-            className="text-blue-700 hover:underline font-semibold"
+            className="text-[#1449B0] hover:underline font-semibold"
           >
             {t.desk_reset_filters}
           </button>
@@ -368,10 +371,10 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
               <button
                 key={bucket}
                 onClick={() => setBucketFilter(bucket)}
-                className={`px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition border ${
+                className={`px-3 py-1.5 rounded text-[11px] font-bold whitespace-nowrap transition ${
                   bucketFilter === bucket
                     ? 'bg-[#0B2545] text-white border-[#0B2545]'
-                    : 'bg-white text-slate-600 border-slate-200 hover:border-blue-300'
+                    : 'bg-white text-slate-600 hover:border-[#EEF3FB]'
                 }`}
               >
                 {label} ({bucketTabCounts[bucket]})
@@ -388,16 +391,16 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
               modale. */}
           <button
             onClick={() => setShowCreateCaseModal(true)}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition shrink-0"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded bg-[#1449B0] hover:bg-[#1449B0] text-white text-xs font-bold shadow-sm transition shrink-0"
           >
             <Plus className="w-3.5 h-3.5" /> {t.db_new_case_button}
           </button>
         </div>
         )}
 
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-          <div className="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs">
-            <span className="font-bold text-slate-700 uppercase tracking-wider">
+        <div className="bg-white rounded shadow-sm overflow-hidden">
+          <div className="p-4 bg-slate-50 flex items-center justify-between text-xs">
+            <span className="font-bold text-slate-700 ">
               {t.desk_cases_count.replace('{n}', String(visibleAlerts.length))}
             </span>
             <span className="text-[11px] text-slate-500">
@@ -413,7 +416,7 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
                     key: 'id',
                     header: t.cp_col_case_id,
                     render: (alert) => (
-                      <span className="font-mono font-bold text-[#0B2545] flex items-center gap-1.5">
+                      <span className="tabular-nums font-bold text-[#0B2545] flex items-center gap-1.5">
                         {alert.trackingNumber}
                         {getConfidentialityBadge(alert)}
                       </span>
@@ -475,13 +478,13 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
 
           {/* === AMÉLIORATION AJOUTÉE (Repère visuel — Liste des dossiers) === */}
           {visibleAlerts.length > 0 && totalPages > 1 && (
-            <div className="flex items-center justify-between px-4 py-3 border-t border-slate-100 text-[11px] text-slate-500">
+            <div className="flex items-center justify-between px-4 py-3 text-[11px] text-slate-500">
               <span>{t.desk_results_count.replace('{n}', String(visibleAlerts.length))}</span>
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   disabled={currentPage === 1}
-                  className="p-1.5 rounded-lg border border-slate-200 disabled:opacity-40 hover:bg-slate-50"
+                  className="p-1.5 rounded disabled:opacity-40 hover:bg-slate-50"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                 </button>
@@ -492,8 +495,8 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
                       {idx > 0 && arr[idx - 1] !== p - 1 && <span className="px-1 text-slate-300">…</span>}
                       <button
                         onClick={() => setCurrentPage(p)}
-                        className={`w-7 h-7 rounded-lg font-bold ${
-                          p === currentPage ? 'bg-[#0B2545] text-white' : 'border border-slate-200 hover:bg-slate-50'
+                        className={`w-7 h-7 rounded font-bold ${
+                          p === currentPage ? 'bg-[#0B2545] text-white' : ' hover:bg-slate-50'
                         }`}
                       >
                         {p}
@@ -503,7 +506,7 @@ export const CaseListView: React.FC<CaseListViewProps> = ({
                 <button
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                   disabled={currentPage === totalPages}
-                  className="p-1.5 rounded-lg border border-slate-200 disabled:opacity-40 hover:bg-slate-50"
+                  className="p-1.5 rounded disabled:opacity-40 hover:bg-slate-50"
                 >
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
