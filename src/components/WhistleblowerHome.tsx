@@ -680,8 +680,9 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
           gauche, et à droite la vitrine de confiance animée (garanties en
           boucle). La photo du siège n'est plus affichée ici ; les images
           restent dans public/brand. Boutons, `id` et actions inchangés. */}
-      {/* === AMÉLIORATION AJOUTÉE (sobriété visuelle) === aplat bleu uni ; halos, nuage de mots
-          et courbes masqués (« fond dégradé », « effets tramage »). */}
+      {/* === AMÉLIORATION AJOUTÉE (sobriété visuelle) === aplat bleu uni (sans dégradé).
+          === AMÉLIORATION AJOUTÉE (photo et motifs rétablis) === sur demande explicite :
+          nuage de mots, halos et courbes de nouveau affichés. */}
       <div className="relative overflow-hidden bg-[#1449B0]">
         {/* === AMÉLIORATION AJOUTÉE (« Résonance abritée ») === ondes issues de la
             planche docs/design/resonance-abritee : elles partent de l'emblème
@@ -694,8 +695,8 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
             courbe fine. Les ondes « Résonance abritée » restent ci-dessous,
             masquées. */}
         <div aria-hidden="true" className="hidden pointer-events-none absolute inset-0 [background-image:radial-gradient(rgb(255_255_255/0.22)_1px,transparent_1.2px)] [background-size:22px_22px] [mask-image:linear-gradient(100deg,transparent_25%,rgb(0_0_0/0.5)_55%,#000_85%)]" />
-        <div aria-hidden="true" className="hidden activa-aurora pointer-events-none absolute -right-40 -top-40 w-[720px] h-[720px] rounded bg-[radial-gradient(closest-side,rgb(90_134_221/0.55),transparent)] blur-2xl" />
-        <div aria-hidden="true" className="hidden activa-aurora-2 pointer-events-none absolute right-[18%] bottom-[-220px] w-[520px] h-[520px] rounded bg-[radial-gradient(closest-side,rgb(127_188_10/0.16),transparent)] blur-2xl" />
+        <div aria-hidden="true" className="activa-aurora pointer-events-none absolute -right-40 -top-40 w-[720px] h-[720px] rounded bg-[radial-gradient(closest-side,rgb(90_134_221/0.55),transparent)] blur-2xl" />
+        <div aria-hidden="true" className="activa-aurora-2 pointer-events-none absolute right-[18%] bottom-[-220px] w-[520px] h-[520px] rounded bg-[radial-gradient(closest-side,rgb(127_188_10/0.16),transparent)] blur-2xl" />
         {/* === AMÉLIORATION AJOUTÉE (nuage « Business Ethics ») === image de
             couverture des Lignes directrices du Programme de lutte contre la
             fraude du Groupe (public/brand/ethique-nuage.webp), en filigrane deux
@@ -710,7 +711,7 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
             flou lumineux, mots nets, et un reflet de lumière qui balaie
             lentement le nuage. La première version reste ci-dessous, masquée
             (`loading="lazy"` : jamais téléchargée tant qu'elle est masquée). */}
-        <div aria-hidden="true" className="hidden activa-nuage pointer-events-none absolute inset-0 overflow-hidden">
+        <div aria-hidden="true" className="activa-nuage pointer-events-none absolute inset-0 overflow-hidden">
           <div
             className="activa-nuage-stage absolute aspect-[2000/1375]
  left-1/2 -translate-x-1/2 top-[56%] w-[170%]
@@ -737,7 +738,7 @@ export const WhistleblowerHome: React.FC<WhistleblowerHomeProps> = ({
  lg:[mask-image:radial-gradient(closest-side_at_58%_52%,#000_55%,rgb(0_0_0/0.55)_78%,transparent_100%)]"
           />
         </div>
-        <svg aria-hidden="true" className="hidden pointer-events-none absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 640">
+        <svg aria-hidden="true" className="pointer-events-none absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 640">
           <path d="M -40 560 C 380 470, 760 640, 1480 300" fill="none" stroke="rgb(255 255 255 / 0.10)" strokeWidth="1.5" />
           <path d="M -40 600 C 420 520, 820 680, 1480 360" fill="none" stroke="rgb(255 255 255 / 0.06)" strokeWidth="1" />
         </svg>

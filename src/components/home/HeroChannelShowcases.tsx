@@ -640,7 +640,8 @@ export function HeroChannelGlass({ items, label, availability }: ChannelShowcase
         className="hidden pointer-events-none absolute -inset-6 rounded blur-3xl opacity-50 transition-[background] duration-700"
         style={{ background: `radial-gradient(60% 55% at 50% ${18 + index * 32}%, ${accentOf(index).solid}, transparent)` }}
       />
-      <div className="relative rounded bg-white/[0.08] p-2.5 sm:p-3">
+      {/* === AMÉLIORATION AJOUTÉE (photo et motifs rétablis) === flou d'arrière-plan conservé pour la lisibilité sur le nuage de mots. */}
+      <div className="relative rounded bg-[#1449B0]/40 backdrop-blur-xl p-2.5 sm:p-3">
         {/* === AMÉLIORATION AJOUTÉE (sobriété visuelle) === surtitre et pastille « 24/7 »
             masqués (lus par les lecteurs d'écran seulement). */}
         <div className="sr-only">

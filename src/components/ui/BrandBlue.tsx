@@ -20,16 +20,16 @@ import React from 'react';
 // === AMÉLIORATION AJOUTÉE (couleurs adoucies) === sur demande explicite (« couleurs
 // très prononcées ») : même bleu ACTIVA, moins saturé et moins contrasté.
 // === AMÉLIORATION AJOUTÉE (sobriété visuelle) === sur demande explicite (« fond
-// dégradé », « effets tramage ») : aplat bleu ACTIVA uni, sans halos ni courbes.
+// dégradé ») : aplat bleu ACTIVA uni ; halos et courbes conservés (rétablis sur demande).
 // Le nom de la constante est conservé (utilisée par l'accueil et la ligne d'assistance).
 export const BRAND_BLUE_GRADIENT = 'bg-[#1449B0]';
 
 export const BrandBlueBackdrop: React.FC<{ className?: string }> = ({ className = '' }) => (
   <div aria-hidden="true" className={`pointer-events-none absolute inset-0 overflow-hidden ${BRAND_BLUE_GRADIENT} ${className}`}>
-    {/* === AMÉLIORATION AJOUTÉE (sobriété visuelle) === halos et courbes masqués. */}
-    {false && <div className="activa-aurora absolute -right-40 -top-40 w-[720px] h-[720px] rounded bg-[radial-gradient(closest-side,rgb(90_134_221/0.55),transparent)] blur-2xl" />}
-    {false && <div className="activa-aurora-2 absolute right-[18%] bottom-[-260px] w-[520px] h-[520px] rounded bg-[radial-gradient(closest-side,rgb(127_188_10/0.14),transparent)] blur-2xl" />}
-    {false && <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 640">
+    {/* === AMÉLIORATION AJOUTÉE (motifs rétablis) === sur demande explicite : halos et courbes de nouveau affichés. */}
+    {true && <div className="activa-aurora absolute -right-40 -top-40 w-[720px] h-[720px] rounded bg-[radial-gradient(closest-side,rgb(90_134_221/0.55),transparent)] blur-2xl" />}
+    {true && <div className="activa-aurora-2 absolute right-[18%] bottom-[-260px] w-[520px] h-[520px] rounded bg-[radial-gradient(closest-side,rgb(127_188_10/0.14),transparent)] blur-2xl" />}
+    {true && <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 640">
       <path d="M -40 560 C 380 470, 760 640, 1480 300" fill="none" stroke="rgb(255 255 255 / 0.10)" strokeWidth="1.5" />
       <path d="M -40 600 C 420 520, 820 680, 1480 360" fill="none" stroke="rgb(255 255 255 / 0.06)" strokeWidth="1" />
     </svg>}
